@@ -1,0 +1,184 @@
+---
+title: Badania drogowe (laboratorium)
+przedmiot: teoria-ruchu
+kolejnosc: 15
+tagi: [laboratorium, sprawozdanie, promień toczny, próba wybiegu, prędkościomierz, współczynnik cx, kalkulator]
+zrodlo: skrypt do laboratorium z TRS (rozdz. 5, s. 50–65), szablon sprawozdania i arkusz z wynikami Forda Transita
+weryfikacja: do-sprawdzenia
+opis: Wszystkie wzory do sprawozdania z kalkulatorami. Wpisz swoje pomiary albo zobacz wynik dla przykładu.
+powiazane: [teoria-ruchu/02-opor-toczenia, teoria-ruchu/14-droga-hamowania]
+---
+
+import { LabPromien, LabWybiegMaly, LabPredkosciomierz, LabWybiegDuzy, LabLicznik, LabPrzyspieszenie, LabHamowanie } from '../../../components/viz/teoria-ruchu/LabKalkulator';
+import CoastDown from '../../../components/viz/teoria-ruchu/CoastDown';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Na laboratorium mierzy się auto na drodze: promień toczny kół, opór toczenia i opór powietrza z prób wybiegu, błąd prędkościomierza, rozpędzanie i hamowanie. Przy każdej próbie niżej jest wzór i **kalkulator**. Wpisz w pola swoje pomiary i od razu zobaczysz wynik. Puste pole liczy się z **wyszarzonego przykładu**, najczęściej z pomiarów Forda Transita z arkusza Twojej grupy.
+
+Liczby wpisujesz z przecinkiem albo z kropką. Nic nie jest nigdzie wysyłane ani zapisywane.
+
+## 1. Promień toczny koła
+
+<Concept nazwa="Promień toczny" symbol="r_t">
+Promień sztywnego koła, które tocząc się bez poślizgu ma tę samą prędkość liniową i kątową co koło badane. Przy kole zablokowanym rośnie do nieskończoności, a przy kole buksującym spada do zera (rys. 5.1 w skrypcie lab.).
+</Concept>
+
+<Formula
+  nazwa="Promień toczny z przejazdu"
+  tex="L_p + x = n_k \cdot 2\pi\, r_t \ \Rightarrow\ r_t = \frac{L_p + x}{2\pi\, n_k}"
+  symbole={[
+    { s: 'L_p', opis: 'odcinek pomiarowy, zwykle 100,0 m', j: 'm' },
+    { s: 'x', opis: 'odcinek dojazdu do pełnego obrotu koła', j: 'm' },
+    { s: 'n_k', opis: 'liczba pełnych obrotów koła', j: '–' },
+  ]}
+>
+Wzór 5.1 skryptu lab. Wynik podaje się z dokładnością do 3 miejsc po przecinku.
+</Formula>
+
+<VizFrame tytul="Kalkulator: promień toczny">
+  <LabPromien client:visible />
+</VizFrame>
+
+## 2. Wybieg z małej prędkości: opór toczenia
+
+Przy małej prędkości pomija się opór powietrza i zależność f od prędkości. Próbę robi się w obu kierunkach na tym samym odcinku, żeby wyeliminować nachylenie drogi.
+
+<Formula
+  nazwa="Równania wybiegu"
+  tex="\begin{gathered} A \to B: \\ G'\delta\,\frac{b}{g} = G' f \cos\alpha + G' \sin\alpha \\[4pt] B \to A: \\ G'\delta\,\frac{b'}{g} = G' f \cos\alpha - G' \sin\alpha \end{gathered}"
+>
+Wzory 5.3 i 5.4 skryptu lab. δ można przyjąć z zakresu 1,025–1,03.
+</Formula>
+
+<Formula
+  nazwa="Opór toczenia z wybiegu"
+  tex="f = \frac{\delta\,(b + b')}{2g}"
+>
+Wzór 5.5, po dodaniu stronami (sin α się skraca). Odejmując stronami, dostajesz nachylenie: sin α = δ(b − b′)/(2g).
+</Formula>
+
+Opóźnienia b i b′ wyznacza się, przybliżając przebieg prędkości w czasie prostą: opóźnienie to jej współczynnik kierunkowy (pamiętaj o zamianie km/h na m/s).
+
+<VizFrame tytul="Kalkulator: opór toczenia">
+  <LabWybiegMaly client:visible />
+</VizFrame>
+
+## 3. Błąd wskazań prędkościomierza
+
+Prędkość rzeczywistą mierzy się głowicą Correvit albo z czasu przejazdu odcinka 1 km, jadąc ze stałym wskazaniem prędkościomierza w obu kierunkach. Do sprawozdania podaje się średnią z obu kierunków.
+
+<Formula
+  nazwa="Błąd względny prędkościomierza"
+  tex="\Delta v = \frac{v_{wsk} - v_{rz}}{v_{rz}} \cdot 100\%"
+>
+Skrypt lab., s. 57.
+</Formula>
+
+<Formula
+  nazwa="Dopuszczalny błąd (dyrektywa 75/443/EWG)"
+  tex="0 \le v_{wsk} - v_{rz} \le 0{,}1\, v_{rz} + 4\ \text{km/h}"
+>
+Prędkościomierz może zawyżać, ale nigdy nie może pokazywać mniej, niż auto jedzie. Przy 30 km/h może pokazać najwyżej 37, przy 120 km/h najwyżej 136.
+</Formula>
+
+<Callout typ="uwaga" tytul="Do sprawdzenia: wzór na błąd w arkuszu grupy">
+W arkuszu błąd liczony jest jako (v<sub>rz</sub> − v<sub>wsk</sub>)/v<sub>wsk</sub>, czyli względem wskazania. Wzór ze skryptu dzieli przez prędkość rzeczywistą. Przy 20 km/h daje to 22,7% zamiast 18,5%. Kalkulator liczy wzorem ze skryptu.
+</Callout>
+
+<VizFrame tytul="Kalkulator: prędkościomierz" podpis="Wpisz średnie prędkości rzeczywiste dla kolejnych wskazań. Jasne pole na wykresie to błąd dozwolony przez dyrektywę, a czerwona kropka to punkt poza nim.">
+  <LabPredkosciomierz client:visible />
+</VizFrame>
+
+Licznik kilometrów sprawdza się podobnie, na odcinku co najmniej 10 km:
+
+<Formula
+  nazwa="Błąd licznika kilometrów"
+  tex="\Delta S = \frac{S_{wsk} - S_{rz}}{S_{rz}} \cdot 100\%"
+>
+Skrypt lab., s. 59.
+</Formula>
+
+<VizFrame tytul="Kalkulator: licznik kilometrów">
+  <LabLicznik client:visible />
+</VizFrame>
+
+## 4. Prędkość minimalna i rozpędzanie
+
+<Concept nazwa="Prędkość minimalna na biegu">
+Najmniejsza stała prędkość, przy której w układzie napędowym nie ma drgań i szarpania i którą auto utrzyma na odcinku co najmniej 200 m. Mierzy się w dwóch kierunkach i podaje średnią z dokładnością do 0,1 km/h.
+</Concept>
+
+<Concept nazwa="Rozpędzanie przez biegi i na biegu">
+Rozpędzanie przez biegi: od zera, z pełnym wykorzystaniem silnika, do 0,9 prędkości maksymalnej. Rozpędzanie na dwóch ostatnich biegach (próba elastyczności): od prędkości podanej w normie albo od prędkości minimalnej. Chwile zmiany biegów widać w danych w kolumnie h (h = 1: sprzęgło wciśnięte).
+</Concept>
+
+<Formula
+  nazwa="Średnie przyspieszenie w fazie rozpędzania"
+  tex="a_{sr} = \frac{v_k - v_p}{t_k - t_p}"
+>
+Prędkości zamień na m/s (podziel przez 3,6).
+</Formula>
+
+<VizFrame tytul="Kalkulator: średnie przyspieszenie">
+  <LabPrzyspieszenie client:visible />
+</VizFrame>
+
+## 5. Hamowanie
+
+Tor pomiarowy z głowicą Correvit i przyrząd XL Meter podają drogę, czas i opóźnienia. Definicje (skrypt lab., s. 64):
+
+- **prędkość początkowa**: w chwili naciśnięcia pedału (sygnał z włącznika świateł stop),
+- **droga i czas hamowania**: od naciśnięcia pedału do zatrzymania,
+- **średnie opóźnienie hamowania**: z całego przebiegu, razem z narastaniem,
+- **średnie pełne opóźnienie a(t) i a(s)**: tylko z fazy hamowania ustalonego, odniesione do czasu albo do drogi (temat 14),
+- **wskaźnik hamowania**: stosunek średniego opóźnienia w zakresie od 40 do 21 km/h do przyspieszenia ziemskiego (odczytane ze słabo czytelnego skanu, do sprawdzenia).
+
+<Formula
+  nazwa="Średnie opóźnienia z pomiaru"
+  tex="a_{s(t)} = \frac{v_0}{t_h} \qquad a_{s(s)} = \frac{v_0^2}{2\, S_h}"
+/>
+
+<VizFrame tytul="Kalkulator: hamowanie" podpis="Przykład to próba HAM 1 ze skryptu: 76,5 km/h, 35,80 m, 3,15 s. Program toru podaje dla niej średnie opóźnienie 6,75 m/s², czyli v₀/t.">
+  <LabHamowanie client:visible />
+</VizFrame>
+
+## 6. Wybieg z dużej prędkości: współczynnik c<sub>x</sub>
+
+Wybieg z dużej prędkości robi się w obu kierunkach. Z każdego przebiegu v(t) bierze się opóźnienie przy dużej prędkości v<sub>1</sub> i małej v<sub>2</sub>. Najwygodniej przybliżyć przebieg wielomianem, zróżniczkować go i policzyć pochodną w chwilach, gdy prędkość wynosi v<sub>1</sub> i v<sub>2</sub>.
+
+<Formula
+  nazwa="Układ czterech równań (skrypt lab., s. 54)"
+  tex="\begin{gathered} G'\delta\,\frac{b_{1,2}}{g} = G' f \cos\alpha + G' \sin\alpha \\ +\, \frac{c_x F\, (v_{1,2} + w)^2}{1{,}631} \\[4pt] G'\delta\,\frac{b'_{1,2}}{g} = G' f \cos\alpha - G' \sin\alpha \\ +\, \frac{c_x F\, (v_{1,2} - w)^2}{1{,}631} \end{gathered}"
+  symbole={[
+    { s: 'b_1,\\ b_2', opis: 'opóźnienia przy v₁ i v₂, kierunek A→B', j: 'm/s²' },
+    { s: "b_1',\\ b_2'", opis: 'to samo, kierunek B→A', j: 'm/s²' },
+    { s: 'F', opis: 'powierzchnia czołowa', j: 'm²' },
+    { s: 'w', opis: 'prędkość wiatru', j: 'm/s' },
+  ]}
+>
+Cztery równania i cztery niewiadome: c<sub>x</sub>, f, α i w. Kalkulator rozwiązuje je numerycznie.
+</Formula>
+
+<VizFrame tytul="Kalkulator: c_x z wybiegu" podpis="Przykład to opóźnienia z arkusza Twojej grupy. Wychodzi c_x ≈ 0,343, f ≈ 0,0153, α ≈ −0,12° i wiatr ok. 1,25 m/s, tak jak w arkuszu.">
+  <LabWybiegDuzy client:visible />
+</VizFrame>
+
+<VizFrame tytul="Przykład: skąd wziąć opóźnienia" podpis="Pomiary Forda Transita z arkusza grupy (co 0,2 s) i parabole dopasowane metodą najmniejszych kwadratów. Kropki to chwile, w których prędkość wynosi v₁ i v₂. Opóźnienie to nachylenie paraboli w tych chwilach. Przesuń v₁ i v₂ i zobacz, jak bardzo c_x zależy od wyboru punktów.">
+  <CoastDown client:visible />
+</VizFrame>
+
+<Callout typ="uwaga" tytul="Do sprawdzenia: punkt x₂ dla kierunku A→B w arkuszu">
+W arkuszu opóźnienie b<sub>2</sub> policzono w chwili 50,05 s. Według pomiaru auto jedzie wtedy ok. 14 m/s (50,7 km/h), a w równaniach jest v<sub>2</sub> = 13 m/s. Gdy policzyć wszystkie opóźnienia dokładnie przy 27 i 13 m/s, wychodzi c<sub>x</sub> ≈ 0,37 i f ≈ 0,014 zamiast 0,342 i 0,0153 (liczby wyliczone w teście). To pokazuje, jak czuła jest ta metoda.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Jednostki przed liczeniem">
+Rejestrator zapisuje prędkość w km/h, a wzory potrzebują m/s. Opóźnienie z prostej dopasowanej do v [km/h] w funkcji t [s] trzeba jeszcze podzielić przez 3,6.
+</Callout>
+
+<Callout typ="pulapka" tytul="Opóźnienie jest dodatnie">
+Nachylenie prostej albo pochodna wielomianu przy wybiegu wychodzi ujemna. We wzorach b to opóźnienie, więc wpisuje się wartość dodatnią.
+</Callout>
