@@ -36,7 +36,7 @@ export const poleCzolowe = (delta: number, B: number, H: number) => delta * B * 
 /** Przybliżony współczynnik mas wirujących e = e_s + e_k ≈ k · i_s² + 0,02, k = 0,02–0,03 (2.54) */
 export const wspMasWirujacych = (is: number, k = 0.025) => k * is * is + 0.02;
 
-/** Opór bezwładności W_b = δ m a, δ = 1 + e [N] (2.52, przy υ = 1) */
+/** Opór bezwładności W_b = δ m a, δ = 1 + e [N] (2.52, przy ϑ = m′/m = 1) */
 export const oporBezwladnosci = (m: number, a: number, delta: number) => delta * m * a;
 
 /** Sprawność całkowita – iloczyn sprawności podzespołów (2.45) */
