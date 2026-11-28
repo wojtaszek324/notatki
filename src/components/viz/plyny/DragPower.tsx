@@ -2,14 +2,25 @@
 import { useState } from 'preact/hooks';
 import Slider from '../../ui/Slider';
 import Readout from '../../ui/Readout';
+import Picker from '../../ui/Picker';
+import ZrodloDanych from '../teoria-ruchu/ZrodloDanych';
 import { kmhNaMs, mocOporu, silaOporu } from '../../../lib/plyny/aero';
+import { POJAZDY_AERO } from '../../../lib/teoria-ruchu/pojazdyAero';
 
 const RHO = 1.2; // kg/m³ – przybliżona gęstość powietrza (spoza notatek)
 const VMAX = 220; // km/h
 const PMAX = 120; // kW – górna granica osi
 
 export default function DragPower() {
+  const [id, setId] = useState('wlasny');
   const [cxA, setCxA] = useState(0.65);
+  const poj = POJAZDY_AERO.find((p) => p.id === id);
+  const duzy = cxA > 2; // ciężarówka: inny zakres suwaka
+  const wybierz = (nowy: string) => {
+    setId(nowy);
+    const p = POJAZDY_AERO.find((x) => x.id === nowy);
+    if (p) setCxA(Math.round(p.cx * p.A * 100) / 100);
+  };
   const [vkmh, setV] = useState(120);
   const P = mocOporu(RHO, cxA, kmhNaMs(vkmh)) / 1000;
   const F = silaOporu(RHO, cxA, kmhNaMs(vkmh));
@@ -27,6 +38,12 @@ export default function DragPower() {
   };
   return (
     <div>
+      <Picker
+        label="Pojazd"
+        value={id}
+        options={[{ id: 'wlasny', nazwa: 'Własne cₓ·A (suwak)' }, ...POJAZDY_AERO.map((x) => ({ id: x.id, nazwa: x.nazwa }))]}
+        onChange={wybierz}
+      />
       <svg viewBox={`0 0 ${W} ${Hs}`} role="img" aria-label="Wykres mocy oporu powietrza od prędkości">
         <defs>
           <clipPath id="drag-area">
@@ -56,13 +73,14 @@ export default function DragPower() {
       </svg>
       <div class="viz-controls">
         <Slider label="Prędkość v" value={vkmh} min={0} max={VMAX} step={5} unit="km/h" onInput={setV} />
-        <Slider label="Iloczyn cₓ·A" value={cxA} min={0.3} max={1.4} step={0.01} unit="m²" digits={2} onInput={setCxA} />
+        <Slider label="Iloczyn cₓ·A" value={cxA} min={duzy ? 3 : 0.3} max={duzy ? 7 : 1.8} step={0.01} unit="m²" digits={2} onInput={(v) => { setCxA(v); setId('wlasny'); }} />
       </div>
       <div class="readouts">
         <Readout label="Siła oporu" value={F} unit="N" digits={0} />
         <Readout label="Moc na opór powietrza" value={P} unit="kW" digits={1} />
         <Readout label="Moc ×2 przy prędkości" value={vkmh * Math.cbrt(2)} unit="km/h" digits={0} />
       </div>
+      {poj && <ZrodloDanych zrodlo={poj.zrodlo} zalozenia={poj.zalozenia} />}
     </div>
   );
 }

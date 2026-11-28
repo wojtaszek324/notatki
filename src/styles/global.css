@@ -476,3 +476,39 @@ kbd {
   margin-right: 0.35rem;
   vertical-align: -0.1rem;
 }
+
+/* Wybór pojazdu w wizualizacji */
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.picker select {
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  max-width: 100%;
+}
+.zrodlo {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.zrodlo summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text);
+}
+.zrodlo p {
+  margin: 0.3rem 0;
+}
