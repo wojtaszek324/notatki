@@ -512,3 +512,85 @@ kbd {
 .zrodlo p {
   margin: 0.3rem 0;
 }
+
+/* Kalkulator laboratoryjny: pola do wpisania danych, puste pokazują przykład wyszarzony */
+.pola {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.6rem;
+  margin: 0.5rem 0 0.75rem;
+}
+.pole {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.pole__wejscie {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.pole input {
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+.pole input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+.pole__jedn {
+  white-space: nowrap;
+}
+.przyklad-info {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0.5rem;
+}
+.lab-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.lab-tabela th,
+.lab-tabela td {
+  padding: 0.25rem 0.35rem;
+  text-align: right;
+}
+.lab-tabela input {
+  min-height: 44px;
+  width: 5.5rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev-2);
+  color: var(--text);
+  font: inherit;
+  text-align: right;
+}
+.lab-tabela input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+.readout--przyklad .readout__value {
+  color: var(--text-muted);
+}
+.wyczysc {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}

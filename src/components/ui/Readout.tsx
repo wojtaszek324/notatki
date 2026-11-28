@@ -4,7 +4,7 @@ interface Props {
   value: number | string;
   unit?: string;
   digits?: number;
-  tone?: 'ok' | 'warn' | 'bad';
+  tone?: 'ok' | 'warn' | 'bad' | 'przyklad';
 }
 export default function Readout({ label, value, unit, digits = 2, tone }: Props) {
   const v = typeof value === 'number' ? value.toLocaleString('pl-PL', { maximumFractionDigits: digits, minimumFractionDigits: 0 }) : value;
