@@ -405,3 +405,74 @@ kbd {
     font-size: 14pt;
   }
 }
+
+/* Linie i pola wykresów (teoria ruchu) */
+.svg-line-warn {
+  stroke: var(--warn);
+  fill: none;
+  stroke-width: 2;
+}
+.svg-line-info {
+  stroke: var(--info);
+  fill: none;
+  stroke-width: 2;
+}
+.svg-line-muted {
+  stroke: var(--text-muted);
+  fill: none;
+  stroke-width: 1.5;
+}
+.svg-area-accent {
+  fill: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.svg-area-warn {
+  fill: color-mix(in srgb, var(--warn) 30%, transparent);
+}
+.svg-area-info {
+  fill: color-mix(in srgb, var(--info) 30%, transparent);
+}
+.svg-area-muted {
+  fill: color-mix(in srgb, var(--text-muted) 25%, transparent);
+}
+.svg-band {
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Przełącznik wariantów w wizualizacji */
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0.75rem;
+}
+.seg button {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.seg button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0.5rem;
+}
+.legend i {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+  vertical-align: -0.1rem;
+}
