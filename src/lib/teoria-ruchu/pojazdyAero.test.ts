@@ -19,7 +19,7 @@ describe('pojazdy do wykresów aerodynamiki', () => {
   test('każdy pojazd ma rozsądne cₓ, A, masę i opis źródeł', () => {
     for (const p of POJAZDY_AERO) {
       expect(p.cx).toBeGreaterThan(0.2);
-      expect(p.cx).toBeLessThan(0.7);
+      expect(p.cx).toBeLessThanOrEqual(0.7);
       expect(p.A).toBeGreaterThan(1.3);
       expect(p.A).toBeLessThan(11);
       expect(p.m).toBeGreaterThan(400);
@@ -43,5 +43,16 @@ describe('Golf 7 GTD Variant DSG', () => {
     expect(v.v * 3.6).toBeCloseTo(216.7, 0);
     const r = rozpedzanie(golf, 100 / 3.6, 0.3);
     expect(r[r.length - 1].t).toBeCloseTo(7.31, 1);
+  });
+});
+
+describe('Ducato: furgon a plandeka', () => {
+  test('plandeka ma ok. 3 razy większe cₓ·A niż furgon', () => {
+    const f = POJAZDY_AERO.find((p) => p.id === 'ducato')!, p = POJAZDY_AERO.find((x) => x.id === 'ducatoPlandeka')!;
+    expect(p.A).toBeCloseTo(6.93, 2);
+    expect(p.m).toBe(2480);
+    expect(f.cx * f.A).toBeCloseTo(1.554, 3);
+    expect(p.cx * p.A).toBeCloseTo(4.851, 3);
+    expect((p.cx * p.A) / (f.cx * f.A)).toBeCloseTo(3.12, 2);
   });
 });
