@@ -1,0 +1,31 @@
+---
+// Jedna trasa na przedmiot: /plyny/ (wstęp) i /plyny/<temat>/ (temat).
+import { getCollection } from 'astro:content';
+import { subjects, subjectBySlug } from '../../data/subjects';
+import { isIndex, splitId } from '../../lib/topics';
+import SubjectIndex from '../../components/pages/SubjectIndex.astro';
+import TopicPage from '../../components/pages/TopicPage.astro';
+
+export async function getStaticPaths() {
+  const ready = subjects.filter((s) => s.gotowy);
+  const all = await getCollection('przedmioty');
+  const intros = ready.map((subject) => ({
+    params: { przedmiot: subject.slug, temat: undefined },
+    props: { kind: 'subject' as const, subject, topic: undefined },
+  }));
+  const topics = all
+    .filter((t) => !isIndex(t) && subjectBySlug(t.data.przedmiot)?.gotowy)
+    .map((topic) => {
+      const { przedmiot, slug } = splitId(topic.id);
+      return {
+        params: { przedmiot, temat: slug },
+        props: { kind: 'topic' as const, subject: subjectBySlug(przedmiot)!, topic },
+      };
+    });
+  return [...intros, ...topics];
+}
+
+const { kind, subject, topic } = Astro.props;
+---
+
+{kind === 'subject' ? <SubjectIndex subject={subject} /> : <TopicPage topic={topic!} />}

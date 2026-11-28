@@ -1,0 +1,65 @@
+---
+title: "Przykład: ciśnienie w cieczy"
+przedmiot: plyny
+kolejnosc: 0
+tagi: [szablon, hydrostatyka]
+zrodlo: brak (strona pokazowa)
+weryfikacja: do-sprawdzenia
+opis: Strona pokazowa – tak będzie wyglądał każdy temat
+powiazane: []
+---
+
+## W skrócie
+
+Im głębiej w cieczy, tym większe ciśnienie, bo coraz więcej cieczy „leży” nad tobą. Przyrost ciśnienia zależy tylko od głębokości i gęstości cieczy, a nie od kształtu naczynia.
+
+## Pojęcia
+
+<Concept nazwa="Ciśnienie" symbol="p">
+Siła, z jaką płyn naciska na każdy metr kwadratowy powierzchni. Jednostka: paskal, 1 Pa = 1 N/m².
+</Concept>
+
+<Concept nazwa="Gęstość" symbol="\rho">
+Ile kilogramów waży jeden metr sześcienny płynu. Woda: około 1000 kg/m³.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Ciśnienie hydrostatyczne"
+  tex="p = p_0 + \rho g h"
+  doSprawdzenia
+  symbole={[
+    { s: 'p', opis: 'ciśnienie na głębokości h', j: 'Pa' },
+    { s: 'p_0', opis: 'ciśnienie na powierzchni cieczy (zwykle atmosferyczne)', j: 'Pa' },
+    { s: '\\rho', opis: 'gęstość cieczy', j: 'kg/m³' },
+    { s: 'g', opis: 'przyspieszenie ziemskie', j: 'm/s²' },
+    { s: 'h', opis: 'głębokość liczona od powierzchni w dół', j: 'm' },
+  ]}
+>
+Ciśnienie na dole = ciśnienie na górze + „ciężar słupa cieczy” nad danym punktem, przeliczony na metr kwadratowy.
+</Formula>
+
+Wzór można też wpisać zwykłym zapisem Markdown, na przykład $\Delta p = \rho g h$ w tekście albo jako osobny blok:
+
+$$
+\Delta p = \rho g h
+$$
+
+## Typowe zadanie
+
+**Jakie nadciśnienie działa na dno basenu o głębokości 2 m?**
+
+1. Dane: $\rho = 1000\ \text{kg/m}^3$, $g = 9{,}81\ \text{m/s}^2$, $h = 2\ \text{m}$.
+2. Nadciśnienie to sam człon $\rho g h$ (bez $p_0$).
+3. $\Delta p = 1000 \cdot 9{,}81 \cdot 2 = 19\,620\ \text{Pa} \approx 19{,}6\ \text{kPa}$.
+
+## Pułapki
+
+<Callout typ="pulapka">
+Nie myl ciśnienia **bezwzględnego** ($p$, z $p_0$) z **nadciśnieniem** ($\Delta p$, bez $p_0$). Manometry zwykle pokazują nadciśnienie.
+</Callout>
+
+<Callout typ="info">
+To jest strona pokazowa szkieletu. Wzór ma znacznik „do sprawdzenia”, bo nie pochodzi jeszcze z Twoich notatek.
+</Callout>

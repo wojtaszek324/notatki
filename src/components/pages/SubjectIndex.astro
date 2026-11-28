@@ -1,0 +1,85 @@
+---
+import { render } from 'astro:content';
+import SubjectLayout from '../../layouts/SubjectLayout.astro';
+import { introOf, splitId, topicsOf } from '../../lib/topics';
+import { href } from '../../lib/url';
+import type { Subject } from '../../data/subjects';
+import { mdxComponents } from '../ui';
+
+interface Props {
+  subject: Subject;
+}
+
+const { subject } = Astro.props;
+const topics = await topicsOf(subject.slug);
+const intro = await introOf(subject.slug);
+const Content = intro ? (await render(intro)).Content : null;
+---
+
+<SubjectLayout title={subject.nazwa} subject={subject} topics={topics}>
+  <p class="eyebrow">Przedmiot</p>
+  <h1>{subject.nazwa}</h1>
+  {Content && <Content components={mdxComponents} />}
+
+  <h2>Tematy</h2>
+  {topics.length === 0 && <p class="muted">Tematy pojawią się wkrótce.</p>}
+  <ol class="topic-cards">
+    {
+      topics.map((t) => (
+        <li>
+          <a href={href(`${subject.slug}/${splitId(t.id).slug}/`)}>
+            <span class="topic-cards__num">{String(t.data.kolejnosc).padStart(2, '0')}</span>
+            <span>
+              <strong>{t.data.title}</strong>
+              {t.data.opis && <span class="topic-cards__desc">{t.data.opis}</span>}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</SubjectLayout>
+
+<style>
+  .eyebrow {
+    margin: 0 0 0.25rem;
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .muted {
+    color: var(--text-muted);
+  }
+  .topic-cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .topic-cards a {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.9rem 1rem;
+    min-height: var(--touch);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .topic-cards a:hover {
+    border-color: var(--accent);
+  }
+  .topic-cards__num {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+  .topic-cards__desc {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+</style>

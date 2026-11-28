@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/url';
+---
+
+<BaseLayout title="Nie znaleziono" indexuj={false}>
+  <main style="max-width: var(--content-w); margin: 0 auto; padding: 3rem 1rem;">
+    <h1>Tej strony nie ma</h1>
+    <p>Może temat jeszcze nie powstał. <a href={href()}>Wróć na stronę główną</a> albo <a href={href('szukaj/')}>poszukaj</a>.</p>
+  </main>
+</BaseLayout>

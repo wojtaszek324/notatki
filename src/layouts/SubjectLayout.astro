@@ -1,0 +1,200 @@
+---
+// Układ strony przedmiotu: lista tematów z boku (komputer) lub rozwijana (telefon).
+import BaseLayout from './BaseLayout.astro';
+import { href } from '../lib/url';
+import { splitId, type Topic } from '../lib/topics';
+import type { Subject } from '../data/subjects';
+
+interface Props {
+  title: string;
+  subject: Subject;
+  topics: Topic[];
+  /** slug aktualnego tematu (pusty na stronie wstępu) */
+  current?: string;
+}
+const { title, subject, topics, current = '' } = Astro.props;
+const currentTopic = topics.find((t) => splitId(t.id).slug === current);
+---
+
+<BaseLayout title={title}>
+  <div class="subject">
+    <aside class="subject__nav no-print">
+      <details class="topics" open>
+        <summary class="topics__summary">
+          <span class="topics__label">
+            <span class="topics__subject">{subject.nazwa}</span>
+            <span class="topics__current">{currentTopic ? currentTopic.data.title : 'Wstęp'}</span>
+          </span>
+          <span class="topics__chev" aria-hidden="true"></span>
+        </summary>
+        <nav aria-label={`Tematy: ${subject.nazwa}`}>
+          <ol class="topics__list">
+            <li>
+              <a href={href(`${subject.slug}/`)} aria-current={current === '' ? 'page' : undefined}>
+                <span class="topics__num">·</span> Wstęp
+              </a>
+            </li>
+            {
+              topics.map((t) => {
+                const { slug } = splitId(t.id);
+                return (
+                  <li>
+                    <a href={href(`${subject.slug}/${slug}/`)} aria-current={slug === current ? 'page' : undefined}>
+                      <span class="topics__num">{String(t.data.kolejnosc).padStart(2, '0')}</span>
+                      {t.data.title}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ol>
+        </nav>
+      </details>
+    </aside>
+    <main class="subject__main">
+      <slot />
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  // Na telefonie lista tematów startuje zwinięta, na komputerze zawsze otwarta.
+  const d = document.querySelector<HTMLDetailsElement>('.topics');
+  const mq = window.matchMedia('(min-width: 960px)');
+  const sync = () => {
+    if (d) d.open = mq.matches;
+  };
+  sync();
+  mq.addEventListener('change', sync);
+</script>
+
+<style>
+  .subject {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  .subject__main {
+    max-width: var(--content-w);
+    margin: 0 auto;
+    padding: 1.5rem 0 0;
+    min-width: 0;
+  }
+  .topics {
+    margin: 0.75rem 0 0;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .topics__summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+  .topics__summary::-webkit-details-marker {
+    display: none;
+  }
+  .topics__label {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    min-width: 0;
+  }
+  .topics__subject {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .topics__current {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topics__chev {
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+    transform: rotate(45deg) translateY(-0.15rem);
+    transition: transform 0.15s ease;
+  }
+  .topics[open] .topics__chev {
+    transform: rotate(-135deg);
+  }
+  .topics__list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0.5rem 0.5rem;
+  }
+  .topics__list a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: var(--touch);
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    text-decoration: none;
+    line-height: 1.3;
+  }
+  .topics__list a:hover {
+    background: var(--bg-elev-2);
+  }
+  .topics__list a[aria-current='page'] {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .topics__num {
+    flex: none;
+    width: 1.6rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 960px) {
+    .subject {
+      display: grid;
+      grid-template-columns: 17rem minmax(0, 1fr);
+      gap: 3rem;
+      padding: 0 2rem;
+    }
+    .subject__nav {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+      align-self: start;
+      max-height: calc(100vh - var(--header-h) - 3rem);
+      overflow-y: auto;
+      padding-top: 1.5rem;
+    }
+    .topics {
+      margin: 0;
+      background: transparent;
+      border: 0;
+    }
+    .topics__summary {
+      pointer-events: none;
+      padding: 0 0.6rem 0.5rem;
+      min-height: 0;
+    }
+    .topics__current,
+    .topics__chev {
+      display: none;
+    }
+    .topics__list {
+      padding: 0;
+    }
+    .subject__main {
+      margin: 0;
+      padding-top: 2.5rem;
+    }
+  }
+</style>
