@@ -37,7 +37,7 @@ const hasDetails = hasSlot || symbole.length > 0;
         {nazwa && <span class="formula__name">{nazwa}</span>}
         {doSprawdzenia && (
           <span class="badge badge--warn" title="Wzoru nie ma w notatkach – wymaga sprawdzenia">
-            do sprawdzenia
+            spoza notatek · do sprawdzenia
           </span>
         )}
       </figcaption>
@@ -101,7 +101,7 @@ const hasDetails = hasSlot || symbole.length > 0;
   .formula__math {
     padding: 0.5rem 1rem;
     overflow-x: auto;
-    font-size: 1.15rem;
+    font-size: clamp(1rem, 3.6vw, 1.15rem);
   }
   .formula__details {
     border-top: 1px solid var(--border);

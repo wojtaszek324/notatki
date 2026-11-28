@@ -40,6 +40,7 @@ const doSprawdzenia = topic.data.weryfikacja === 'do-sprawdzenia';
         }
         {topic.data.tagi.map((t) => <span class="tag">{t}</span>)}
       </div>
+      {topic.data.zrodlo && <p class="topic__source">Źródło: {topic.data.zrodlo}</p>}
     </header>
 
     <div class="prose">
@@ -99,6 +100,11 @@ const doSprawdzenia = topic.data.weryfikacja === 'do-sprawdzenia';
     flex-wrap: wrap;
     gap: 0.4rem;
     margin-bottom: 1.5rem;
+  }
+  .topic__source {
+    margin: -0.75rem 0 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
   }
   .tag {
     font-size: 0.8rem;

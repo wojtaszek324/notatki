@@ -1,0 +1,17 @@
+---
+// Ramka dla wizualizacji interaktywnej: tytuł + podpis „co obserwować”.
+interface Props {
+  tytul: string;
+  podpis?: string;
+}
+const { tytul, podpis } = Astro.props;
+---
+
+<section class="viz no-print" aria-label={tytul}>
+  <header class="viz__head">
+    <span class="viz__tag">Pobaw się</span>
+    <strong>{tytul}</strong>
+  </header>
+  <div class="viz__body"><slot /></div>
+  {podpis && <p class="viz__caption">{podpis}</p>}
+</section>
