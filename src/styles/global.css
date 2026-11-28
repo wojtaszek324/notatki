@@ -337,3 +337,71 @@ code {
 .svg-dot {
   fill: var(--text);
 }
+
+/* ===== Ściąga ===== */
+.cheatsheet {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 720px) {
+  .cheatsheet {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.cheatsheet section {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.25rem 1rem 0.5rem;
+  overflow-x: auto;
+}
+.cheatsheet h3 {
+  margin: 0.6rem 0 0.4rem;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+.cheatsheet p {
+  margin: 0 0 0.45rem;
+}
+kbd {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  padding: 0.05em 0.35em;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+@media print {
+  .site-header,
+  .subject__nav,
+  .site-footer,
+  .pager,
+  .topic__meta,
+  .topic__source,
+  .eyebrow {
+    display: none !important;
+  }
+  body {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+  .subject {
+    display: block !important;
+    padding: 0 !important;
+  }
+  .subject__main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .cheatsheet {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+  .cheatsheet section {
+    break-inside: avoid;
+    border-color: #999;
+    padding: 0.1rem 0.5rem 0.3rem;
+  }
+  h1 {
+    font-size: 14pt;
+  }
+}

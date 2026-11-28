@@ -1,0 +1,140 @@
+---
+title: Straty ciśnienia
+przedmiot: plyny
+kolejnosc: 10
+tagi: [Darcy-Weisbach, λ, Nikuradse, Colebrook, straty miejscowe]
+zrodlo: wykład (slajdy 103–116), ćwiczenia (przykłady 23–24), laboratorium (straty tarcia i miejscowe)
+weryfikacja: do-sprawdzenia
+opis: Ile ciśnienia „zjada” rura i każdy zawór po drodze
+powiazane: []
+---
+
+import LambdaChart from '../../../components/viz/plyny/LambdaChart';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+W prawdziwej rurze część energii przepływu zamienia się w ciepło. Mówimy o **stratach**: liniowych (tarcie na całej długości rury) i miejscowych (kolano, zawór, zmiana przekroju). Obie liczymy z tego samego schematu: **współczynnik × ciśnienie dynamiczne**. Całą trudność stanowi wyznaczenie współczynnika λ, który zależy od liczby Reynoldsa i chropowatości rury.
+
+## Pojęcia
+
+<Concept nazwa="Współczynnik oporów (strat tarcia)" symbol="\lambda">
+Bezwymiarowa liczba mówiąca, jak bardzo rura „hamuje” przepływ. λ = 4c<sub>f</sub>, gdzie c<sub>f</sub> to współczynnik tarcia Fanninga.
+</Concept>
+
+<Concept nazwa="Chropowatość bezwzględna i względna" symbol="k,\ \varepsilon">
+k to średnia wysokość nierówności ścianki, ε to chropowatość odniesiona do średnicy rury.
+</Concept>
+
+<Concept nazwa="Strefy przepływu turbulentnego (Nikuradse)">
+I: rury hydraulicznie gładkie, λ zależy tylko od Re. II: strefa przejściowa, λ zależy od Re i ε. III: strefa kwadratowa, λ zależy tylko od ε, a straty rosną z kwadratem prędkości.
+</Concept>
+
+<Concept nazwa="Współczynnik straty miejscowej" symbol="\xi">
+Mówi, ile wysokości prędkości „zjada” dana przeszkoda (kolano, zawór, kryza). Wyznacza się go doświadczalnie.
+</Concept>
+
+<Concept nazwa="Współczynnik Coriolisa" symbol="\alpha">
+Poprawka w równaniu Bernoulliego na to, że prędkość w przekroju nie jest wszędzie równa. To stosunek prawdziwej energii kinetycznej do energii liczonej z prędkości średniej.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Równanie Darcy'ego-Weisbacha"
+  tex="\begin{gathered} \Delta p = \lambda\,\frac{L}{D}\,\frac{\rho\, v_{śr}^2}{2} \\ h_{str} = \lambda\,\frac{L}{D}\,\frac{v_{śr}^2}{2g} \end{gathered}"
+  symbole={[
+    { s: '\\Delta p', opis: 'strata ciśnienia', j: 'Pa' },
+    { s: 'h_{str}', opis: 'wysokość strat tarcia (strata w metrach słupa cieczy)', j: 'm' },
+    { s: 'L, D', opis: 'długość i średnica rury', j: 'm' },
+    { s: '\\lambda', opis: 'współczynnik oporów', j: '–' },
+  ]}
+>
+Strata rośnie liniowo z długością rury, maleje ze średnicą i rośnie z kwadratem prędkości (przy stałym λ).
+</Formula>
+
+<Formula
+  nazwa="λ w przepływie laminarnym"
+  tex="\lambda = \frac{64}{Re}"
+>
+Wynika z porównania Darcy'ego z prawem Hagena-Poiseuille'a. Chropowatość nie ma tu znaczenia.
+</Formula>
+
+<Formula
+  nazwa="λ w rurach gładkich (turbulentnie)"
+  tex="\begin{gathered} \lambda = \frac{0{,}3164}{\sqrt[4]{Re}} \\ \lambda = 0{,}0032 + 0{,}221\,Re^{-0{,}237} \end{gathered}"
+>
+Pierwszy to wzór **Blasiusa** (3100 &lt; Re &lt; 3·10⁵), drugi to wzór **Nikuradse** (10⁵ &lt; Re &lt; 3,2·10⁶). Na wykładzie jest też półteoretyczny wzór Karmana-Prandtla (3100 &lt; Re &lt; 3·10⁶). Blasius jest najprostszy i wystarcza w większości zadań.
+</Formula>
+
+<Formula
+  nazwa="Colebrook-White (strefa przejściowa)"
+  tex="\frac{1}{\sqrt{\lambda}} = -2\lg\left(\frac{2{,}51}{Re\sqrt{\lambda}} + 0{,}27\,\varepsilon\right)"
+>
+λ jest po obu stronach, więc rozwiązuje się go iteracyjnie albo odczytuje z wykresu. Na wykładzie jest też wzór Waldena, który daje λ jawnie w całym zakresie turbulentnym.
+</Formula>
+
+<Formula
+  nazwa="Strata miejscowa"
+  tex="h_{str} = \xi\,\frac{v_{śr}^2}{2g}"
+  symbole={[{ s: '\\xi', opis: 'współczynnik straty miejscowej', j: '–' }]}
+/>
+
+<Formula
+  nazwa="Bernoulli dla płynu rzeczywistego"
+  tex="\begin{gathered} \frac{\alpha_1 v_1^2}{2g} + \frac{p_1}{\gamma} + z_1 = \\ \frac{\alpha_2 v_2^2}{2g} + \frac{p_2}{\gamma} + z_2 + H_{str} \\[4pt] H_{str} = \sum \lambda_i \frac{L_i}{D_i}\frac{v_i^2}{2g} + \sum \xi_j \frac{v_j^2}{2g} \end{gathered}"
+>
+To samo co dla płynu doskonałego, tylko po stronie „za” dochodzi suma wszystkich strat: tarcia na każdym odcinku i każdej przeszkody.
+</Formula>
+
+<Formula
+  nazwa="Przewody niekołowe"
+  tex="D_z = 4 r_h = \frac{4 S}{U}"
+  symbole={[
+    { s: 'D_z', opis: 'średnica zastępcza', j: 'm' },
+    { s: 'r_h', opis: 'promień hydrauliczny', j: 'm' },
+    { s: 'S', opis: 'pole przekroju strugi', j: 'm²' },
+    { s: 'U', opis: 'obwód zwilżony', j: 'm' },
+  ]}
+>
+W Darcy'm i w Re wstawiasz D<sub>z</sub> zamiast D. Dla prostokąta a × b: r<sub>h</sub> = ab / (2a + 2b).
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Wykres λ(Re) – Nikuradse" podpis="Niebieska linia to zakres laminarny (64/Re), szare krzywe to rury o różnej chropowatości z Colebrooka-White'a, pomarańczowa to wybrana ε. Żółty pas to strefa przejściowa 2100–3100, gdzie λ nie da się jednoznacznie określić. Przy dużym Re krzywe się wypłaszczają: to strefa kwadratowa.">
+  <LambdaChart client:visible />
+</VizFrame>
+
+<Callout typ="uwaga" tytul="Do sprawdzenia w notatkach">
+Na slajdzie z definicją chropowatości względnej wzór nie odczytał się z PDF-u. Na stronie przyjmuję ε = k/D. Sprawdź w zeszycie, czy nie było k/R.
+</Callout>
+
+## Typowe zadanie
+
+**Rurociąg z olejem** (ćwiczenia, przykład 23): olej (ν = 1,5·10⁻⁴ m²/s) płynie rurociągiem o średnicy d = 0,15 m i długości L = 5000 m ze strumieniem Q = 0,0208 m³/s. Ile wynosi wysokość strat?
+
+1. Prędkość: $v = \dfrac{4Q}{\pi d^2} = \dfrac{4 \cdot 0{,}0208}{\pi \cdot 0{,}15^2} \approx 1{,}18\ \text{m/s}$.
+2. Re: $Re = \dfrac{v d}{\nu} = \dfrac{1{,}18 \cdot 0{,}15}{1{,}5\cdot10^{-4}} \approx 1180 < 2100$, przepływ laminarny.
+3. λ: $\lambda = 64/Re \approx 0{,}054$.
+4. Darcy: $h_{str} = \lambda \dfrac{L}{d}\dfrac{v^2}{2g} = \dfrac{64 \cdot 5000 \cdot 1{,}18^2}{1180 \cdot 0{,}15 \cdot 2 \cdot 9{,}81} \approx 128\ \text{m}$.
+
+128 m słupa oleju to sporo, dlatego długie rurociągi mają pompy co kilkadziesiąt kilometrów.
+
+<Callout typ="auto" tytul="W samochodzie: układ chłodzenia i dolot">
+Pompa wody musi pokonać sumę strat w kanałach bloku, wężach, termostacie i chłodnicy: każde kolano i przewężenie to kolejne ξ v²/(2g). Dlatego przewody mają łagodne łuki, a zbyt wąski wąż albo zapchana chłodnica od razu zmniejszają przepływ. W układzie dolotowym liczą się te same straty: filtr powietrza, kolana i przepustnica obniżają ciśnienie przed cylindrami, co zmniejsza napełnienie i moc.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Najpierw Re, potem wzór na λ">
+Nie wybieraj wzoru na λ, zanim nie policzysz Re. 64/Re w przepływie turbulentnym albo Blasius w laminarnym dadzą bzdurę.
+</Callout>
+
+<Callout typ="pulapka" tytul="Prędkość w stracie miejscowej">
+Przy zmianie przekroju ustal, z którą prędkością (przed czy za przeszkodą) liczony jest ξ. To musi się zgadzać z tabelą, z której bierzesz ξ.
+</Callout>
+
+<Callout typ="pulapka" tytul="Wartości ξ i k">
+Współczynników strat miejscowych i chropowatości nie zgaduj. Bierze się je z tabel albo z treści zadania. W wykładzie jest tabela orientacyjnych ξ (slajd 116), ale nie odczytała się z PDF-u.
+</Callout>

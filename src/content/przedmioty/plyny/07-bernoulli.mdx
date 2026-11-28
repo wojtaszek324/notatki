@@ -1,0 +1,132 @@
+---
+title: Równanie Bernoulliego
+przedmiot: plyny
+kolejnosc: 7
+tagi: [Bernoulli, Venturi, Pitot, Prandtl, lewar, kawitacja]
+zrodlo: wykład (slajdy 75–89), ćwiczenia (przykład 17), laboratorium (prędkość lokalna)
+weryfikacja: do-sprawdzenia
+opis: Energia strugi płynu i jej zastosowania pomiarowe
+powiazane: []
+---
+
+import VenturiTube from '../../../components/viz/plyny/VenturiTube';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Równanie Bernoulliego to **zasada zachowania energii** dla płynącej cieczy doskonałej. W strudze są trzy „konta” energii: ruch (prędkość), ciśnienie i wysokość. Ich suma się nie zmienia. Jeśli więc płyn przyspiesza (np. w przewężeniu), to musi mu **spaść ciśnienie**. Na tej jednej obserwacji działają zwężka Venturiego, rurka Pitota i lewar.
+
+## Pojęcia
+
+<Concept nazwa="Założenia Bernoulliego">
+Płyn doskonały (bez lepkości), nieściśliwy, przepływ ustalony, ruch wzdłuż jednej linii prądu, tylko siła ciężkości.
+</Concept>
+
+<Concept nazwa="Wysokość prędkości, ciśnienia i niwelacyjna" symbol="\tfrac{v^2}{2g},\ \tfrac{p}{\gamma},\ z">
+Każdy człon równania ma jednostkę metra. To wysokość słupa cieczy, który „odpowiada” danej formie energii.
+</Concept>
+
+<Concept nazwa="Linia energii">
+Linia na wysokości $\tfrac{v^2}{2g} + \tfrac{p}{\gamma} + z$. Dla płynu doskonałego jest pozioma.
+</Concept>
+
+<Concept nazwa="Ciśnienie statyczne, dynamiczne, całkowite" symbol="p_0,\ p_d,\ p_1">
+Statyczne to „zwykłe” ciśnienie w płynącym płynie. Dynamiczne $p_d = \rho v^2/2$ to ciśnienie, które daje zatrzymanie strugi. Całkowite to ich suma, mierzona w punkcie spiętrzenia przed przeszkodą.
+</Concept>
+
+<Concept nazwa="Kawitacja">
+Gdy ciśnienie spadnie do ciśnienia wrzenia cieczy, tworzą się pęcherzyki pary, które zaraz gwałtownie się zapadają. Daje to hałas, drgania i niszczy materiał.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Równanie Bernoulliego"
+  tex="\frac{v_1^2}{2g} + \frac{p_1}{\gamma} + z_1 = \frac{v_2^2}{2g} + \frac{p_2}{\gamma} + z_2"
+  symbole={[
+    { s: 'v', opis: 'prędkość w przekroju', j: 'm/s' },
+    { s: 'p', opis: 'ciśnienie w przekroju', j: 'Pa' },
+    { s: '\\gamma', opis: 'ciężar właściwy cieczy (ρg)', j: 'N/m³' },
+    { s: 'z', opis: 'wysokość przekroju nad poziomem odniesienia', j: 'm' },
+  ]}
+>
+Suma wysokości prędkości, ciśnienia i położenia jest taka sama w każdym przekroju strugi. Zawsze używaj go razem z **równaniem ciągłości**, bo zwykle masz dwie niewiadome (prędkość i ciśnienie).
+</Formula>
+
+<Formula
+  nazwa="Postać energetyczna (na 1 kg)"
+  tex="\frac{v^2}{2} + \frac{p}{\rho} + g z = \text{const}"
+>
+To samo równanie pomnożone przez g. Każdy człon to energia na kilogram płynu: kinetyczna, ciśnienia i potencjalna. Wyprowadza się je z równań ruchu Eulera (tzw. całka Bernoulliego).
+</Formula>
+
+<Formula
+  nazwa="Zwężka Venturiego"
+  tex="\begin{gathered} Q = \frac{1}{\sqrt{1 - m^2}}\cdot\frac{\pi d^2}{4}\sqrt{\frac{2\,\Delta p}{\rho}} \\ m = \frac{S_2}{S_1} = \left(\frac{d}{D}\right)^2 \end{gathered}"
+  symbole={[
+    { s: 'Q', opis: 'strumień objętości', j: 'm³/s' },
+    { s: 'm', opis: 'moduł zwężki', j: '–' },
+    { s: 'd, D', opis: 'średnica gardzieli i rury', j: 'm' },
+    { s: '\\Delta p', opis: 'różnica ciśnień rura – gardziel', j: 'Pa' },
+  ]}
+>
+Mierzysz różnicę ciśnień (np. manometrem), a wzór daje strumień. Dla cieczy rzeczywistej mnoży się go przez współczynnik k = 0,96–1 (z wykładu).
+</Formula>
+
+<Formula
+  nazwa="Rurka Pitota / Prandtla"
+  tex="\begin{gathered} p_1 = p_0 + \frac{\rho v_0^2}{2} \\ v_0 = \sqrt{\frac{2\,(p_1 - p_0)}{\rho}} \end{gathered}"
+  symbole={[
+    { s: 'p_1', opis: 'ciśnienie całkowite (w punkcie spiętrzenia)', j: 'Pa' },
+    { s: 'p_0', opis: 'ciśnienie statyczne', j: 'Pa' },
+    { s: 'v_0', opis: 'prędkość strumienia', j: 'm/s' },
+  ]}
+>
+Struga zatrzymuje się na czubku rurki, więc cała energia ruchu zamienia się w ciśnienie. Różnica całkowitego i statycznego daje prędkość. Rurka Prandtla mierzy oba ciśnienia naraz.
+</Formula>
+
+<Formula
+  nazwa="Lewar"
+  tex="\begin{gathered} v_2 = \sqrt{2 g H} \\ p_1 = p_0 - \gamma\,(H + h) \end{gathered}"
+  symbole={[
+    { s: 'H', opis: 'różnica poziomów zwierciadła i wylotu', j: 'm' },
+    { s: 'h', opis: 'wysokość szczytu lewara nad zwierciadłem', j: 'm' },
+    { s: 'p_1', opis: 'ciśnienie w najwyższym punkcie lewara', j: 'Pa' },
+  ]}
+>
+W najwyższym punkcie ciśnienie jest **niższe** od atmosferycznego. Gdy h jest za duże, spada do ciśnienia wrzenia i pojawia się kawitacja.
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Zwężka Venturiego" podpis="Pomarańczowa przerywana linia to linia energii (stała), niebieska to linia ciśnień. W gardzieli prędkość rośnie, a ciśnienie spada, co widać w środkowym piezometrze. Mocno zwęź rurę przy dużym Q, a ciśnienie w gardzieli spadnie poniżej atmosferycznego (podciśnienie). Tak działa gaźnik.">
+  <VenturiTube client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Zwężka z manometrem rtęciowym** (ćwiczenia, przykład 17): rura d₁ = 0,2 m, gardziel d₂ = 0,1 m, woda (ρ = 1000 kg/m³), Q = 360 m³/h, w manometrze rtęć (ρ<sub>Hg</sub> = 13 600 kg/m³). Jaka będzie różnica poziomów rtęci h?
+
+1. Bernoulli dla przekrojów 1 i 2 (z₁ = z₂): $\dfrac{p_1 - p_2}{\gamma} = \dfrac{v_2^2 - v_1^2}{2g}$.
+2. Ciągłość: $v_1 = m\,v_2$, $m = (d_2/d_1)^2 = 1/4$. Stąd $\Delta p = \dfrac{\rho v_2^2}{2}(1 - m^2)$.
+3. Manometr: $\Delta p = g h (\rho_{Hg} - \rho)$.
+4. Prędkość w gardzieli: $v_2 = \dfrac{4Q}{\pi d_2^2} = 12{,}73\ \text{m/s}$.
+5. $h = \dfrac{\rho v_2^2 (1 - m^2)}{2 g (\rho_{Hg} - \rho)} = \dfrac{1000 \cdot 12{,}73^2 \cdot (1 - 1/16)}{2 \cdot 9{,}81 \cdot 12\,600} \approx 0{,}61\ \text{m}$.
+
+<Callout typ="auto" tytul="W samochodzie: gaźnik, Pitot i aerodynamika">
+**Gaźnik** to zwężka Venturiego: w gardzieli powietrze przyspiesza, ciśnienie spada i zasysa paliwo z dyszy. Im więcej powietrza, tym większe podciśnienie i tym więcej paliwa. **Rurki Pitota** mierzą prędkość w tunelach aerodynamicznych i na bolidach w testach. Bernoulli tłumaczy też, czemu pod płaską podłogą auta wyścigowego, gdzie powietrze płynie szybko, powstaje podciśnienie dociskające auto do drogi.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Nie zapomnij o ciągłości">
+Samo równanie Bernoulliego nie wystarczy, gdy nie znasz obu prędkości. Prawie zawsze potrzebujesz też $v_1 S_1 = v_2 S_2$.
+</Callout>
+
+<Callout typ="pulapka" tytul="Wspólny poziom odniesienia">
+z₁ i z₂ mierz od **tego samego** poziomu. Najprościej przyjąć oś rury albo niższy przekrój jako z = 0.
+</Callout>
+
+<Callout typ="pulapka" tytul="Bernoulli dla płynu rzeczywistego">
+W prawdziwej rurze linia energii opada przez straty. Wtedy po prawej stronie dochodzi wysokość strat, opisana w temacie o stratach ciśnienia.
+</Callout>

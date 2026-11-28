@@ -1,5 +1,4 @@
 // Suwak z widoczną wartością i jednostką. Min. 44 px wysokości na dotyk.
-import type { JSX } from 'preact';
 
 interface Props {
   label: string;
@@ -15,7 +14,7 @@ interface Props {
 
 export default function Slider({ label, value, min, max, step = 1, unit = '', digits = 0, onInput }: Props) {
   const id = `s-${label.replace(/\W+/g, '-')}-${Math.round(min)}-${Math.round(max)}`;
-  const handle = (e: JSX.TargetedEvent<HTMLInputElement>) => onInput(Number(e.currentTarget.value));
+  const handle = (e: Event) => onInput(Number((e.currentTarget as HTMLInputElement).value));
   return (
     <div class="slider">
       <label for={id} class="slider__label">

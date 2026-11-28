@@ -1,0 +1,119 @@
+---
+title: Wypływ ze zbiornika
+przedmiot: plyny
+kolejnosc: 8
+tagi: [Torricelli, wypływ ustalony, wypływ nieustalony, czas opróżniania]
+zrodlo: wykład (slajdy 90–92), ćwiczenia (przykłady 18–20), laboratorium (wypływ przez małe otwory)
+weryfikacja: do-sprawdzenia
+opis: Jak szybko ciecz wypływa z otworu i ile trwa opróżnianie zbiornika
+powiazane: []
+---
+
+import TankDrain from '../../../components/viz/plyny/TankDrain';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Ciecz wypływająca z małego otworu na głębokości H ma taką prędkość, jakby **spadła swobodnie z wysokości H** (wzór Torricellego). Gdy nic nie dolewamy, poziom opada, ciśnienie maleje i wypływ zwalnia. Czas opróżniania liczy się z prostej całki: ile cieczy ubywa w czasie dt = ile wypłynęło przez otwór.
+
+## Pojęcia
+
+<Concept nazwa="Mały otwór">
+Otwór o polu f dużo mniejszym od pola zwierciadła S. Wtedy prędkość opadania zwierciadła można pominąć.
+</Concept>
+
+<Concept nazwa="Wypływ ustalony">
+Poziom w zbiorniku jest stały (H = const), bo ciecz jest dolewana.
+</Concept>
+
+<Concept nazwa="Wypływ nieustalony">
+Poziom opada w czasie, więc zmienia się też prędkość wypływu.
+</Concept>
+
+<Concept nazwa="Kontrakcja strugi" symbol="\beta">
+Za otworem struga się zwęża i ma przekrój f₀ = β f, mniejszy niż sam otwór.
+</Concept>
+
+<Concept nazwa="Współczynniki prędkości i wydatku" symbol="\varphi,\ \mu">
+φ poprawia prędkość na lepkość (z wykładu φ = 0,96–0,98), a μ = β φ poprawia cały wydatek. Wartość μ zależy od kształtu otworu i podaje się ją w zadaniu.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Wzór Torricellego"
+  tex="v_t = \sqrt{2 g H}"
+  symbole={[
+    { s: 'v_t', opis: 'teoretyczna prędkość wypływu', j: 'm/s' },
+    { s: 'H', opis: 'wysokość zwierciadła nad otworem', j: 'm' },
+  ]}
+>
+Bernoulli między zwierciadłem (v ≈ 0, ciśnienie p₀) a strugą w otworze (ciśnienie też p₀). Dla zamkniętego zbiornika z nadciśnieniem na zwierciadle: $v^2 = \dfrac{2(p_1 - p_0)}{\rho} + 2gH$.
+</Formula>
+
+<Formula
+  nazwa="Wypływ cieczy rzeczywistej"
+  tex="\begin{gathered} v_{rz} = \varphi\sqrt{2gH} \\ Q_{rz} = \mu\, f \sqrt{2 g H},\quad \mu = \beta\,\varphi \end{gathered}"
+  symbole={[
+    { s: 'f', opis: 'pole otworu', j: 'm²' },
+    { s: '\\mu', opis: 'współczynnik wydatku', j: '–' },
+    { s: '\\varphi', opis: 'współczynnik prędkości', j: '–' },
+    { s: '\\beta', opis: 'współczynnik kontrakcji', j: '–' },
+  ]}
+/>
+
+<Formula
+  nazwa="Czas wypływu (wypływ nieustalony)"
+  tex="T = \int_h^H \frac{S(z)\, dz}{\mu f \sqrt{2 g z} - q}"
+  symbole={[
+    { s: 'S(z)', opis: 'pole zwierciadła na wysokości z (zależy od kształtu zbiornika)', j: 'm²' },
+    { s: 'q', opis: 'dopływ do zbiornika (0, gdy nic nie dolewamy)', j: 'm³/s' },
+    { s: 'H, h', opis: 'poziom początkowy i końcowy', j: 'm' },
+  ]}
+>
+Bilans: w czasie dt ze zbiornika ubywa S(z)·dz cieczy, a przez otwór wypływa (μ f √(2gz) − q)·dt. Najtrudniejsza część zadań to zapisanie S(z) dla danego kształtu (walec, stożek, kula).
+</Formula>
+
+<Formula
+  nazwa="Walec bez dopływu (S = const, q = 0, do pustego)"
+  tex="T = \frac{S}{\mu f}\sqrt{\frac{2H}{g}}"
+>
+Wychodzi ze wzoru ogólnego po scałkowaniu $\int_0^H z^{-1/2}dz = 2\sqrt{H}$. Opróżnienie trwa **dwa razy dłużej** niż wypłynięcie tej samej objętości przy stałym poziomie H.
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Opróżnianie zbiornika" podpis="Zbiornik ma średnicę 1 m. Przesuwaj czas: na początku poziom spada szybko, potem coraz wolniej, bo maleje ciśnienie nad otworem. Dwa razy większy otwór skraca czas czterokrotnie.">
+  <TankDrain client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Czas opróżniania zbiornika kulistego** (ćwiczenia, przykład 18): kula o promieniu R, całkowicie wypełniona, opróżnia się przez mały otwór f w dnie, współczynnik wydatku μ.
+
+1. Oś z od otworu w górę. Pole zwierciadła na wysokości z to koło o promieniu r: $r^2 = R^2 - (z - R)^2 = 2Rz - z^2$, więc $S(z) = \pi(2Rz - z^2)$.
+2. Wzór ogólny z q = 0, od 2R do 0: $T = \displaystyle\int_0^{2R}\frac{\pi(2Rz - z^2)\,dz}{\mu f\sqrt{2gz}}$.
+3. Rozbij na dwie całki potęgowe: $\int_0^{2R} z^{1/2}dz = \tfrac{2}{3}(2R)^{3/2}$ i $\int_0^{2R} z^{3/2}dz = \tfrac{2}{5}(2R)^{5/2}$.
+4. Po uproszczeniu: $T = \dfrac{16\,\pi R^2\sqrt{R}}{15\,\mu f\sqrt{g}}$.
+
+Wynik sprawdziłem numerycznie, całkując wzór ogólny w teście.
+
+**Szybkie liczby:** z otworu 2 m pod zwierciadłem woda wylatuje z prędkością $\sqrt{2\cdot9{,}81\cdot2} \approx 6{,}26\ \text{m/s}$ (Torricelli, bez strat).
+
+<Callout typ="auto" tytul="W samochodzie: spust oleju i płynu chłodniczego">
+Gdy spuszczasz olej z miski albo płyn z chłodnicy, strumień na początku jest mocny, a potem słabnie, dokładnie jak w tym temacie. Odkręcenie korka wlewu przyspiesza spuszczanie, bo nad cieczą nie tworzy się podciśnienie. Gorący olej spływa też szybciej, bo ma mniejszą lepkość (więcej o lepkości w temacie o przepływach lepkich).
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Granice całki">
+Przy oznaczeniu z jako wysokości nad otworem całkuj od h (końcowy) do H (początkowy), żeby czas wyszedł dodatni. Minus w bilansie znika przy zamianie granic.
+</Callout>
+
+<Callout typ="pulapka" tytul="S(z) to pole zwierciadła, nie otworu">
+W liczniku jest przekrój zbiornika na danej wysokości, w mianowniku pole otworu f.
+</Callout>
+
+<Callout typ="pulapka" tytul="Dopływ q">
+Jeśli do zbiornika coś dopływa, poziom może się ustabilizować, gdy μ f √(2gz) = q. Poniżej tej wysokości zbiornik nigdy się nie opróżni.
+</Callout>
