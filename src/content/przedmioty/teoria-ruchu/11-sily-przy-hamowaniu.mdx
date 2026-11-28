@@ -1,0 +1,131 @@
+---
+title: Siły na kołach przy hamowaniu i rozdział sił
+przedmiot: teoria-ruchu
+kolejnosc: 11
+tagi: [hamowanie, reakcje na kołach, rozdział sił hamowania, punkt k0, pytanie 11, pytanie 12]
+zrodlo: skrypt z wykładów (rozdz. 5.1, s. 83–90), pytania egzaminacyjne 11 i 12
+weryfikacja: do-sprawdzenia
+opis: Hamowanie dociąża przód, a hamulce dzielą siłę w stałej proporcji. Która oś zablokuje się pierwsza?
+powiazane: [teoria-ruchu/10-reakcje-na-kolach, teoria-ruchu/12-pasmo-projektowania]
+---
+
+import BrakeSplit from '../../../components/viz/teoria-ruchu/BrakeSplit';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Przy hamowaniu siła bezwładności działa w środku masy do przodu, więc **przód się dociąża, a tył odciąża**, odwrotnie niż przy przyspieszaniu. Hamulce zwykle dzielą siłę w stałej proporcji φ (np. 70% na przód). Nacisk na osie zmienia się z intensywnością hamowania, a φ nie, więc przy jakiejś intensywności jedna oś dojdzie do granicy przyczepności wcześniej. Ta granica to **punkt k<sub>0</sub>**. Na drodze o przyczepności mniejszej niż k<sub>0</sub> pierwszy blokuje się przód, a na lepszej tył.
+
+## Pojęcia
+
+<Concept nazwa="Model hamowanego auta (rys. 5.1)">
+Ten sam model co przy napędzie (rys. 4.1), tylko z odwróconymi znakami X<sub>p</sub>, X<sub>t</sub> i B. Siły hamowania H<sub>p</sub> i H<sub>t</sub> działają do tyłu w punktach styku kół, a siła bezwładności B w środku masy do przodu.
+</Concept>
+
+<Concept nazwa="Współczynnik rozdziału sił hamowania" symbol="\varphi = H_p / H">
+Jaka część całkowitej siły hamowania przypada na oś przednią. Czasem podaje się też χ = H<sub>p</sub>/H<sub>t</sub>. Bez regulatora φ jest stałe, bo ustalają je wymiary hamulców (średnice tłoczków, promienie tarcz).
+</Concept>
+
+<Concept nazwa="Intensywność hamowania" symbol="z = a / g">
+Opóźnienie auta w ułamkach g. Na spadku liczy się x = z/cos α + tg α, a pod górę z minusem przy tg α.
+</Concept>
+
+<Concept nazwa="Współczynniki sił stycznych" symbol="k_p,\ k_t">
+Siła hamowania osi podzielona przez jej nacisk, k = H/Z. Oś blokuje się, gdy k dojdzie do μ.
+</Concept>
+
+<Concept nazwa="Punkt k₀">
+Intensywność, przy której k<sub>p</sub> = k<sub>t</sub> = z, więc obie osie wykorzystują przyczepność tak samo. Tylko na drodze o μ = k<sub>0</sub> auto hamuje z pełnym opóźnieniem μ·g bez blokowania.
+</Concept>
+
+<Concept nazwa="Wykorzystanie przyczepności" symbol="\varepsilon = z / \mu">
+Jaką część opóźnienia możliwego na tej drodze auto osiągnie, zanim zablokuje się pierwsza oś.
+</Concept>
+
+## Wzory
+
+**Jak wyznaczyć siły na kołach przy hamowaniu** (pytanie 11): narysuj model z rys. 5.1, zapisz dwa rzuty sił i sumę momentów względem styku kół osi tylnej z drogą. Opór powietrza pomija się „na korzyść pewności”, a przy opóźnieniach 4–5 m/s² momenty bezwładności kół i oporu toczenia się znoszą.
+
+<Formula
+  nazwa="Równowaga sił"
+  tex="\begin{gathered} X_p + X_t + W_p - G' \sin\alpha - B = 0 \\ Z_p + Z_t - G' \cos\alpha = 0 \end{gathered}"
+>
+Wzory 5.1 i 5.2, z B = G′·a/g. Dalej H<sub>p</sub> = X<sub>p</sub> i H<sub>t</sub> = X<sub>t</sub> (5.3).
+</Formula>
+
+<Formula
+  nazwa="Siły hamowania na osiach"
+  tex="\begin{gathered} H = H_p + H_t \\ H_p = \varphi H \qquad H_t = (1 - \varphi)\, H \end{gathered}"
+>
+Wzory 5.4, 5.9 i 5.10. Na spadku H = G′(z + sin α).
+</Formula>
+
+<Formula
+  nazwa="Reakcje normalne przy hamowaniu"
+  tex="\begin{gathered} Z_p = G' \Big[\frac{c}{l}\cos\alpha + \frac{h}{l}\Big(\frac{a}{g} + \sin\alpha\Big)\Big] \\ Z_t = G' \Big[\frac{b}{l}\cos\alpha - \frac{h}{l}\Big(\frac{a}{g} + \sin\alpha\Big)\Big] \end{gathered}"
+>
+Wzory 5.12 i 5.13. Porównaj z tematem 10: przy przyspieszaniu człon z h/l ma przeciwne znaki.
+</Formula>
+
+<Formula
+  nazwa="Współczynnik rozdziału"
+  tex="\varphi = \frac{H_p}{H_p + H_t} \qquad \chi = \frac{H_p}{H_t} = \frac{\varphi}{1 - \varphi}"
+>
+Wzory 5.5–5.7.
+</Formula>
+
+<Formula
+  nazwa="Współczynniki sił stycznych"
+  tex="\begin{gathered} k_p = \frac{\varphi\, x}{\dfrac{c}{l} + \dfrac{h}{l}\, x} \qquad k_t = \frac{(1 - \varphi)\, x}{\dfrac{b}{l} - \dfrac{h}{l}\, x} \\[4pt] x = \frac{z}{\cos\alpha} + \operatorname{tg}\alpha \end{gathered}"
+>
+Wzory 5.20–5.22. Na płaskiej drodze x = z.
+</Formula>
+
+<Formula
+  nazwa="Punkt k₀"
+  tex="k_0 = \frac{\varphi - \dfrac{c}{l}}{\dfrac{h}{l}}"
+>
+Wzór 5.24, z warunku k<sub>p</sub> = k<sub>t</sub> = x.
+</Formula>
+
+<Formula
+  nazwa="Intensywność przy blokowaniu osi"
+  tex="\begin{gathered} z_p = \frac{\mu\, \dfrac{c}{l}}{\varphi - \dfrac{h}{l}\,\mu} \qquad z_t = \frac{\mu\, \dfrac{b}{l}}{1 - \varphi + \dfrac{h}{l}\,\mu} \\[4pt] \varepsilon = \frac{\min(z_p,\ z_t)}{\mu} \end{gathered}"
+>
+Wzory 5.36 i 5.37: z k<sub>p</sub> = μ albo k<sub>t</sub> = μ.
+</Formula>
+
+**Ile wynosi φ** (pytanie 12): dla typowego auta osobowego 60/40 albo 70/30, z przewagą przodu. Tej wartości nie ma w skrypcie wprost. Pochodzi z opracowania pytań egzaminacyjnych.
+
+**Dlaczego przód powinien blokować się pierwszy:** auto z zablokowanym przodem jedzie dalej prosto, tylko przestaje skręcać. Auto z zablokowanym tyłem traci stateczność i może się obrócić. Dlatego pasmo projektowania (temat 12) wymaga, żeby do pewnej przyczepności pierwszy blokował się przód.
+
+**Wpływ obciążenia** (rys. 5.4): gdy ładunek przesuwa środek masy do tyłu, c/l maleje, więc k<sub>0</sub> rośnie. Gdy ładunek podnosi środek masy, h/l rośnie i k<sub>0</sub> maleje. Puste i obciążone auto ma inne k<sub>0</sub>, choć φ się nie zmieniło.
+
+## Wizualizacja
+
+<VizFrame tytul="Która oś blokuje się pierwsza" podpis="Niebieska krzywa to k_p, pomarańczowa k_t, a przerywana prosta to k = z. Krzywe przecinają ją w punkcie k₀. Pozioma linia to przyczepność μ. Kropka na linii μ pokazuje, przy jakiej intensywności pierwsza oś dojdzie do μ. Przesuń μ ponad k₀ i zobacz, że wtedy pierwszy blokuje się tył.">
+  <BrakeSplit client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Która oś zablokuje się pierwsza?** (liczby wyliczone w teście) Auto z b/l = 0,4, c/l = 0,6, h/l = 0,22 i φ = 0,75. Te wymiary przyjąłem jako przykład.
+
+1. Punkt k<sub>0</sub>: $k_0 = \dfrac{0{,}75 - 0{,}6}{0{,}22} \approx 0{,}68$.
+2. Mokry asfalt, μ = 0,5 &lt; k<sub>0</sub>: pierwszy blokuje się przód, przy $z_p = \dfrac{0{,}5 \cdot 0{,}6}{0{,}75 - 0{,}22 \cdot 0{,}5} \approx 0{,}469$, czyli ε ≈ 94%.
+3. Suchy asfalt, μ = 0,9 &gt; k<sub>0</sub>: pierwszy blokuje się tył, przy $z_t = \dfrac{0{,}9 \cdot 0{,}4}{1 - 0{,}75 + 0{,}22 \cdot 0{,}9} \approx 0{,}80$, czyli ε ≈ 89%.
+4. Reakcje przy z = 0,8: $Z_p = (0{,}6 + 0{,}22 \cdot 0{,}8)\,G' = 0{,}776\,G'$ i $Z_t = 0{,}224\,G'$. Statycznie było 0,6 G′ i 0,4 G′.
+
+<Callout typ="auto" tytul="W samochodzie: dlaczego tarcze z przodu są większe">
+Przy mocnym hamowaniu przód niesie trzy czwarte ciężaru (przykład wyżej), więc potrzebuje większych hamulców. W wielu autach z tyłu są nadal bębny albo mniejsze tarcze. Dzisiejsze auta zamiast stałego φ mają elektroniczny rozdział sił (EBD), który działa przez ABS.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="φ to nie rozkład nacisków">
+φ to podział siły hamowania między osie, ustalony przez hamulce. Rozkład nacisków c/l i b/l wynika z położenia środka masy. Tylko gdy są sobie równe w trakcie hamowania (w punkcie k<sub>0</sub>), obie osie blokują się jednocześnie.
+</Callout>
+
+<Callout typ="pulapka" tytul="Znaki przy hamowaniu">
+Wzory na reakcje wyglądają jak przy przyspieszaniu, ale człon h/l zmienia znak. Przy hamowaniu dociąża się **przód**.
+</Callout>

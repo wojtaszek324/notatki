@@ -1,0 +1,72 @@
+---
+title: Układ ABS i kryteria sterowania
+przedmiot: teoria-ruchu
+kolejnosc: 13
+tagi: [ABS, poślizg względny, opóźnienie kątowe koła, select low, mu-split, pytanie 14]
+zrodlo: skrypt z wykładów (rozdz. 5.6, s. 104–109), pytanie egzaminacyjne 14
+weryfikacja: do-sprawdzenia
+opis: Po czym ABS poznaje, że koło zaraz się zablokuje, i co wtedy robi z ciśnieniem
+powiazane: [teoria-ruchu/09-przyczepnosc, teoria-ruchu/12-pasmo-projektowania]
+---
+
+import AbsCycle from '../../../components/viz/teoria-ruchu/AbsCycle';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+ABS pilnuje, żeby koło hamowało przy poślizgu blisko szczytu krzywej μ(s) z tematu 9, a nie przy kole zablokowanym. Gdy uzna, że koło za bardzo zwalnia, **odcina albo obniża ciśnienie** w jego hamulcu. Gdy koło znów się rozpędzi, **ciśnienie rośnie**. To powtarza się kilka razy na sekundę. O tym, kiedy koło „za bardzo zwalnia”, decyduje **kryterium sterowania**. Skrypt podaje cztery.
+
+## Kryteria sterowania (pytanie 14)
+
+<Concept nazwa="1. Kryterium poślizgu względnego (rys. 5.19)">
+Gdy prędkość obwodowa koła v<sub>k</sub> spadnie poniżej 0,8 prognozowanej prędkości auta v<sub>s</sub> (poślizg większy niż 20%), ciśnienie jest odcinane. Gdy v<sub>k</sub> wróci powyżej 0,8 v<sub>s</sub>, ciśnienie znów rośnie. Słabość: trzeba z góry założyć, jak szybko auto zwalnia, a to zależy od drogi.
+</Concept>
+
+<Concept nazwa="2. Kryterium programowania prędkości pojazdu (rys. 5.20)">
+Układ mierzy prędkość kół w chwilach odhamowania (wtedy koło kręci się prawie jak auto) i z tego liczy rzeczywiste opóźnienie auta. W ten sposób „uczy się” przyczepności i poprawia prognozę v<sub>s</sub>.
+</Concept>
+
+<Concept nazwa="3. Kryterium opóźnienia kątowego koła (rys. 5.21)">
+Gdy opóźnienie kątowe koła przekroczy próg, ciśnienie jest obniżane, a gdy koło zacznie przyspieszać ponad próg, ciśnienie jest podawane. Próg zależy od momentu bezwładności koła z hamulcem, siły, jaką przeniesie opona, i momentu hamującego.
+</Concept>
+
+<Concept nazwa="4. Połączenie kryteriów, regulator trójstanowy (rys. 5.22, 5.23)">
+Łączy poślizg, opóźnienie kątowe i prędkość referencyjną. Ma trzy stany ciśnienia: narastanie, **utrzymanie** i spadek. Po przekroczeniu progu opóźnienia kątowego ciśnienie się zatrzymuje, aż koło dojdzie do prędkości referencyjnej. Po kilku cyklach na równej drodze układ trzyma stałe, optymalne ciśnienie. Na tej zasadzie działa ABS Boscha.
+</Concept>
+
+## Różna przyczepność pod kołami (μ-split)
+
+Gdy lewe koła są na lodzie, a prawe na asfalcie, siły hamowania po bokach się różnią i auto chce się obrócić. Skrypt podaje sposoby sterowania:
+
+- **select low**: wszystkie koła hamowane jak koło na najgorszej nawierzchni. Auto jest stabilne, ale droga hamowania długa.
+- **select high**: sterowanie według koła na lepszej nawierzchni. Hamuje mocniej, ale koło na lodzie się blokuje.
+- **individual control**: każde koło kierowane sterowane osobno.
+- **YMR** (yaw moment reduction, zmniejszanie momentu obrotowego): ciśnienie po „dobrej” stronie narasta przez ograniczony czas albo wolniej, albo jedno i drugie. Kierowca zdąży skontrować kierownicą.
+
+## Wizualizacja
+
+<VizFrame tytul="Cykle pracy ABS" podpis="Niebieska linia to prędkość auta, pomarańczowa to prędkość obwodowa koła, a przerywana szara to próg 0,8 v_s z kryterium poślizgu. Pod spodem jest ciśnienie w hamulcu. Bez ABS koło spada do zera i tak zostaje. To poglądowy model ćwiartki auta (400 kg na koło, od 90 km/h) z krzywymi μ(s) z tematu 9, a nie dane konkretnego układu. Porównaj drogę na żwirze: tam ABS ją wydłuża.">
+  <AbsCycle client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Ile daje ABS na suchym asfalcie?** (liczby wyliczone w teście, model z wykresu)
+
+1. Na suchym asfalcie z rys. 3.8 szczyt μ to 1,03, a koło zablokowane ma 0,9. Najlepszy możliwy zysk to więc ok. 14% większa siła.
+2. Model z kryterium poślizgu względnego od 90 km/h hamuje na ok. 35 m, z zablokowanym kołem na ok. 37 m. Zysk jest mniejszy niż 14%, bo przy prostym kryterium „0,8 v<sub>s</sub>” koło co cykl wpada za szczyt krzywej i ciśnienie spada za bardzo.
+3. Na żwirze koło zablokowane ma większe μ niż szczyt (0,52 i 0,47), bo przed kołem usypuje się klin z kamieni. Model z ABS hamuje tam dłużej niż bez ABS.
+
+<Callout typ="auto" tytul="W samochodzie: pulsujący pedał">
+Gdy ABS działa, pedał hamulca drga i słychać terkotanie pompy. To normalne: zawory w modulatorze kilka razy na sekundę zmieniają ciśnienie. Nie wolno wtedy puszczać ani „pompować” hamulca, tylko mocno go trzymać i omijać przeszkodę kierownicą.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="ABS nie zawsze skraca drogę hamowania">
+Główny cel ABS to **sterowność**: koło, które się toczy, ma siłę boczną, więc auto skręca. Na suchym i mokrym asfalcie droga się zwykle skraca, ale na żwirze i świeżym śniegu może się wydłużyć.
+</Callout>
+
+<Callout typ="pulapka" tytul="v_s to prognoza, nie pomiar">
+ABS mierzy tylko prędkości kół. Prędkość auta v<sub>s</sub> musi oszacować, dlatego kryteria 2–4 w dużej mierze służą temu, żeby tę prognozę poprawić.
+</Callout>
