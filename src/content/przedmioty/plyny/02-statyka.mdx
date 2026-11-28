@@ -1,0 +1,137 @@
+---
+title: Statyka płynów
+przedmiot: plyny
+kolejnosc: 2
+tagi: [ciśnienie, Euler, Pascal, manometr]
+zrodlo: wykład (slajdy 33–47, 56)
+weryfikacja: do-sprawdzenia
+opis: Ciśnienie w cieczy w spoczynku, Pascal, manometry
+powiazane: []
+---
+
+import HydrostaticParadox from '../../../components/viz/plyny/HydrostaticParadox';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Ciecz w spoczynku naciska na wszystko jednakowo we wszystkich kierunkach. To ciśnienie rośnie **liniowo z głębokością** i zależy tylko od tego, jak głęboko jesteś, a nie od kształtu naczynia. Z tego jednego faktu wynikają prawo Pascala, naczynia połączone i działanie manometrów.
+
+## Pojęcia
+
+<Concept nazwa="Siły masowe">
+Działają na każdy kawałek masy płynu: ciężar, siły bezwładności. Opisujemy je jednostkową siłą masową q = [X, Y, Z] (siła na 1 kg).
+</Concept>
+
+<Concept nazwa="Siły powierzchniowe">
+Działają na powierzchnię: nacisk ścian, nacisk sąsiednich warstw płynu. W płynie w spoczynku zostaje z nich tylko ciśnienie.
+</Concept>
+
+<Concept nazwa="Twierdzenie Eulera">
+W płynie w spoczynku ciśnienie w danym punkcie **nie zależy od kierunku**. Dlatego ciśnienie jest zwykłą liczbą (skalarem), a nie wektorem.
+</Concept>
+
+<Concept nazwa="Ciśnienie bezwzględne, nadciśnienie, podciśnienie" symbol="p,\ p_n,\ p_p">
+Bezwzględne liczymy od próżni. Nadciśnienie to nadwyżka nad ciśnieniem barometrycznym p<sub>b</sub>, a podciśnienie to niedobór względem p<sub>b</sub>.
+</Concept>
+
+<Concept nazwa="Powierzchnia ekwipotencjalna">
+Powierzchnia, na której ciśnienie jest stałe. W zwykłym zbiorniku to poziome płaszczyzny, a zwierciadło cieczy jest jedną z nich.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Równania równowagi Eulera"
+  tex="\begin{gathered}X - \frac{1}{\rho}\frac{\partial p}{\partial x} = 0 \\ Y - \frac{1}{\rho}\frac{\partial p}{\partial y} = 0 \\ Z - \frac{1}{\rho}\frac{\partial p}{\partial z} = 0\end{gathered}"
+  symbole={[
+    { s: 'X,Y,Z', opis: 'składowe jednostkowej siły masowej', j: 'm/s²' },
+    { s: 'p', opis: 'ciśnienie', j: 'Pa' },
+    { s: '\\rho', opis: 'gęstość', j: 'kg/m³' },
+  ]}
+>
+Bilans sił na mały prostopadłościan płynu: siła masowa jest równoważona przez różnicę ciśnień na przeciwległych ściankach. Po zsumowaniu dostajemy postać zwartą $dp = \rho\,(X\,dx + Y\,dy + Z\,dz) = \rho\, dU$, gdzie U to potencjał sił masowych.
+</Formula>
+
+<Formula
+  nazwa="Ciśnienie hydrostatyczne"
+  tex="p(z) = p_b + \gamma\, z = p_b + \rho g z"
+  symbole={[
+    { s: 'p_b', opis: 'ciśnienie na zwierciadle (zwykle barometryczne)', j: 'Pa' },
+    { s: '\\gamma', opis: 'ciężar właściwy cieczy', j: 'N/m³' },
+    { s: 'z', opis: 'głębokość pod zwierciadłem (oś z w dół)', j: 'm' },
+  ]}
+>
+Ciśnienie = ciśnienie na powierzchni + ciężar słupa cieczy nad punktem, przypadający na 1 m². Wynika z równań Eulera dla X = Y = 0, Z = g.
+</Formula>
+
+<Formula
+  nazwa="Prawo Pascala"
+  tex="\begin{gathered}p^{*}_A = p_A + \Delta p \\ p^{*}_B = p_B + \Delta p\end{gathered}"
+>
+Jeśli w jednym miejscu zamkniętej cieczy podniesiesz ciśnienie o Δp, to **wszędzie** wzrośnie ono o to samo Δp.
+</Formula>
+
+<Formula
+  nazwa="Wzór manometryczny (U-rurka)"
+  tex="\Delta p = p_1 - p_2 = g\,h\,(\rho_m - \rho)"
+  symbole={[
+    { s: 'h', opis: 'różnica poziomów cieczy manometrycznej w ramionach', j: 'm' },
+    { s: '\\rho_m', opis: 'gęstość cieczy manometrycznej', j: 'kg/m³' },
+    { s: '\\rho', opis: 'gęstość płynu, którego ciśnienia porównujemy', j: 'kg/m³' },
+  ]}
+>
+W jednej, nieprzerwanej cieczy na tym samym poziomie ciśnienie jest takie samo (prawo naczyń połączonych). Zapisujesz ciśnienie w obu ramionach na poziomie dolnego menisku i porównujesz.
+</Formula>
+
+<Formula
+  nazwa="Napór na poziome dno"
+  tex="N = \gamma\, h\, S"
+  symbole={[
+    { s: 'N', opis: 'napór (siła) na dno', j: 'N' },
+    { s: 'h', opis: 'głębokość dna pod zwierciadłem', j: 'm' },
+    { s: 'S', opis: 'pole dna', j: 'm²' },
+  ]}
+>
+Nie zależy od kształtu naczynia ani od ilości cieczy. To **paradoks hydrostatyczny**: wąska i szeroka u góry kolumna o tym samym dnie i tej samej wysokości naciskają na dno tak samo.
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Paradoks hydrostatyczny" podpis="Zmieniaj poziom i gęstość. Kształt naczynia nie ma żadnego znaczenia: liczy się tylko wysokość słupa cieczy i pole dna.">
+  <HydrostaticParadox client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**U-rurka z wodą i cieczą manometryczną** (przykład własny do wzoru z wykładu): manometr różnicowy wypełniony cieczą o ρ<sub>m</sub> = 1600 kg/m³ mierzy różnicę ciśnień w rurze z wodą (ρ = 1000 kg/m³). Różnica poziomów h = 0,25 m. Ile wynosi Δp?
+
+1. Używamy wzoru manometrycznego: $\Delta p = g h (\rho_m - \rho)$.
+2. $\Delta p = 9{,}81 \cdot 0{,}25 \cdot (1600 - 1000) = 1471{,}5\ \text{Pa} \approx 1{,}47\ \text{kPa}$.
+
+Zwróć uwagę na nawias: woda nad cieczą manometryczną też „waży”, dlatego odejmujemy jej gęstość.
+
+<Callout typ="auto" tytul="W samochodzie: hamulce hydrauliczne">
+Pedał naciska na mały tłoczek w pompie hamulcowej, a ciśnienie (Pascal!) rozchodzi się po przewodach do dużych tłoczków w zaciskach. Siła rośnie tyle razy, ile razy większe jest pole tłoczka w zacisku: $F_2 = F_1 \cdot \dfrac{A_2}{A_1}$. Ten sam pomysł działa w podnośniku hydraulicznym w warsztacie.
+</Callout>
+
+<Formula
+  nazwa="Przełożenie hydrauliczne"
+  tex="F_2 = F_1\,\frac{A_2}{A_1}"
+  doSprawdzenia
+  symbole={[
+    { s: 'F_1, A_1', opis: 'siła i pole małego tłoka (pompa)', j: 'N, m²' },
+    { s: 'F_2, A_2', opis: 'siła i pole dużego tłoka (zacisk, podnośnik)', j: 'N, m²' },
+  ]}
+>
+Wynika wprost z prawa Pascala: to samo ciśnienie p = F/A działa na oba tłoki.
+</Formula>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Bezwzględne czy nadciśnienie?">
+Sprawdź, czy zadanie pyta o ciśnienie bezwzględne (z p<sub>b</sub>), czy o nadciśnienie (bez p<sub>b</sub>). Manometr pokazuje zwykle nadciśnienie.
+</Callout>
+
+<Callout typ="pulapka" tytul="Kierunek osi z">
+W notatkach oś z w statyce jest skierowana **w dół** (głębokość). Przy równowadze względnej i w Bernoullim oś z idzie w górę. Zawsze narysuj oś, zanim podstawisz znak.
+</Callout>
