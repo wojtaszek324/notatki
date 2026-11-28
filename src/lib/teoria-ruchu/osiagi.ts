@@ -14,7 +14,7 @@ export const oporDrogowyJedn = (f: number, alfa: number, theta = 1) => theta * (
 /** Wskaźnik dynamiczny D = q_n − q_p = (F_n − W_p) / G (2.70) */
 export const wskaznikDynamiczny = (Fn: number, Wp: number, ciezar: number) => (Fn - Wp) / ciezar;
 
-/** Maksymalny kąt wzniesienia z D przy pominięciu oporu toczenia: D = sin α (z 2.77, f = 0) */
+/** Maksymalny kąt wzniesienia z D i f, przy q_b = 0 (2.77 → 2.80) [rad] */
 export const katZD = (D: number, f: number) => {
   // tg α z 2.80 (ϑ = 1)
   const t = (D / (1 - D * D)) * Math.sqrt(1 - D * D + f * f) - f / (1 - D * D);

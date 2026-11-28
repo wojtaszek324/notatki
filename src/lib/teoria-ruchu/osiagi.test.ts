@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { G, kmhNaMs, oporPowietrza1631 } from './opory';
+import { describe, expect, it, test } from 'vitest';
+import { G, ftOsobowy, kmhNaMs, oporPowietrza1631 } from './opory';
+import { SAMOCHODY } from './samochody';
 import {
-  biegiGeometryczne, Dbiegu, katZD, mocNaKolach, mocOporow, predkoscAuta, rozpedzanie, SILNIK_ZI, vMaxAuta, vMaxCardano, vMaxPrzybl, type Auto,
+  biegiGeometryczne, Dbiegu, katZD, mocNaKolach, mocOporow, predkoscAuta, przyspieszenieNaBiegu, rozpedzanie, silaNaBiegu, SILNIK_ZI, vMaxAuta, vMaxCardano, vMaxPrzybl, type Auto,
 } from './osiagi';
 
 const auto: Auto = { m: 1000, cxA: 0.6, r: 0.28, eta: 0.9, f: 0.012, i0: 3.7, ic: biegiGeometryczne(13, 2.6, 4), silnik: SILNIK_ZI };
@@ -41,5 +42,40 @@ describe('model auta przykładowego', () => {
     const zmiany = new Set(p1.map((p) => p.bieg)).size - 1;
     expect(t1 - t0).toBeCloseTo(zmiany, 0);
     for (let i = 1; i < p1.length; i++) expect(p1[i].v).toBeGreaterThanOrEqual(p1[i - 1].v);
+  });
+});
+
+describe('przykłady z tematów 6–8 (liczby ze stron)', () => {
+  const golf = SAMOCHODY.find((s) => s.id === 'golf')!.auto;
+  const yaris = SAMOCHODY.find((s) => s.id === 'yaris')!.auto;
+
+  test('temat 6: Golf przy 130 km/h potrzebuje ok. 26 kW na kołach, 29 kW z silnika', () => {
+    const v = 130 / 3.6;
+    expect(ftOsobowy(v)).toBeCloseTo(0.0133, 4);
+    const Nt = golf.m * 9.81 * ftOsobowy(v) * v, Np = oporPowietrza1631(golf.cxA, v) * v;
+    expect(Nt / 1000).toBeCloseTo(6.95, 2);
+    expect(Np / 1000).toBeCloseTo(19.09, 2);
+    expect((Nt + Np) / 1000 / golf.eta).toBeCloseTo(28.94, 2);
+    expect((oporPowietrza1631(golf.cxA, 100 / 3.6) * 100) / 3.6 / 1000).toBeCloseTo(8.69, 2);
+  });
+
+  test('temat 7: Yaris na V biegu przy ω_M: D ≈ 0,070, wzniesienie ≈ 5,9%', () => {
+    const v = predkoscAuta(yaris.silnik.wM, yaris.r, yaris.ic[4]);
+    expect(v * 3.6).toBeCloseTo(109.1, 1);
+    expect(silaNaBiegu(yaris, 4, v)).toBeCloseTo(1017.7, 1);
+    expect(oporPowietrza1631(yaris.cxA, v)).toBeCloseTo(304.3, 1);
+    const D = Dbiegu(yaris, 4, v);
+    expect(D).toBeCloseTo(0.0703, 4);
+    expect(Math.tan(katZD(D, ftOsobowy(v))) * 100).toBeCloseTo(5.9, 1);
+  });
+
+  test('temat 8: Yaris na II biegu 40→60 km/h metodą trapezów ≈ 3,01 s', () => {
+    const a = [40, 50, 60].map((v) => przyspieszenieNaBiegu(yaris, 1, v / 3.6));
+    expect(a[0]).toBeCloseTo(1.862, 3);
+    expect(a[1]).toBeCloseTo(1.858, 3);
+    expect(a[2]).toBeCloseTo(1.799, 3);
+    const dv = 10 / 3.6;
+    const t = dv * ((1 / a[0] + 1 / a[1]) / 2 + (1 / a[1] + 1 / a[2]) / 2);
+    expect(t).toBeCloseTo(3.01, 2);
   });
 });
