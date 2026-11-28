@@ -1,0 +1,86 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { href } from '../../lib/url';
+---
+
+<header class="site-header no-print">
+  <div class="site-header__inner">
+    <a class="brand" href={href()}>
+      <span class="brand__mark" aria-hidden="true">K</span>
+      <span class="brand__name">Kompendium</span>
+    </a>
+    <nav class="site-header__actions" aria-label="Narzędzia">
+      <a class="icon-btn" href={href('szukaj/')} aria-label="Szukaj" title="Szukaj">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+          ><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path
+            d="M20 20l-3.5-3.5"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path></svg
+        >
+      </a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-header__inner {
+    height: var(--header-h);
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 max(0.75rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: var(--touch);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 650;
+  }
+  .brand__mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    font-size: 0.95rem;
+  }
+  .site-header__actions {
+    display: flex;
+    gap: 0.25rem;
+  }
+  :global(.icon-btn) {
+    display: inline-grid;
+    place-items: center;
+    width: var(--touch);
+    height: var(--touch);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  :global(.icon-btn:hover) {
+    color: var(--text);
+    background: var(--bg-elev-2);
+  }
+</style>

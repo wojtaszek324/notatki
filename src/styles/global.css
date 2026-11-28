@@ -1,0 +1,179 @@
+/* ===== Kolory: domyślnie ciemny motyw, jasny po przełączeniu ===== */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d1015;
+  --bg-elev: #141920;
+  --bg-elev-2: #1b222b;
+  --border: #262f3a;
+  --text: #e4e8ee;
+  --text-muted: #94a0b0;
+  --accent: #5cc8d8;
+  --accent-soft: rgba(92, 200, 216, 0.12);
+  --warn: #e8b45a;
+  --warn-soft: rgba(232, 180, 90, 0.12);
+  --info: #8fa8ff;
+  --info-soft: rgba(143, 168, 255, 0.12);
+  --danger: #f08a7e;
+  --danger-soft: rgba(240, 138, 126, 0.12);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #eef1f4;
+  --border: #dde2e8;
+  --text: #1a1f26;
+  --text-muted: #5b6573;
+  --accent: #0b7f91;
+  --accent-soft: rgba(11, 127, 145, 0.1);
+  --warn: #9a6200;
+  --warn-soft: rgba(196, 128, 0, 0.1);
+  --info: #3b55c4;
+  --info-soft: rgba(59, 85, 196, 0.08);
+  --danger: #b3382b;
+  --danger-soft: rgba(179, 56, 43, 0.08);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+:root {
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --touch: 44px;
+  --header-h: 56px;
+  --content-w: 46rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  margin: 0 0 0.5rem;
+}
+h2 {
+  font-size: 1.35rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 0.25rem;
+}
+h3 {
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1rem;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--bg-elev-2);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Wzory blokowe z Markdowna ($$...$$) nie mogą rozpychać strony na telefonie */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --bg: #fff;
+    --bg-elev: #fff;
+    --bg-elev-2: #f3f3f3;
+    --border: #ccc;
+    --text: #000;
+    --text-muted: #333;
+    --accent: #000;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ===== Znaczniki ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.badge--warn {
+  color: var(--warn);
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+}
+.badge--ok {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
