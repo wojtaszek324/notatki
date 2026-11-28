@@ -1,0 +1,113 @@
+---
+title: Droga hamowania i wymagania
+przedmiot: teoria-ruchu
+kolejnosc: 14
+tagi: [droga hamowania, czas reakcji, opóźnienie średnie, regulamin, kategorie pojazdów]
+zrodlo: skrypt z wykładów (rozdz. 5.7 i 5.9, s. 109–123)
+weryfikacja: do-sprawdzenia
+opis: Z czego składa się droga zatrzymania i ile może wynosić według przepisów
+powiazane: [teoria-ruchu/11-sily-przy-hamowaniu, teoria-ruchu/13-abs]
+---
+
+import BrakingDistance from '../../../components/viz/teoria-ruchu/BrakingDistance';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Auto nie zaczyna hamować w chwili, gdy kierowca zobaczy przeszkodę. Najpierw kierowca reaguje, potem układ hamulcowy kasuje luzy, potem opóźnienie narasta i dopiero wtedy jest pełne. **Przy 90 km/h przez pierwszą sekundę auto przejeżdża 25 m, zanim w ogóle zacznie zwalniać.** Przepisy podają, jak krótka ma być droga hamowania dla każdej kategorii pojazdu.
+
+## Pojęcia
+
+<Concept nazwa="Czas reakcji kierowcy" symbol="t_r">
+Od zauważenia przeszkody do naciśnięcia hamulca, razem z przeniesieniem nogi i skasowaniem luzu pedału. Przy szczególnej uwadze 0,6–1,5 s, w nocy więcej. Zależy od nastroju, pory doby, wieku i alkoholu.
+</Concept>
+
+<Concept nazwa="Czas zwłoki układu" symbol="t_a">
+Od naciśnięcia pedału do początku hamowania: kasowanie luzów w hamulcach. W układzie hydraulicznym 0,02–0,3 s, w pneumatycznym 0,2–0,5 s.
+</Concept>
+
+<Concept nazwa="Czas narastania opóźnienia" symbol="t_n">
+Opóźnienie rośnie od zera do a<sub>m</sub>. Przy „panicznym” hamowaniu ok. 0,3 s. Asystent hamowania (BAS) skraca narastanie siły na pedale.
+</Concept>
+
+<Concept nazwa="Opóźnienie średnie" symbol="a_s">
+Jedno opóźnienie, które dałoby tę samą drogę (a<sub>s(s)</sub>) albo ten sam czas (a<sub>s(t)</sub>). Wychodzą różne, bo w fazie reakcji auto jedzie szybko, więc droga rośnie bardziej niż czas.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Droga zatrzymania (model z rys. 5.24)"
+  tex="\begin{gathered} S_h = v_0\Big(t_r + t_a + \frac{t_n}{2}\Big) \\ +\, \frac{v_0^2}{2\, a_m} - \frac{a_m\, t_n^2}{24} \end{gathered}"
+  symbole={[
+    { s: 'v_0', opis: 'prędkość początkowa', j: 'm/s' },
+    { s: 'a_m', opis: 'opóźnienie ustalone (pełne)', j: 'm/s²' },
+  ]}
+>
+Wzór 5.66. Ostatni człon jest bardzo mały i zwykle się go pomija.
+</Formula>
+
+<Formula
+  nazwa="Drogi w poszczególnych fazach"
+  tex="\begin{gathered} S_a = v_0\,(t_r + t_a) \\ S_n = v_0\, t_n - \frac{a_m t_n^2}{6} \\ S_p = \frac{v_0'^{\,2}}{2 a_m} \\ v_0' = v_0 - \frac{a_m t_n}{2} \end{gathered}"
+>
+Wzory 5.54 i 5.61–5.63. Suma to S<sub>h</sub> (5.65).
+</Formula>
+
+<Formula
+  nazwa="Czas zatrzymania"
+  tex="\Delta t = t_r + t_a + \frac{t_n}{2} + \frac{v_0}{a_m}"
+>
+Wzory 5.71 i 5.75.
+</Formula>
+
+<Formula
+  nazwa="Opóźnienia średnie"
+  tex="a_{s(s)} = \frac{v_0^2}{2\, S_h} \qquad a_{s(t)} = \frac{v_0}{\Delta t}"
+/>
+
+**Wymagania dla kategorii M i N** (tabela 5.5, hamulce zimne, badanie typu 0 z odłączonym silnikiem):
+
+| kategoria | prędkość badania | droga hamowania [m] | a<sub>m</sub> |
+|---|---|---|---|
+| M1 | 80 km/h | s ≤ 0,1v + v²/150 | ≥ 5,8 m/s² |
+| N1 | 80 km/h | s ≤ 0,15v + v²/130 | ≥ 5,0 m/s² |
+| M2, M3, N2, N3 | 60 km/h | s ≤ 0,15v + v²/130 | ≥ 5,0 m/s² |
+
+Prędkość v podstawia się w km/h. Badanie z włączonym silnikiem ma łagodniejsze wymagania (dla M1: s ≤ 0,1v + v²/130 i a<sub>m</sub> ≥ 5,0 m/s²). Kategorie: M to pojazdy do przewozu osób (M1 do 8 miejsc dla pasażerów), N do przewozu ładunków (N1 do 3,5 t), L to jednoślady i trójkołowce, O to przyczepy.
+
+<Callout typ="uwaga" tytul="Do sprawdzenia: prędkość badania N1">
+W tabeli 5.5 prędkości są rozjechane z nagłówkami kolumn. Przyjąłem 80 km/h dla M1 i N1 oraz 60 km/h dla pozostałych, tak jak w kolejności wartości w tabeli. Wzór dla N1 też przypisałem z układu tabeli.
+</Callout>
+
+## Wizualizacja
+
+<VizFrame tytul="Fazy hamowania" podpis="Wykres pokazuje prędkość od chwili zauważenia przeszkody. Kolorowe pola to fazy, a pole pod krzywą to przejechana droga. Kafelek „droga bez reakcji kierowcy” porównuje się z wymaganiem M1, bo przy badaniu typu 0 czasu reakcji się nie liczy. Wydłuż czas reakcji i zobacz, jak rośnie droga, choć opóźnienie się nie zmienia.">
+  <BrakingDistance client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Droga zatrzymania od 90 km/h** (przykład ze skryptu, liczby wyliczone w teście): v<sub>0</sub> = 25 m/s, t<sub>r</sub> + t<sub>a</sub> + t<sub>n</sub>/2 = 1 s (np. 0,8 + 0,1 + 0,2/2), a<sub>m</sub> = 7 m/s².
+
+1. Droga przed pełnym hamowaniem: $25 \cdot 1 = 25\ \text{m}$.
+2. Pełne hamowanie: $\dfrac{25^2}{2 \cdot 7} \approx 44{,}64\ \text{m}$.
+3. Poprawka: $\dfrac{7 \cdot 0{,}2^2}{24} \approx 0{,}01\ \text{m}$, więc $S_h \approx 69{,}6\ \text{m}$.
+4. Czas: $\Delta t = 1 + 25/7 \approx 4{,}57\ \text{s}$.
+5. Opóźnienia średnie: $a_{s(s)} = \dfrac{625}{2 \cdot 69{,}6} \approx 4{,}49\ \text{m/s}^2$ i $a_{s(t)} = \dfrac{25}{4{,}57} \approx 5{,}47\ \text{m/s}^2$. Oba są dużo mniejsze od 7 m/s².
+
+Wymaganie M1 przy 80 km/h: $s \le 0{,}1 \cdot 80 + \dfrac{80^2}{150} \approx 50{,}7\ \text{m}$.
+
+<Callout typ="auto" tytul="W samochodzie: 1 sekunda nieuwagi">
+Przy 130 km/h auto przejeżdża 36 m na sekundę. Spojrzenie na telefon przez 2 s to ponad 70 m bez hamowania, czyli więcej niż cała droga hamowania z 90 km/h na suchym asfalcie.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Droga rośnie z kwadratem prędkości">
+Człon v²/(2a) przy 2 razy większej prędkości jest 4 razy większy. Droga reakcji rośnie tylko liniowo, więc przy dużych prędkościach to hamowanie zjada większość drogi.
+</Callout>
+
+<Callout typ="pulapka" tytul="Opóźnienie średnie to nie a_m">
+W zadaniu ze skryptu a<sub>m</sub> = 7 m/s², ale średnie opóźnienie z drogi to tylko 4,5 m/s². Nie licz drogi zatrzymania samym v²/(2a<sub>m</sub>).
+</Callout>

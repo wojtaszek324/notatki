@@ -9,7 +9,8 @@ const HZB = 0.6; // m – wysokość zbiornika
 
 export default function RotatingTank() {
   const [h0, setH0] = useState(0.3);
-  const [omega, setOmega] = useState(8);
+  const [obr, setObr] = useState(80); // obr/min – łatwiej to sobie wyobrazić niż rad/s
+  const omega = (obr * 2 * Math.PI) / 60;
   const { z0, zBrzeg, dz, odslonieteDno } = wirujacyWalec(R, h0, omega);
   const wDno = omegaDoDna(R, h0);
   const przelew = zBrzeg > HZB;
@@ -41,14 +42,14 @@ export default function RotatingTank() {
         {przelew && <text class="svg-text-strong" x={cx} y={20} text-anchor="middle">ciecz się przelewa!</text>}
       </svg>
       <div class="viz-controls">
-        <Slider label="Prędkość kątowa ω" value={omega} min={0} max={20} step={0.1} unit="rad/s" digits={1} onInput={setOmega} />
+        <Slider label="Obroty zbiornika n" value={obr} min={0} max={190} step={1} unit="obr/min" onInput={setObr} />
         <Slider label="Poziom w spoczynku h₀" value={h0} min={0.05} max={0.5} step={0.01} unit="m" digits={2} onInput={setH0} />
       </div>
       <div class="readouts">
         <Readout label="Różnica poziomów brzeg – środek" value={dz * 100} unit="cm" digits={1} />
         <Readout label="Poziom w osi z₀" value={Math.max(0, z0) * 100} unit="cm" digits={1} tone={odslonieteDno ? 'warn' : undefined} />
-        <Readout label="ω, przy której widać dno" value={wDno} unit="rad/s" digits={1} />
-        <Readout label="to samo w obr/min" value={(wDno * 60) / (2 * Math.PI)} unit="obr/min" digits={0} />
+        <Readout label="Obroty, przy których widać dno" value={(wDno * 60) / (2 * Math.PI)} unit="obr/min" digits={0} />
+        <Readout label="ω (do wzorów)" value={omega} unit="rad/s" digits={1} />
       </div>
     </div>
   );

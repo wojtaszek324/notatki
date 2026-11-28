@@ -1,0 +1,111 @@
+---
+title: Pasmo projektowania hamulców i regulatory
+przedmiot: teoria-ruchu
+kolejnosc: 12
+tagi: [pasmo projektowania, regulamin EKG ONZ nr 13, regulator siły hamowania, korektor, pytanie 13]
+zrodlo: skrypt z wykładów (rozdz. 5.2–5.5, s. 90–103), pytanie egzaminacyjne 13
+weryfikacja: do-sprawdzenia
+opis: Przepisy mówią, do jakiej przyczepności pierwszy ma się blokować przód. Gdy stały rozdział sił nie wystarczy, wstawia się regulator.
+powiazane: [teoria-ruchu/11-sily-przy-hamowaniu, teoria-ruchu/13-abs]
+---
+
+import BrakeBand from '../../../components/viz/teoria-ruchu/BrakeBand';
+import BrakeRegulator from '../../../components/viz/teoria-ruchu/BrakeRegulator';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+**Pasmo projektowania hamulców** to wymagania regulaminu EKG ONZ nr 13 (załącznik X) na przebiegi k<sub>p</sub>(z) i k<sub>t</sub>(z) z tematu 11. Mówi dwie rzeczy: do jakiej przyczepności pierwsza ma się blokować oś przednia, i ponad jaką prostą żaden przebieg nie może wyjść. Muszą to spełniać **wszystkie stany obciążenia**, więc i puste, i pełne auto. Ze stałym φ często się nie da. Wtedy w układ hamulcowy wstawia się **regulator (korektor) siły hamowania**, który zmienia ciśnienie w obwodzie jednej osi.
+
+## Pojęcia
+
+<Concept nazwa="Pasmo projektowania (rys. 5.6–5.8)">
+Obszar na wykresie k(z), w którym muszą się mieścić przebiegi k<sub>p</sub> i k<sub>t</sub>. Dla każdej kategorii pojazdu inny.
+</Concept>
+
+<Concept nazwa="Inwersja">
+Odwrócenie kolejności blokowania: w wąskim zakresie z tył może dojść do poślizgu przed przodem, jeśli k<sub>t</sub> zostaje blisko prostej k = z.
+</Concept>
+
+<Concept nazwa="Regulator (korektor) siły hamowania">
+Element, który zmienia ciśnienie p<sub>wy</sub> idące do hamulców jednej osi w zależności od ciśnienia na wejściu p<sub>we</sub> albo od innego sygnału. Dzięki temu φ przestaje być stałe.
+</Concept>
+
+## Wymagania pasma
+
+| kategoria | przód pierwszy do | inwersja dozwolona |
+|---|---|---|
+| M1 (osobowe) | z = 0,8 | z = 0,3–0,45, gdy k ≤ z + 0,05 |
+| N1 (ciężarowe do 3,5 t) | z = 0,5 | z = 0,15–0,30, gdy k = z ± 0,08 |
+| pozostałe | z = 0,3 | z = 0,15–0,30, gdy k = z ± 0,08 |
+
+Dla wszystkich kategorii przebiegi k nie mogą przeciąć prostej $k = \dfrac{z + 0{,}07}{0{,}85}$ (5.27). Dla N1 dochodzi warunek z ≥ 0,5k + 0,21 (5.30), a dla pozostałych kategorii warunek 5.33.
+
+## Wzory
+
+<Formula
+  nazwa="Górna granica pasma"
+  tex="k = \frac{z + 0{,}07}{0{,}85}"
+>
+Wzór 5.27. To ta sama prosta co z ≥ 0,1 + 0,85·(k − 0,2) w zapisie regulaminu.
+</Formula>
+
+<Formula
+  nazwa="Kolejność blokowania ze stałym φ"
+  tex="\varphi \ge \frac{c}{l} + z_0\, \frac{h}{l}"
+  symbole={[
+    { s: 'z_0', opis: 'granica z dla kategorii: 0,8 dla M1, 0,5 dla N1, 0,3 dla pozostałych', j: '–' },
+  ]}
+>
+Wzór 5.43. Wynika z warunku k<sub>0</sub> ≥ z<sub>0</sub>. Trzeba go sprawdzić dla auta pustego i obciążonego.
+</Formula>
+
+<Formula
+  nazwa="Przód poniżej górnej granicy"
+  tex="\begin{gathered} \varphi \le \frac{1}{0{,}85}\Big(2\,\frac{h}{l}\, z_1 + \frac{c}{l} + 0{,}07\,\frac{h}{l}\Big) \\ z_1 = \sqrt{0{,}07\, \frac{c}{h}} \end{gathered}"
+>
+Wzory 5.46–5.51: najostrzejsze ograniczenie wypada w punkcie z<sub>1</sub>.
+</Formula>
+
+**Co się robi, gdy pasmo nie wychodzi** (pytanie 13): dla dwóch skrajnych stanów obciążenia wychodzi sześć nierówności, których ze stałym φ zwykle nie da się spełnić naraz. Wtedy dodaje się regulator. Sterować nim może:
+
+- ciśnienie w obwodzie hamowania,
+- ugięcie zawieszenia (przemieszczenie albo siła), czyli w praktyce obciążenie osi,
+- ciśnienie w zawieszeniu pneumatycznym,
+- siła bezwładności (opóźnienie auta),
+- prędkości kątowe kół (to robi dziś ABS z elektronicznym rozdziałem sił).
+
+**Rodzaje regulatorów** (rys. 5.13–5.18): ogranicznik ciśnienia, regulator liniowy z przesuniętym włączaniem (do tylnej osi), regulator liniowy do przedniej osi, regulator promieniowy (stały ułamek r ciśnienia, do tylnej osi), regulatory nieliniowe do tylnej i przedniej osi.
+
+## Wizualizacja
+
+<VizFrame tytul="Pasmo projektowania" podpis="Szare pole nad górną granicą jest zabronione. Pionowa linia z₀ pokazuje, do jakiej intensywności pierwszy ma się blokować przód (k_p nad k_t). Jasne pole to zakres, w którym wolno odwrócić kolejność. Warunków 5.30 i 5.33 dla N1 i pozostałych kategorii wykres nie sprawdza. Zwiększaj φ, aż wynik zmieni się na „mieści się”.">
+  <BrakeBand client:visible />
+</VizFrame>
+
+<VizFrame tytul="Charakterystyki regulatorów" podpis="Ciśnienie na wyjściu regulatora w funkcji ciśnienia na wejściu. Przerywana przekątna to brak regulatora. Rysunki w skrypcie nie mają skali, więc to szkice kształtu. Do pytania 13 wystarczy narysować jeden, np. regulator z przesuniętym włączaniem, i podpisać osie.">
+  <BrakeRegulator client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Czy auto z tematu 11 mieści się w paśmie M1?** (liczby wyliczone w teście) b/l = 0,4, c/l = 0,6, h/l = 0,22.
+
+1. Warunek 5.43: $\varphi \ge 0{,}6 + 0{,}8 \cdot 0{,}22 = 0{,}776$.
+2. Z φ = 0,75 auto nie spełnia pasma: k<sub>0</sub> ≈ 0,68, więc już od z ≈ 0,68 tył blokuje się pierwszy.
+3. Z φ = 0,8 spełnia oba warunki: przód pierwszy do z = 0,8 i przebiegi poniżej prostej 5.27.
+4. Po załadowaniu bagażnika c/l maleje, więc potrzebne φ też maleje. Puste auto jest tu trudniejszym przypadkiem.
+
+<Callout typ="auto" tytul="W samochodzie: korektor przy tylnej osi">
+W starszych autach (np. Fiat 126p, Polonez, dostawczaki) przy tylnym moście był mechaniczny korektor połączony cięgnem z zawieszeniem. Gdy auto było puste, tył stał wyżej i korektor ograniczał ciśnienie do tylnych hamulców. Dziś tę samą funkcję pełni EBD w sterowniku ABS.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Pasmo to nie jedno auto, tylko wszystkie obciążenia">
+Pasmo trzeba sprawdzić dla auta pustego i pełnego. Auto, które mieści się w paśmie z kierowcą, może wypaść z niego z ładunkiem.
+</Callout>
+
+<Callout typ="pulapka" tytul="Regulator nie zwiększa siły hamowania">
+Regulator zmienia tylko podział siły między osie. Opóźnienie rośnie dlatego, że żadna oś nie blokuje się za wcześnie, więc ε jest bliżej 1.
+</Callout>
