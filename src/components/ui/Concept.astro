@@ -1,0 +1,41 @@
+---
+// Definicja pojęcia: nazwa + krótkie wyjaśnienie (slot).
+interface Props {
+  nazwa: string;
+  /** opcjonalny symbol w TeX, np. "\\mu" */
+  symbol?: string;
+}
+import katex from 'katex';
+const { nazwa, symbol } = Astro.props;
+const symbolHtml = symbol ? katex.renderToString(symbol, { throwOnError: false }) : '';
+---
+
+<div class="concept">
+  <div class="concept__term">
+    <strong>{nazwa}</strong>
+    {symbol && <span class="concept__symbol" set:html={symbolHtml} />}
+  </div>
+  <div class="concept__def"><slot /></div>
+</div>
+
+<style>
+  .concept {
+    padding: 0.85rem 1rem;
+    margin: 0.75rem 0;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .concept__term {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.25rem;
+  }
+  .concept__symbol {
+    color: var(--accent);
+  }
+  .concept__def :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,189 @@
+---
+// Wzór blokowy. Domyślnie widać sam wzór; opis słowny i symbole rozwija się przyciskiem.
+import katex from 'katex';
+
+interface Symbol {
+  /** symbol w zapisie TeX, np. "\\rho" */
+  s: string;
+  /** co oznacza */
+  opis: string;
+  /** jednostka SI (zwykły tekst lub TeX), np. "kg/m^3"; "–" dla bezwymiarowych */
+  j?: string;
+}
+
+interface Props {
+  tex: string;
+  /** krótka nazwa wzoru nad nim, np. "Ciśnienie hydrostatyczne" */
+  nazwa?: string;
+  symbole?: Symbol[];
+  /** wzór spoza notatek: pokazuje znacznik „do sprawdzenia” */
+  doSprawdzenia?: boolean;
+  /** rozwinięty na starcie */
+  otwarty?: boolean;
+}
+
+const { tex, nazwa, symbole = [], doSprawdzenia = false, otwarty = false } = Astro.props;
+const render = (t: string, displayMode = false) =>
+  katex.renderToString(t, { displayMode, throwOnError: false, strict: 'ignore' });
+const formulaHtml = render(tex, true);
+const hasSlot = Astro.slots.has('default');
+const hasDetails = hasSlot || symbole.length > 0;
+---
+
+<figure class="formula" data-pagefind-weight="2">
+  {
+    (nazwa || doSprawdzenia) && (
+      <figcaption class="formula__head">
+        {nazwa && <span class="formula__name">{nazwa}</span>}
+        {doSprawdzenia && (
+          <span class="badge badge--warn" title="Wzoru nie ma w notatkach – wymaga sprawdzenia">
+            do sprawdzenia
+          </span>
+        )}
+      </figcaption>
+    )
+  }
+  <div class="formula__math" set:html={formulaHtml} />
+  {
+    hasDetails && (
+      <details class="formula__details" open={otwarty}>
+        <summary>
+          <span class="formula__chev" aria-hidden="true"></span>
+          <span class="when-closed">Co tu jest?</span>
+          <span class="when-open">Zwiń opis</span>
+        </summary>
+        <div class="formula__body">
+          {hasSlot && (
+            <div class="formula__text">
+              <slot />
+            </div>
+          )}
+          {symbole.length > 0 && (
+            <dl class="formula__symbols">
+              {symbole.map((x) => (
+                <div class="formula__row">
+                  <dt set:html={render(x.s)} />
+                  <dd>
+                    <span>{x.opis}</span>
+                    {x.j && <span class="formula__unit">[{x.j}]</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      </details>
+    )
+  }
+</figure>
+
+<style>
+  .formula {
+    margin: 1.25rem 0;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .formula__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .formula__math {
+    padding: 0.5rem 1rem;
+    overflow-x: auto;
+    font-size: 1.15rem;
+  }
+  .formula__details {
+    border-top: 1px solid var(--border);
+  }
+  .formula__details summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: var(--touch);
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    color: var(--accent);
+    font-size: 0.95rem;
+    user-select: none;
+  }
+  .formula__details summary::-webkit-details-marker {
+    display: none;
+  }
+  .formula__chev {
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin-right: 0.7em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+  }
+  .formula__details[open] .formula__chev {
+    transform: rotate(45deg) translateY(-0.15em);
+  }
+  .when-open,
+  .formula__details[open] .when-closed {
+    display: none;
+  }
+  .formula__details[open] .when-open {
+    display: inline;
+  }
+  .formula__body {
+    padding: 0 1rem 1rem;
+  }
+  .formula__text :global(p:last-child) {
+    margin-bottom: 0.75rem;
+  }
+  .formula__symbols {
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .formula__row {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .formula__row:last-child {
+    border-bottom: 0;
+  }
+  .formula__row dt {
+    text-align: center;
+  }
+  .formula__row dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .formula__unit {
+    color: var(--text-muted);
+    font-family: var(--mono);
+    font-size: 0.88em;
+  }
+  @media print {
+    .formula__details {
+      display: none;
+    }
+    .formula {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+  }
+</style>
