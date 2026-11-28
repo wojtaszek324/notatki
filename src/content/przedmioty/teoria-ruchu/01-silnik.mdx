@@ -1,0 +1,113 @@
+---
+title: Silnik – charakterystyka zewnętrzna
+przedmiot: teoria-ruchu
+kolejnosc: 1
+tagi: [charakterystyka zewnętrzna, moment, moc, elastyczność, Hahn, pytanie 1]
+zrodlo: skrypt z wykładów (rozdz. 1, s. 4–14), pytanie egzaminacyjne 1
+weryfikacja: do-sprawdzenia
+opis: Jak moment i moc silnika zmieniają się z obrotami i co to jest elastyczność
+powiazane: []
+---
+
+import EngineCurve from '../../../components/viz/teoria-ruchu/EngineCurve';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Silnik nie daje stałej siły. **Charakterystyka zewnętrzna** pokazuje, ile momentu i mocy silnik daje przy pełnym obciążeniu (gaz do dechy) w funkcji prędkości obrotowej. Idealny silnik miałby stałą moc, czyli moment malejący jak hiperbola. Silnik spalinowy jest od tego daleko: moment ma maksimum w środku zakresu, dlatego potrzebna jest skrzynia biegów. To, jak „blisko ideału” jest silnik, mierzą **współczynniki elastyczności**.
+
+## Pojęcia
+
+<Concept nazwa="Charakterystyka zewnętrzna (prędkościowa)">
+Krzywe momentu M, mocy N oraz jednostkowego g<sub>e</sub> i godzinowego G<sub>e</sub> zużycia paliwa przy pełnym obciążeniu, w funkcji prędkości kątowej wału korbowego. Wyznacza maksymalne możliwości silnika, czyli granicę „pola podaży”.
+</Concept>
+
+<Concept nazwa="Punkty charakterystyczne" symbol="M_M,\ \omega_M,\ N_N,\ \omega_N">
+M<sub>M</sub> to moment maksymalny przy ω<sub>M</sub>. N<sub>N</sub> to moc maksymalna przy ω<sub>N</sub>, a M<sub>N</sub> to moment przy tej mocy.
+</Concept>
+
+<Concept nazwa="Silnik idealny">
+Stała moc w całym zakresie, więc moment rośnie, gdy obroty maleją (hiperbola M = N/ω). Ograniczają go tylko przyczepność kół, moc maksymalna i maksymalna prędkość kątowa. Blisko tego ideału są maszyna parowa i silnik elektryczny.
+</Concept>
+
+<Concept nazwa="Elastyczność silnika">
+Zdolność do utrzymania dużego momentu, gdy obroty spadają (np. pod górę bez redukcji biegu). Silnik jest bardziej elastyczny, gdy e<sub>M</sub> jest większe, a e<sub>ω</sub> mniejsze.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Moc z momentu"
+  tex="N = M \cdot \omega"
+  symbole={[
+    { s: 'N', opis: 'moc', j: 'W' },
+    { s: 'M', opis: 'moment obrotowy', j: 'Nm' },
+    { s: '\\omega', opis: 'prędkość kątowa wału', j: 'rad/s' },
+  ]}
+>
+Moc to iloczyn momentu i prędkości kątowej. Jeśli masz obroty w obr/min, zamień: ω = πn/30.
+</Formula>
+
+<Formula
+  nazwa="Współczynniki elastyczności"
+  tex="\begin{gathered} e_M = \frac{M_M}{M_N} \\ e_\omega = \frac{\omega_M}{\omega_N} \end{gathered}"
+  symbole={[
+    { s: 'e_M', opis: 'elastyczność momentu: ZI 1,1–1,3, ZS 1,05–1,18', j: '–' },
+    { s: 'e_\\omega', opis: 'elastyczność prędkości: ZI 0,50–0,65, ZS 0,55–0,70', j: '–' },
+  ]}
+>
+W niektórych książkach e<sub>ω</sub> definiuje się odwrotnie. Wtedy iloczyn e<sub>M</sub>·e<sub>ω</sub> (ogólna elastyczność) jest tym większy, im lepszy silnik.
+</Formula>
+
+<Formula
+  nazwa="Formuła Hahna"
+  tex="\begin{gathered} M(\omega) = M_M \;- \\ \frac{M_M - M_N}{(\omega_N - \omega_M)^2}(\omega - \omega_M)^2 \\[4pt] e_H = \frac{3 - e_\omega}{2} \cong e_M \end{gathered}"
+>
+Przybliża moment parabolą, gdy nie masz charakterystyki z hamowni. Wzór działa dobrze, jeśli spełniony jest warunek e<sub>H</sub> ≈ e<sub>M</sub>. Przy większej liczbie punktów lepiej użyć wielomianu 3. stopnia.
+</Formula>
+
+<Formula
+  nazwa="Hamowanie silnikiem"
+  tex="M_H = V_{ss}\,(a\,\omega - b)"
+  symbole={[
+    { s: 'V_{ss}', opis: 'pojemność skokowa', j: 'dm³' },
+    { s: 'a, b', opis: 'ZI: 0,08 i 1,5; ZS: 0,10 i 2,0', j: '–' },
+  ]}
+>
+Moment oporu silnika przy hamowaniu silnikiem, w Nm.
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Charakterystyka zewnętrzna" podpis="Krzywe policzone formułą Hahna z punktów charakterystycznych silników z rys. 1.5a i 1.5b skryptu. Porównaj ZI i ZS: diesel ma bardziej płaski moment (małe e_M), ale kręci się wolniej. Gdy e_H jest bliskie e_M (kafelek z kolorową ramką), warunek Hahna jest spełniony.">
+  <EngineCurve client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Elastyczność silnika ZI z rys. 1.5a** (liczby wyliczone w teście): N<sub>N</sub> = 37 kW przy ω<sub>N</sub> = 365 rad/s, M<sub>M</sub> = 127 Nm przy ω<sub>M</sub> = 215 rad/s.
+
+1. Moment przy mocy maksymalnej: $M_N = \dfrac{N_N}{\omega_N} = \dfrac{37\,000}{365} \approx 101{,}4\ \text{Nm}$.
+2. $e_M = \dfrac{127}{101{,}4} \approx 1{,}25$, mieści się w 1,1–1,3 dla ZI.
+3. $e_\omega = \dfrac{215}{365} \approx 0{,}59$, mieści się w 0,50–0,65.
+4. Warunek Hahna: $e_H = \dfrac{3 - 0{,}59}{2} \approx 1{,}21 \approx e_M$, więc można przybliżać formułą Hahna.
+
+Dla silnika ZS z rys. 1.5b wychodzi $e_M \approx 1{,}06$ i $e_\omega \approx 0{,}71$.
+
+<Callout typ="auto" tytul="W samochodzie: turbo i „półka” momentu">
+Współczesne silniki turbo (np. VW 1.8T na rys. 1.7b) mają stały moment w szerokim zakresie obrotów, czyli „półkę”. Formuła Hahna takiej półki nie odda. Skrypt radzi wtedy zapisać charakterystykę tabelą (kilkanaście punktów) albo liczyć przedziałami.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Obroty w obr/min">
+We wzorach jest prędkość kątowa w rad/s. 3000 obr/min to ok. 314 rad/s, a nie 3000.
+</Callout>
+
+<Callout typ="pulapka" tytul="M_N to nie moment maksymalny">
+M<sub>N</sub> to moment przy mocy maksymalnej i jest mniejszy od M<sub>M</sub>. Licz go z $M_N = N_N/\omega_N$.
+</Callout>
+
+<Callout typ="pulapka" tytul="Na egzaminie: rysunek z opisem">
+Pytanie 1 każe narysować charakterystykę ZI lub ZS i napisać, którego silnika dotyczy. Zaznacz M<sub>M</sub>, ω<sub>M</sub>, N<sub>N</sub>, ω<sub>N</sub> oraz krzywą g<sub>e</sub> (ma minimum w środku zakresu).
+</Callout>

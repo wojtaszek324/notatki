@@ -1,0 +1,107 @@
+---
+title: Opór wzniesienia i powietrza
+przedmiot: teoria-ruchu
+kolejnosc: 3
+tagi: [opór wzniesienia, opór powietrza, cx, spojlery, pytanie 2, pytanie 3]
+zrodlo: skrypt z wykładów (rozdz. 2.3–2.4, s. 26–36), pytania egzaminacyjne 2 i 3
+weryfikacja: do-sprawdzenia
+opis: Pod górę ciągnie grawitacja, przy dużej prędkości powietrze
+powiazane: [plyny/13-opor-aerodynamiczny]
+---
+
+import ResistanceForces from '../../../components/viz/teoria-ruchu/ResistanceForces';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+**Opór wzniesienia** to część ciężaru auta, która „ściąga” je w dół stoku. Nie zależy od prędkości, a z górki staje się siłą napędową. **Opór powietrza** rośnie z kwadratem prędkości: przy jeździe po mieście jest mały, a na autostradzie dominuje. Zależy od kształtu (c<sub>x</sub>) i pola czołowego (A).
+
+## Pojęcia
+
+<Concept nazwa="Wzniesienie w procentach" symbol="q">
+Zamiast kąta α często podaje się nachylenie w procentach: ile metrów w górę na 100 m w poziomie. 10% to α ≈ 5,7°.
+</Concept>
+
+<Concept nazwa="Współczynnik oporu powietrza" symbol="c_x">
+Współczynnik doskonałości kształtu. Mierzy się go w tunelu aerodynamicznym. Typowo: małe auta 0,30–0,36, inne osobowe 0,28–0,36, furgony i małe autobusy 0,33–0,36, ciężarowe 0,7–1,1.
+</Concept>
+
+<Concept nazwa="Od czego zależy opór powietrza">
+Od pola powierzchni czołowej, kształtu całej karoserii, gęstości i ciśnienia powietrza, prędkości względnej powietrza i w niewielkim stopniu od chropowatości ścian bocznych.
+</Concept>
+
+<Concept nazwa="Siły aerodynamiczne">
+Oprócz oporu W działa siła nośna A (unosi auto i odciąża koła), siła boczna Y oraz trzy momenty: przechylający L, pochylający M i odchylający N (rys. 2.16).
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Opór wzniesienia"
+  tex="\begin{gathered} W_w = \pm\, m' g \sin\alpha \\ q = 100\,\operatorname{tg}\alpha\ [\%] \end{gathered}"
+  symbole={[
+    { s: "m'", opis: 'masa rzeczywista samochodu', j: 'kg' },
+    { s: '\\alpha', opis: 'kąt wzniesienia', j: '°' },
+  ]}
+>
+Plus pod górę, minus z górki. Przy zjeździe to nadal „opór wzniesienia”, tylko ujemny.
+</Formula>
+
+<Formula
+  nazwa="Opór powietrza"
+  tex="\begin{gathered} W_p = \Big(c_x A \frac{\rho}{2} \;- \\ f_{t0}(c_{AP} + c_{AT}) A \frac{\rho}{2}\Big) v_w^2 \\[6pt] W_p \approx c_x A \frac{\rho}{2} v_w^2 \\ W_p = \frac{c_x A\, v_w^2}{1{,}631} \end{gathered}"
+  symbole={[
+    { s: 'A', opis: 'pole powierzchni czołowej', j: 'm²' },
+    { s: '\\rho', opis: 'gęstość powietrza (1,226 w warunkach normalnych)', j: 'kg/m³' },
+    { s: 'v_w', opis: 'prędkość względna powietrza', j: 'm/s' },
+    { s: 'c_{AP}, c_{AT}', opis: 'współczynniki siły nośnej przodu i tyłu', j: '–' },
+  ]}
+>
+Pełny wzór uwzględnia, że siła nośna odciąża koła i zmniejsza opór toczenia. Zwykle się to pomija. Liczba 1,631 to 2/ρ dla T = 293 K i 1,013 bar.
+</Formula>
+
+<Formula
+  nazwa="Pole czołowe"
+  tex="A \approx \delta\, B\, H"
+  symbole={[
+    { s: 'B, H', opis: 'rozstaw kół i wysokość auta', j: 'm' },
+    { s: '\\delta', opis: 'osobowe 0,95–1, ciężarowe 1,1–1,2', j: '–' },
+  ]}
+/>
+
+## Wizualizacja
+
+<VizFrame tytul="Opory ruchu Forda Transita" podpis="Dane z laborek: m = 2700 kg, A = 3,64 m², cₓ = 0,342, f = 0,0153. Opory toczenia i wzniesienia to płaskie pasy (nie zależą od v), a opór powietrza rośnie jak parabola. Ustaw ujemne wzniesienie: z górki suma może spaść poniżej zera i auto samo przyspiesza.">
+  <ResistanceForces client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Transit przy 100 km/h pod górę 10%** (dane z laborek, liczby wyliczone w teście):
+
+1. Kąt: $\alpha = \operatorname{arctg}(0{,}1) \approx 5{,}71^\circ$.
+2. Opór wzniesienia: $W_w = 2700 \cdot 9{,}81 \cdot \sin 5{,}71^\circ \approx 2636\ \text{N}$.
+3. Opór powietrza ($v = 27{,}8$ m/s): $W_p = \dfrac{0{,}342 \cdot 3{,}64 \cdot 27{,}8^2}{1{,}631} \approx 589\ \text{N}$.
+4. Opór toczenia (z poprzedniego tematu, cos α ≈ 1): ok. 405 N.
+
+Na płaskiej drodze przy 100 km/h powietrze odpowiada za prawie 60% oporów. Pod górę 10% dominuje grawitacja.
+
+## Spojlery (pytanie 3)
+
+Spojlery stosuje się przede wszystkim, żeby **zmniejszyć siłę nośną** albo wytworzyć docisk. Dzięki temu przy dużych prędkościach koła mają większy nacisk, więc lepszą przyczepność i stabilność. Na rys. 2.19 w skrypcie spojler wyraźnie zmniejsza siłę nośną przodu i tyłu Porsche 911 Carrera.
+
+**Czy zmniejszają c<sub>x</sub>?** W większości przypadków **nie**: spojler zwykle zwiększa opór powietrza, bo dokłada powierzchnię i zawirowania. Wyjątkiem bywa mały przedni spojler, który ogranicza przepływ pod podwoziem (rys. 2.18 pokazuje, jak zmienia rozkład ciśnienia).
+
+<Callout typ="auto" tytul="W samochodzie: boczny wiatr">
+Skrypt pokazuje, że wiatr boczny nad nasypem albo w przerwie między zaroślami działa jak dysza i lokalnie przyspiesza powietrze. Przy wyprzedzaniu ciężarówki z naczepą zmienia się moment odchylający auto. Dlatego wysokie dostawczaki jak Transit są tak czułe na boczny wiatr.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Prędkość względna">
+We wzorze jest prędkość powietrza względem auta. Pod wiatr 5 m/s przy jeździe 25 m/s wstawiasz 30 m/s.
+</Callout>
+
+<Callout typ="pulapka" tytul="Który opór zależy od prędkości">
+Pytanie 2: od prędkości zależy wyraźnie **opór powietrza** (∝ v²), słabo opór toczenia. Opór wzniesienia od niej nie zależy, a opór bezwładności zależy od przyspieszenia, nie od prędkości.
+</Callout>

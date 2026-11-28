@@ -1,0 +1,92 @@
+---
+title: Opór bezwładności
+przedmiot: teoria-ruchu
+kolejnosc: 4
+tagi: [opór bezwładności, masy wirujące, redukcja momentów, pytanie 2]
+zrodlo: skrypt z wykładów (rozdz. 2.5, s. 37–41), pytanie egzaminacyjne 2
+weryfikacja: do-sprawdzenia
+opis: Rozpędzić trzeba nie tylko auto, ale też koła, wał i silnik
+powiazane: []
+---
+
+import InertiaFactor from '../../../components/viz/teoria-ruchu/InertiaFactor';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Żeby auto przyspieszyło, trzeba rozpędzić jego masę, ale też **rozkręcić** koła, wały, koła zębate i silnik. Te obracające się części „udają” dodatkową masę. Na niskim biegu silnik kręci się dużo szybciej niż koła, więc ta dodatkowa masa jest duża. Uwzględnia to współczynnik mas wirujących: **W<sub>b</sub> = δ · m · a**.
+
+## Pojęcia
+
+<Concept nazwa="Składniki oporu bezwładności">
+Opór ruchu postępowego B = m′a, opór kół toczonych (nienapędzanych) W<sub>bkt</sub> i opór silnika z układem napędowym W<sub>bn</sub>: $W_b = B + W_{bkt} + W_{bn}$.
+</Concept>
+
+<Concept nazwa="Redukcja momentów bezwładności">
+Moment bezwładności elementu, który kręci się i razy szybciej, „widziany” z koła rośnie i² razy (razy sprawność). Dlatego silnik na I biegu waży dla dynamiki dużo więcej niż na V.
+</Concept>
+
+<Concept nazwa="Masy zredukowane" symbol="m_{rs},\ m_{rp},\ m_{rk}">
+Masy silnika, przekładni i kół przeliczone na promień koła. Masę przekładni zwykle się pomija.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Opór bezwładności"
+  tex="\begin{gathered} W_b = m' a \;+ \\ \Big(\frac{J_1 i_c^2 \eta_c}{r^2} + \frac{J_p i_0^2 \eta_0}{r^2} \\ +\, \frac{\sum J_k}{r^2}\Big) a \end{gathered}"
+  symbole={[
+    { s: 'J_1 = J_s', opis: 'moment bezwładności silnika: osobowe 0,1–0,5, ciężarowe 0,6–2,5', j: 'kg·m²' },
+    { s: 'J_k', opis: 'jednego koła: osobowe 0,3–3,5, ciężarowe 2,0–25,0', j: 'kg·m²' },
+    { s: 'J_p', opis: 'przekładni (zwykle pomijany)', j: 'kg·m²' },
+    { s: 'i_c = i_0 i_s', opis: 'przełożenie całkowite', j: '–' },
+  ]}
+>
+Trzy człony w nawiasie to masy zredukowane m<sub>rs</sub>, m<sub>rp</sub> i m<sub>rk</sub>.
+</Formula>
+
+<Formula
+  nazwa="Postać ze współczynnikiem mas wirujących"
+  tex="\begin{gathered} W_b = (\upsilon + e)\, m\, a \\ e = e_s + e_p + e_k \\ e = \frac{m_{rs}}{m} + \frac{m_{rp}}{m} + \frac{m_{rk}}{m} \end{gathered}"
+/>
+
+<Formula
+  nazwa="Przybliżenie e"
+  tex="e = e_s + e_k \cong (0{,}02 \div 0{,}03)\, i_s^2 + 0{,}02"
+  symbole={[{ s: 'i_s', opis: 'przełożenie w skrzyni biegów', j: '–' }]}
+>
+Gdy nie masz momentów bezwładności. Na biegu bezpośrednim (i<sub>s</sub> = 1) e ≈ 0,04–0,05.
+</Formula>
+
+<Callout typ="uwaga" tytul="Do sprawdzenia: υ i δ">
+Skrypt nie opisuje symbolu υ we wzorze W<sub>b</sub> = (υ + e)ma. Przyjmuję υ = m′/m ≈ 1, czyli W<sub>b</sub> = δ m a z **δ = 1 + e**. W arkuszu z laborek jest właśnie „współczynnik bezwładności δ = 1,025” dla Transita.
+</Callout>
+
+## Wizualizacja
+
+<VizFrame tytul="Masy wirujące a bieg" podpis="δ rośnie z kwadratem przełożenia skrzyni. Pas to zakres dla k = 0,02–0,03 ze skryptu. Na I biegu (i_s ≈ 3,5) masy wirujące mogą dodać ok. 30% do oporu bezwładności, na V biegu tylko kilka procent.">
+  <InertiaFactor client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Ile siły trzeba, żeby przyspieszyć?** (liczby wyliczone w teście)
+
+1. Transit z laborek: m = 2700 kg, δ = 1,025, a = 1 m/s². $W_b = 1{,}025 \cdot 2700 \cdot 1 \approx 2768\ \text{N}$.
+2. Dla porównania, ze wzoru przybliżonego na biegu bezpośrednim: $e = 0{,}025 \cdot 1^2 + 0{,}02 = 0{,}045$, a dla przełożenia skrzyni 3,5 (przykładowe I bieg): $e = 0{,}025 \cdot 3{,}5^2 + 0{,}02 \approx 0{,}33$.
+
+Ta sama masa auta na I biegu „waży” do przyspieszania ok. 1/3 więcej.
+
+<Callout typ="auto" tytul="W samochodzie: lekkie felgi">
+Lżejsza felga zmniejsza nie tylko masę auta, ale też J<sub>k</sub>, więc podwójnie pomaga przy przyspieszaniu. Z tego samego powodu lekkie koło zamachowe sprawia, że silnik szybciej wkręca się na obroty.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Opór bezwładności nie zależy od prędkości">
+Zależy od przyspieszenia. Przy jeździe ze stałą prędkością (a = 0) znika. Przy hamowaniu (a &lt; 0) zmienia znak i „pcha” auto do przodu.
+</Callout>
+
+<Callout typ="pulapka" tytul="Kwadrat przełożenia">
+W redukcji momentu bezwładności przełożenie jest w **kwadracie**, a nie w pierwszej potędze jak przy momencie napędowym.
+</Callout>

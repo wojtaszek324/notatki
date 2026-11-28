@@ -15,7 +15,7 @@ export const subjects: Subject[] = [
   { slug: 'termo', nazwa: 'Termodynamika', skrot: 'TD', opis: 'Zasady termodynamiki, gazy, obiegi', gotowy: false },
   { slug: 'silniki', nazwa: 'Silniki samochodowe', skrot: 'SS', opis: 'Wskaźniki pracy, układ korbowy, spalanie', gotowy: false },
   { slug: 'budowa', nazwa: 'Budowa samochodów', skrot: 'BS', opis: 'Sprzęgło, skrzynie, zawieszenia, hamulce', gotowy: false },
-  { slug: 'teoria-ruchu', nazwa: 'Teoria ruchu', skrot: 'TR', opis: 'Opory, bilans mocy, hamowanie, przyczepność', gotowy: false },
+  { slug: 'teoria-ruchu', nazwa: 'Teoria ruchu', skrot: 'TR', opis: 'Opory, bilans mocy, hamowanie, przyczepność', gotowy: true },
   { slug: 'ev-hev', nazwa: 'Napędy elektryczne i hybrydowe', skrot: 'EV', opis: 'Hybrydy, silniki elektryczne, baterie', gotowy: false },
 ];
 
