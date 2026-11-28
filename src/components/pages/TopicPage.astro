@@ -18,6 +18,14 @@ const i = topics.findIndex((t) => t.id === topic.id);
 const prev = topics[i - 1];
 const next = topics[i + 1];
 const { Content } = await render(topic);
+
+// Powiązanie to „przedmiot” albo „przedmiot/temat”. Przedmiot bez treści pokazujemy bez linku, żeby nie prowadził do 404.
+const related = topic.data.powiazane.map((p) => {
+  const [subj, ...rest] = p.split('/');
+  const s = subjectBySlug(subj);
+  const label = rest.length ? (topics.find((t) => t.id === p)?.data.title ?? p) : (s?.nazwa ?? p);
+  return { p, label, gotowy: s?.gotowy ?? false };
+});
 const doSprawdzenia = topic.data.weryfikacja === 'do-sprawdzenia';
 ---
 
@@ -52,10 +60,8 @@ const doSprawdzenia = topic.data.weryfikacja === 'do-sprawdzenia';
         <section class="related">
           <h2>Powiązania</h2>
           <ul>
-            {topic.data.powiazane.map((p) => (
-              <li>
-                <a href={href(`${p}/`)}>{p}</a>
-              </li>
+            {related.map((r) => (
+              <li>{r.gotowy ? <a href={href(`${r.p}/`)}>{r.label}</a> : <span>{r.label} (wkrótce)</span>}</li>
             ))}
           </ul>
         </section>

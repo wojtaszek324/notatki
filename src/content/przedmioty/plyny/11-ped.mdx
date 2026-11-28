@@ -1,0 +1,102 @@
+---
+title: Zasada pędu i siła strugi
+przedmiot: plyny
+kolejnosc: 11
+tagi: [zasada pędu, siła strugi, łopatka, spoza notatek]
+zrodlo: spoza notatek (typowy temat kursu mechaniki płynów, dodany pod kątem samochodów)
+weryfikacja: do-sprawdzenia
+opis: Skąd bierze się siła, gdy struga uderza w przeszkodę
+powiazane: []
+---
+
+import JetOnVane from '../../../components/viz/plyny/JetOnVane';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+<Callout typ="uwaga" tytul="Temat spoza notatek">
+Tego tematu nie ma w Twoich slajdach ani ćwiczeniach. Dodałem go, bo jest potrzebny do zrozumienia aerodynamiki i pomp. Wszystkie wzory są oznaczone do sprawdzenia.
+</Callout>
+
+## W skrócie
+
+Bernoulli mówi o energii, a **zasada pędu** o siłach. Płyn, który zmienia prędkość albo kierunek, musi zostać do tego „zmuszony” siłą, a z trzeciej zasady Newtona sam działa na przeszkodę taką samą siłą w przeciwną stronę. Im więcej płynu na sekundę i im mocniej zmieniamy jego kierunek, tym większa siła. Tak działają turbiny, dysze, silniki odrzutowe i spojlery.
+
+## Pojęcia
+
+<Concept nazwa="Strumień pędu" symbol="\rho Q v">
+Ile pędu niesie struga w ciągu sekundy. Ma jednostkę niutona, bo pęd na sekundę to siła.
+</Concept>
+
+<Concept nazwa="Objętość kontrolna">
+Wyobrażony obszar (np. wokół łopatki), dla którego liczymy, ile pędu wpływa, a ile wypływa. Różnica to siła, jaką przeszkoda działa na płyn.
+</Concept>
+
+<Concept nazwa="Kąt odchylenia strugi" symbol="\beta">
+O ile łopatka zakręca strugę. β = 90° to płaska płyta ustawiona prostopadle, β = 180° to łopatka zawracająca strugę (jak w turbinie Peltona).
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Zasada pędu (przepływ ustalony)"
+  tex="\vec F = \rho Q\,(\vec v_2 - \vec v_1)"
+  symbole={[
+    { s: '\\vec F', opis: 'siła, jaką przeszkoda działa na płyn', j: 'N' },
+    { s: '\\rho Q', opis: 'strumień masy', j: 'kg/s' },
+    { s: '\\vec v_1, \\vec v_2', opis: 'prędkość na wlocie i wylocie', j: 'm/s' },
+  ]}
+  doSprawdzenia
+>
+Siła to zmiana pędu na sekundę. Płyn działa na przeszkodę siłą przeciwną, czyli $-\vec F$. Ciśnienia na wlocie i wylocie pomijamy, gdy struga jest swobodna (wszędzie ciśnienie atmosferyczne).
+</Formula>
+
+<Formula
+  nazwa="Siła strugi na nieruchomą łopatkę"
+  tex="\begin{gathered} F = \rho Q v\,(1 - \cos\beta) \\ \beta = 90^\circ:\ F = \rho Q v = \rho A v^2 \end{gathered}"
+  symbole={[
+    { s: 'v', opis: 'prędkość strugi', j: 'm/s' },
+    { s: 'A', opis: 'przekrój strugi', j: 'm²' },
+    { s: '\\beta', opis: 'kąt odchylenia strugi', j: '°' },
+  ]}
+  doSprawdzenia
+>
+Siła w kierunku, w którym leciała struga. Prędkość po łopatce ma tę samą wartość (bez tarcia), zmienia się tylko jej kierunek. Łopatka zawracająca strugę (β = 180°) daje **dwa razy** większą siłę niż płaska płyta.
+</Formula>
+
+<Formula
+  nazwa="Płyta uciekająca przed strugą"
+  tex="F = \rho A\,(v - u)^2"
+  symbole={[{ s: 'u', opis: 'prędkość płyty w kierunku strugi', j: 'm/s' }]}
+  doSprawdzenia
+>
+Liczy się prędkość strugi względem płyty. Gdy płyta ucieka tak szybko jak struga, siła spada do zera.
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Struga na łopatce" podpis="Zmieniaj kąt, o jaki łopatka zakręca strugę. Przy 90° to płaska płyta, przy 180° struga wraca do tyłu i siła się podwaja. Węższa dysza przy tym samym Q daje szybszą strugę i większą siłę, bo F rośnie z kwadratem prędkości.">
+  <JetOnVane client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Dysza myjki ciśnieniowej** (przykład własny, liczby wyliczone w teście): dysza d = 1,5 mm, strumień wody Q = 8 l/min, struga uderza prostopadle w karoserię. Jaka siła działa na blachę?
+
+1. $Q = 8\ \text{l/min} = 1{,}33\cdot10^{-4}\ \text{m}^3/\text{s}$, pole dyszy $A = \pi d^2/4 = 1{,}77\cdot10^{-6}\ \text{m}^2$.
+2. Prędkość strugi: $v = Q/A \approx 75{,}5\ \text{m/s}$.
+3. Płaska płyta, β = 90°: $F = \rho Q v = 1000 \cdot 1{,}33\cdot10^{-4} \cdot 75{,}5 \approx 10\ \text{N}$.
+
+Około 1 kg „nacisku” na powierzchni kilku milimetrów. Dlatego z bliska myjka potrafi zerwać odpryśnięty lakier.
+
+<Callout typ="auto" tytul="W samochodzie: turbosprężarka i spojler">
+Wirnik turbiny w turbosprężarce to łopatki zakręcające strugę spalin: zmiana pędu gazu daje siłę na łopatkach i moment obrotowy. Spojler i dyfuzor działają podobnie, tylko odwrotnie: odchylają strugę powietrza w górę, więc powietrze pcha auto w dół (docisk).
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Wektory, nie liczby">
+Zasada pędu jest wektorowa. Licz osobno składową x i y, z poprawnymi znakami prędkości na wlocie i wylocie.
+</Callout>
+
+<Callout typ="pulapka" tytul="Siła na płyn czy na przeszkodę">
+Wzór daje siłę, jaką przeszkoda działa na płyn. Siła na przeszkodę ma przeciwny zwrot. Zapisz na rysunku, którą liczysz.
+</Callout>

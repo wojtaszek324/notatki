@@ -1,0 +1,95 @@
+---
+title: Podobieństwo i tunel aerodynamiczny
+przedmiot: plyny
+kolejnosc: 12
+tagi: [podobieństwo, liczby kryterialne, model, tunel aerodynamiczny, spoza notatek]
+zrodlo: spoza notatek (rozszerzenie liczby Reynoldsa z tematu 9, dodane pod kątem samochodów)
+weryfikacja: do-sprawdzenia
+opis: Jak z modelu w tunelu przewidzieć zachowanie prawdziwego auta
+powiazane: [plyny/09-przeplywy-lepkie]
+---
+
+import WindTunnelModel from '../../../components/viz/plyny/WindTunnelModel';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+<Callout typ="uwaga" tytul="Temat spoza notatek">
+W notatkach jest liczba Reynoldsa, ale nie ma teorii podobieństwa. Ten temat ją rozszerza. Wzory są oznaczone do sprawdzenia.
+</Callout>
+
+## W skrócie
+
+Prawdziwego auta nie wstawisz do każdego tunelu, więc bada się **model w skali**. Żeby wynik z modelu dało się przenieść na auto, opływ musi być „taki sam z wyglądu”. Mówią o tym **liczby kryterialne**: jeśli model i auto mają te same liczby (przede wszystkim Re), to współczynniki oporu też są takie same. Haczyk: mniejszy model wymaga proporcjonalnie szybszego powietrza.
+
+## Pojęcia
+
+<Concept nazwa="Podobieństwo geometryczne" symbol="k = \tfrac{L_n}{L_m}">
+Model ma ten sam kształt co obiekt, tylko jest k razy mniejszy. Indeks n to natura (auto), m to model.
+</Concept>
+
+<Concept nazwa="Podobieństwo dynamiczne">
+Stosunki wszystkich sił (bezwładności, lepkości, ciężkości, ciśnienia) są takie same w modelu i w naturze. W praktyce wystarcza zgodność tych liczb, które w danym problemie się liczą.
+</Concept>
+
+<Concept nazwa="Liczby kryterialne">
+Bezwymiarowe stosunki sił. Reynolds: bezwładność do lepkości. Froude: bezwładność do ciężkości (fale, statki). Euler: ciśnienie do bezwładności. Mach: prędkość do prędkości dźwięku (ściśliwość).
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Liczby kryterialne"
+  tex="\begin{gathered} Re = \frac{v L}{\nu} \qquad Fr = \frac{v}{\sqrt{g L}} \\ Eu = \frac{\Delta p}{\rho v^2} \qquad Ma = \frac{v}{a} \end{gathered}"
+  symbole={[
+    { s: 'L', opis: 'wymiar charakterystyczny (długość auta, średnica rury)', j: 'm' },
+    { s: 'a', opis: 'prędkość dźwięku', j: 'm/s' },
+  ]}
+  doSprawdzenia
+>
+Re już znasz z przepływów w rurach, tylko zamiast średnicy wstawia się wymiar charakterystyczny opływanego ciała.
+</Formula>
+
+<Formula
+  nazwa="Prędkość w tunelu przy równym Re"
+  tex="\begin{gathered} \frac{v_m L_m}{\nu_m} = \frac{v_n L_n}{\nu_n} \\ \nu_m = \nu_n:\ v_m = k\, v_n \end{gathered}"
+  doSprawdzenia
+>
+Przy tym samym powietrzu model 1:4 trzeba dmuchać **cztery razy szybciej** niż jedzie auto.
+</Formula>
+
+<Formula
+  nazwa="Przeniesienie siły z modelu"
+  tex="\begin{gathered} c_x = \frac{F}{\tfrac12 \rho v^2 A} \\ c_{x,m} = c_{x,n} \end{gathered}"
+  doSprawdzenia
+>
+Przy zachowanym podobieństwie współczynnik oporu jest ten sam, więc siłę na aucie liczy się z c<sub>x</sub> zmierzonego na modelu (więcej w temacie o oporze aerodynamicznym).
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Model w tunelu" podpis="Zmniejszaj model albo zwiększaj prędkość auta i patrz na liczbę Macha w tunelu. Powyżej ok. 0,3 powietrze przestaje się zachowywać jak nieściśliwe i wynik z modelu przestaje pasować do auta. Prędkość dźwięku przyjęta jako 340 m/s.">
+  <WindTunnelModel client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Model auta 1:4** (przykład własny, liczby wyliczone w teście): auto ma jechać 100 km/h. Z jaką prędkością trzeba dmuchać na model w tym samym powietrzu, żeby Re się zgadzało?
+
+1. $v_n = 100/3{,}6 = 27{,}8\ \text{m/s}$.
+2. Równe Re i to samo ν: $v_m = k\, v_n = 4 \cdot 27{,}8 \approx 111\ \text{m/s}$ (400 km/h).
+3. Sprawdzenie ściśliwości: $Ma = 111/340 \approx 0{,}33$. To już granica, za którą ściśliwość zaczyna przeszkadzać.
+
+Dlatego modele aut robi się raczej w dużej skali (1:2–1:4), a pełne podobieństwo Re często się odpuszcza. Przy dużych Re współczynnik c<sub>x</sub> zmienia się już niewiele, więc wystarczy „wystarczająco duże” Re.
+
+<Callout typ="auto" tytul="W samochodzie: tunele aerodynamiczne">
+Producenci aut i zespoły wyścigowe badają modele w skali 40–60% albo pełnowymiarowe auta. W tunelach dla aut stosuje się ruchomą podłogę (taśmę), bo przy prawdziwej jeździe droga względem auta się porusza, a to zmienia opływ pod podłogą.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Nie da się zgodzić wszystkich liczb naraz">
+Zachowanie równocześnie Re i Fr (albo Re i Ma) przy tym samym płynie zwykle jest niemożliwe. Trzeba wybrać, która liczba w danym problemie dominuje.
+</Callout>
+
+<Callout typ="pulapka" tytul="Wymiar charakterystyczny">
+W Re dla modelu i auta musi być ten sam wymiar (np. długość), w tej samej skali. Nie mieszaj długości auta z wysokością modelu.
+</Callout>
