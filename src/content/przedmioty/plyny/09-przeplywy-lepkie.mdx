@@ -1,0 +1,128 @@
+---
+title: Przepływy lepkie
+przedmiot: plyny
+kolejnosc: 9
+tagi: [Reynolds, laminarny, turbulentny, Hagen-Poiseuille]
+zrodlo: wykład (slajdy 93–102), ćwiczenia (przykład 22), laboratorium 8 (liczba Reynoldsa)
+weryfikacja: do-sprawdzenia
+opis: Laminarny czy turbulentny, profil prędkości w rurze
+powiazane: []
+---
+
+import VelocityProfile from '../../../components/viz/plyny/VelocityProfile';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Prawdziwy płyn ma lepkość, więc przy ściance rury stoi, a najszybciej płynie w środku. Czy płynie spokojnymi warstwami (**laminarnie**), czy wiruje i się miesza (**turbulentnie**), mówi jedna liczba: **liczba Reynoldsa**. To stosunek sił bezwładności do sił lepkości: szybki przepływ w szerokiej rurze rzadkiej cieczy jest burzliwy, wolny przepływ gęstego oleju w cienkiej rurce jest laminarny.
+
+## Pojęcia
+
+<Concept nazwa="Doświadczenie Reynoldsa">
+Do rury z płynącą wodą wpuszcza się cienką strugę barwnika. Przy małej prędkości struga płynie prosto, przy dużej faluje, a potem się rozmywa w całej rurze.
+</Concept>
+
+<Concept nazwa="Przepływ laminarny" symbol="Re < 2100">
+Warstwy płyną równolegle, barwnik się nie miesza. Między warstwami nie ma wymiany pędu w dużej skali.
+</Concept>
+
+<Concept nazwa="Przepływ przejściowy" symbol="2100 < Re < 3100">
+Struga barwnika faluje. Przepływ nie jest ani w pełni laminarny, ani turbulentny.
+</Concept>
+
+<Concept nazwa="Przepływ turbulentny" symbol="Re > 3100">
+Pojawiają się poprzeczne „pulsacje” prędkości i barwnik szybko rozprasza się w całym przekroju.
+</Concept>
+
+<Concept nazwa="Strata i spadek ciśnienia" symbol="\Delta p,\ \tfrac{\Delta p}{L}">
+Δp = p₁ − p₂ to strata ciśnienia na odcinku rury (przez lepkość), a Δp/L to spadek ciśnienia na metr.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Liczba Reynoldsa"
+  tex="Re = \frac{v_{śr}\, D\, \rho}{\eta} = \frac{v_{śr}\, D}{\nu}"
+  symbole={[
+    { s: 'v_{śr}', opis: 'prędkość średnia', j: 'm/s' },
+    { s: 'D', opis: 'średnica wewnętrzna rury', j: 'm' },
+    { s: '\\eta', opis: 'lepkość dynamiczna', j: 'Pa·s' },
+    { s: '\\nu', opis: 'lepkość kinematyczna', j: 'm²/s' },
+    { s: 'Re', opis: 'liczba Reynoldsa', j: '–' },
+  ]}
+>
+Granice z wykładu: Re<sub>kr I</sub> ≈ 2100 (koniec laminarnego), Re<sub>kr II</sub> ≈ 3100 (początek turbulentnego).
+</Formula>
+
+<Formula
+  nazwa="Naprężenia styczne w rurze"
+  tex="\begin{gathered} \tau(r) = \frac{r\,\Delta p}{2L} \\ \tau_w = \frac{R\,\Delta p}{2L} = \frac{D\,\Delta p}{4L} \end{gathered}"
+  symbole={[
+    { s: '\\tau(r)', opis: 'naprężenie styczne w odległości r od osi', j: 'Pa' },
+    { s: '\\tau_w', opis: 'naprężenie na ściance', j: 'Pa' },
+    { s: 'L', opis: 'długość odcinka rury', j: 'm' },
+  ]}
+>
+Z bilansu sił na walec płynu: różnica ciśnień pcha, tarcie na pobocznicy hamuje. Zero w osi, maksimum przy ściance.
+</Formula>
+
+<Formula
+  nazwa="Profil prędkości laminarnej"
+  tex="\begin{gathered} v(r) = \frac{\Delta p}{4 L \eta}\left(R^2 - r^2\right) \\ v_{max} = \frac{\Delta p\, R^2}{4 L \eta} \end{gathered}"
+>
+Połączenie rozkładu naprężeń z prawem Newtona daje **paraboloidę**: zero przy ściance (warunek przylegania), maksimum w osi.
+</Formula>
+
+<Formula
+  nazwa="Prawo Hagena-Poiseuille'a"
+  tex="Q = \frac{\pi\,\Delta p\, R^4}{8 L \eta} = \frac{\pi\,\Delta p\, D^4}{128 L \eta}"
+  symbole={[
+    { s: 'Q', opis: 'strumień objętości', j: 'm³/s' },
+    { s: '\\Delta p', opis: 'strata ciśnienia na długości L', j: 'Pa' },
+  ]}
+>
+Strumień rośnie z **czwartą potęgą** średnicy: rura dwa razy grubsza przepuści 16 razy więcej przy tym samym Δp. Na tym prawie działają wiskozymetry kapilarne.
+</Formula>
+
+<Formula
+  nazwa="Prędkość średnia w przepływie laminarnym"
+  tex="v_{śr} = \frac{\Delta p\, D^2}{32 L \eta} = \frac{1}{2}\, v_{max}"
+/>
+
+## Wizualizacja
+
+<VizFrame tytul="Profil prędkości w rurze" podpis="Zwiększaj prędkość albo średnicę, a przepływ przejdzie z laminarnego (parabola) w turbulentny (płaski profil). Większa lepkość „uspokaja” przepływ. Kształt profilu turbulentnego jest poglądowy, bo w notatkach nie ma na niego wzoru.">
+  <VelocityProfile client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Laboratorium 8:** olej (ρ = 800 kg/m³, η = 2 cP = 0,002 Pa·s) płynie rurą d = 6 cm ze strumieniem Q = 60 l/min. Jaki to przepływ?
+
+1. $Q = 60\ \text{l/min} = 0{,}001\ \text{m}^3/\text{s}$, pole $A = \pi d^2/4 \approx 0{,}00283\ \text{m}^2$.
+2. $v = Q/A \approx 0{,}354\ \text{m/s}$.
+3. $Re = \dfrac{v\, d\, \rho}{\eta} = \dfrac{0{,}354 \cdot 0{,}06 \cdot 800}{0{,}002} \approx 8490 > 3100$, więc przepływ jest **turbulentny**.
+
+**Wiskozymetr kapilarny** (ćwiczenia, przykład 22): przez kapilarę d = 3 mm, L = 1 m płynie ciecz o ρ = 888 kg/m³ ze strumieniem Q = 170 cm³/min. Strata wynosi h = 0,455 m słupa cieczy. Ile wynosi η?
+
+1. Zakładamy przepływ laminarny i przekształcamy Hagena-Poiseuille'a, wstawiając $\Delta p = h \rho g$: $\eta = \dfrac{\pi h \rho g d^4}{128\, Q L}$.
+2. $Q = 170\ \text{cm}^3/\text{min} = 2{,}83\cdot10^{-6}\ \text{m}^3/\text{s}$, więc $\eta \approx 2{,}78\cdot10^{-3}\ \text{Pa·s}$.
+3. **Sprawdzenie założenia:** $v = 4Q/(\pi d^2) \approx 0{,}40\ \text{m/s}$, $Re = v d \rho / \eta \approx 383 < 2100$. Przepływ rzeczywiście jest laminarny.
+
+<Callout typ="auto" tytul="W samochodzie: olej zimny i ciepły">
+Zimny olej ma wielokrotnie większą lepkość niż rozgrzany. Z prawa Hagena-Poiseuille'a wynika, że przy tym samym ciśnieniu pompy przez wąskie kanaliki smarne przepłynie go wtedy znacznie mniej, dlatego silnik najbardziej się zużywa tuż po zimnym starcie. Przepływ oleju w szczelinach łożysk jest zwykle laminarny (bardzo małe szczeliny i duża lepkość), a przepływ powietrza w dolocie silnika mocno turbulentny.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Zawsze sprawdź Re">
+Wzory Hagena-Poiseuille'a i λ = 64/Re działają **tylko** dla przepływu laminarnego. Po obliczeniu zawsze policz Re i sprawdź założenie, tak jak w przykładzie 22.
+</Callout>
+
+<Callout typ="pulapka" tytul="η czy ν">
+W Re z η musi być też ρ. Jeśli masz ν, to ρ już w nim siedzi. Łatwo pomnożyć przez gęstość dwa razy.
+</Callout>
+
+<Callout typ="literatura">
+Granice 2100 i 3100 są z wykładu. W wielu książkach podaje się jedną liczbę krytyczną, najczęściej ok. 2300.
+</Callout>
