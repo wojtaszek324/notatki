@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/url';
+const pagefindBase = href('pagefind/');
+---
+
+<BaseLayout title="Szukaj" indexuj={false}>
+  <main class="search">
+    <h1>Szukaj</h1>
+    <p class="muted">Przeszukuje wszystkie tematy, także bez internetu.</p>
+    <label class="visually-hidden" for="q">Szukana fraza</label>
+    <input id="q" class="search__input" type="search" placeholder="np. Bernoulli, lepkość, Reynolds…" autocomplete="off" />
+    <p class="search__status muted" aria-live="polite"></p>
+    <ol class="search__results"></ol>
+  </main>
+</BaseLayout>
+
+<script is:inline define:vars={{ pagefindBase }}>
+  window.__PAGEFIND_BASE__ = pagefindBase;
+</script>
+
+<script>
+  // Wyszukiwarka Pagefind: indeks budowany po `npm run build` (w trybie dev go nie ma).
+  type Result = { url: string; meta: { title?: string }; excerpt: string };
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const status = document.querySelector<HTMLElement>('.search__status')!;
+  const list = document.querySelector<HTMLOListElement>('.search__results')!;
+  const base = (window as any).__PAGEFIND_BASE__ as string;
+
+  let pagefind: any = null;
+  async function load() {
+    if (pagefind) return pagefind;
+    try {
+      pagefind = await import(/* @vite-ignore */ `${base}pagefind.js`);
+      await pagefind.options({ baseUrl: base.replace(/pagefind\/$/, '') });
+      return pagefind;
+    } catch {
+      status.textContent = 'Indeks wyszukiwania jest dostępny dopiero po zbudowaniu strony.';
+      return null;
+    }
+  }
+
+  let timer: number | undefined;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(run, 150);
+  });
+
+  async function run() {
+    const q = input.value.trim();
+    const pf = await load();
+    list.innerHTML = '';
+    if (!pf) return;
+    if (!q) {
+      status.textContent = '';
+      return;
+    }
+    const search = await pf.search(q);
+    const items: Result[] = await Promise.all(search.results.slice(0, 20).map((r: any) => r.data()));
+    status.textContent = items.length ? `Wyniki: ${search.results.length}` : 'Brak wyników.';
+    for (const r of items) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = r.url;
+      const title = document.createElement('strong');
+      title.textContent = r.meta.title ?? r.url;
+      const ex = document.createElement('span');
+      ex.className = 'search__excerpt';
+      ex.innerHTML = r.excerpt; // Pagefind zwraca fragment z <mark>, z własnej treści strony
+      a.append(title, ex);
+      li.append(a);
+      list.append(li);
+    }
+  }
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) {
+    input.value = params.get('q')!;
+    run();
+  }
+  input.focus();
+</script>
+
+<style>
+  .search {
+    max-width: var(--content-w);
+    margin: 0 auto;
+    padding: 2rem 1rem 0;
+  }
+  .muted {
+    color: var(--text-muted);
+  }
+  .search__input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 1rem;
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--text);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .search__input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .search__results {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .search__results a {
+    display: block;
+    padding: 0.85rem 1rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .search__results a:hover {
+    border-color: var(--accent);
+  }
+  :global(.search__excerpt) {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-top: 0.25rem;
+  }
+  :global(.search__excerpt mark) {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 3px;
+    padding: 0 0.15em;
+  }
+</style>
