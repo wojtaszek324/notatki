@@ -47,7 +47,11 @@ Trzy człony w nawiasie to masy zredukowane m<sub>rs</sub>, m<sub>rp</sub> i m<s
 
 <Formula
   nazwa="Postać ze współczynnikiem mas wirujących"
-  tex="\begin{gathered} W_b = (\upsilon + e)\, m\, a \\ e = e_s + e_p + e_k \\ e = \frac{m_{rs}}{m} + \frac{m_{rp}}{m} + \frac{m_{rk}}{m} \end{gathered}"
+  tex="\begin{gathered} W_b = (\vartheta + e)\, m\, a \\ e = e_s + e_p + e_k \\ e = \frac{m_{rs}}{m} + \frac{m_{rp}}{m} + \frac{m_{rk}}{m} \end{gathered}"
+  symbole={[
+    { s: '\\vartheta = m\'/m', opis: 'współczynnik obciążenia pojazdu (masa rzeczywista / masa własna)', j: '–' },
+    { s: 'm', opis: 'masa własna pojazdu', j: 'kg' },
+  ]}
 />
 
 <Formula
@@ -58,8 +62,8 @@ Trzy człony w nawiasie to masy zredukowane m<sub>rs</sub>, m<sub>rp</sub> i m<s
 Gdy nie masz momentów bezwładności. Na biegu bezpośrednim (i<sub>s</sub> = 1) e ≈ 0,04–0,05.
 </Formula>
 
-<Callout typ="uwaga" tytul="Do sprawdzenia: υ i δ">
-Skrypt nie opisuje symbolu υ we wzorze W<sub>b</sub> = (υ + e)ma. Przyjmuję υ = m′/m ≈ 1, czyli W<sub>b</sub> = δ m a z **δ = 1 + e**. W arkuszu z laborek jest właśnie „współczynnik bezwładności δ = 1,025” dla Transita.
+<Callout typ="info" tytul="Skąd δ = 1 + e">
+Skrypt nazywa ϑ = m′/m **współczynnikiem obciążenia pojazdu**: dla auta bez ładunku m′ = m, więc ϑ = 1 i W<sub>b</sub> = (1 + e)ma = δ m a. Tę postać, z **δ = 1 + e**, stosuje arkusz z laborek („współczynnik bezwładności δ = 1,025” dla Transita).
 </Callout>
 
 ## Wizualizacja

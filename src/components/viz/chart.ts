@@ -33,3 +33,12 @@ export function pole(p: Plot, dol: (x: number) => number, gora: (x: number) => n
   }
   return [...g, ...d.reverse()].join(' ');
 }
+
+/** „Ładna” skala osi od zera: krok 1, 2 albo 5 × 10^k, najwyżej ok. `n` podziałek */
+export function ladnaSkala(maks: number, n = 5): { max: number; ticks: number[] } {
+  const surowy = maks / n;
+  const pot = 10 ** Math.floor(Math.log10(surowy));
+  const krok = [1, 2, 5, 10].map((k) => k * pot).find((k) => k >= surowy) ?? 10 * pot;
+  const max = Math.ceil(maks / krok) * krok;
+  return { max, ticks: Array.from({ length: Math.round(max / krok) + 1 }, (_, i) => i * krok) };
+}
