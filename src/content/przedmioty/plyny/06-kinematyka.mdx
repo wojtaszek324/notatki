@@ -1,0 +1,119 @@
+---
+title: Kinematyka i równanie ciągłości
+przedmiot: plyny
+kolejnosc: 6
+tagi: [Euler, Lagrange, linia prądu, strumień, ciągłość]
+zrodlo: wykład (slajdy 63–74)
+weryfikacja: do-sprawdzenia
+opis: Jak opisać ruch płynu i dlaczego w wąskiej rurze płynie szybciej
+powiazane: []
+---
+
+import PipeContinuity from '../../../components/viz/plyny/PipeContinuity';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Kinematyka opisuje ruch płynu **bez pytania o przyczyny** (siły). Najważniejszy wniosek praktyczny to **równanie ciągłości**: masa nie znika, więc ile płynu wpłynie do rury, tyle musi wypłynąć. Dla cieczy oznacza to prostą regułę: gdzie rura jest węższa, tam płyn płynie szybciej.
+
+## Pojęcia
+
+<Concept nazwa="Metoda Lagrange'a">
+Śledzisz jeden wybrany element płynu, jakbyś na nim jechał, i patrzysz, jak zmienia się jego położenie i własności.
+</Concept>
+
+<Concept nazwa="Metoda Eulera">
+Stoisz w stałym punkcie przestrzeni i patrzysz, jakie elementy płynu przez niego przepływają i z jaką prędkością. Tak działają czujniki zamontowane w rurze, dlatego tej metody używa się najczęściej.
+</Concept>
+
+<Concept nazwa="Tor elementu płynu">
+Droga, którą przebywa jeden konkretny element płynu w czasie.
+</Concept>
+
+<Concept nazwa="Linia prądu">
+Linia, do której w danej chwili wektory prędkości są styczne. W przepływie **ustalonym** linie prądu pokrywają się z torami.
+</Concept>
+
+<Concept nazwa="Przepływ ustalony">
+Prędkość i inne wielkości w danym punkcie nie zmieniają się w czasie (∂/∂t = 0).
+</Concept>
+
+<Concept nazwa="Powierzchnia i obszar kontrolny">
+Nieruchoma, wyobrażona powierzchnia (np. przekrój rury), przez którą płyn przepływa. Zamknięta powierzchnia kontrolna ogranicza obszar kontrolny.
+</Concept>
+
+<Concept nazwa="Strumień objętości i masy" symbol="Q_V,\ Q_m">
+Ile metrów sześciennych (albo kilogramów) płynu przepływa przez przekrój w ciągu sekundy.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Strumień objętości i prędkość średnia"
+  tex="\begin{gathered} Q_V = \iint_S v_n\, dS = v_{śr}\, S \\ v_{śr} = \frac{Q_V}{S} \end{gathered}"
+  symbole={[
+    { s: 'Q_V', opis: 'objętościowe natężenie przepływu', j: 'm³/s' },
+    { s: 'v_n', opis: 'składowa prędkości prostopadła do przekroju', j: 'm/s' },
+    { s: 'S', opis: 'pole przekroju', j: 'm²' },
+    { s: 'v_{śr}', opis: 'prędkość średnia w przekroju', j: 'm/s' },
+  ]}
+>
+W rzeczywistości prędkość w przekroju rury nie jest wszędzie taka sama. Prędkość średnia to taka, która przy tym samym polu daje ten sam strumień.
+</Formula>
+
+<Formula
+  nazwa="Strumień masy"
+  tex="Q_m = \iint_S \rho\, v_n\, dS = \rho\, Q_V"
+  symbole={[{ s: 'Q_m', opis: 'masowe natężenie przepływu', j: 'kg/s' }]}
+/>
+
+<Formula
+  nazwa="Równanie ciągłości (postać ogólna)"
+  tex="\frac{\partial \rho}{\partial t} + \operatorname{div}(\rho \vec v) = 0"
+>
+Zasada zachowania masy dla małego obszaru: jeśli w obszarze przybywa masy, to musiało jej więcej wpłynąć niż wypłynąć. Dla płynu nieściśliwego upraszcza się do $\operatorname{div}\vec v = 0$.
+</Formula>
+
+<Formula
+  nazwa="Równanie ciągłości dla rury (przepływ ustalony)"
+  tex="\begin{gathered} \rho_1 v_1 S_1 = \rho_2 v_2 S_2 = Q_m = \text{const} \\ \text{ciecz: } v_1 S_1 = v_2 S_2 \end{gathered}"
+  symbole={[
+    { s: 'v_1, v_2', opis: 'prędkości średnie we wlocie i wylocie', j: 'm/s' },
+    { s: 'S_1, S_2', opis: 'pola przekrojów', j: 'm²' },
+  ]}
+>
+Dla rury okrągłej $S = \pi d^2/4$, więc $\dfrac{v_2}{v_1} = \left(\dfrac{d_1}{d_2}\right)^2$. Dwa razy mniejsza średnica daje **cztery razy** większą prędkość.
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Prędkość w rurze o zmiennym przekroju" podpis="Zwężaj rurę i patrz, jak kropki przyspieszają w wąskiej części. Przy d₂/d₁ = 0,5 prędkość rośnie czterokrotnie.">
+  <PipeContinuity client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Prędkość w dwóch przekrojach** (dane z ćwiczeń, przykład 17): woda płynie rurą o średnicy d₁ = 0,2 m ze strumieniem Q = 360 m³/h. Dalej rura zwęża się do d₂ = 0,1 m. Ile wynoszą prędkości?
+
+1. Zamień strumień na SI: $Q = \dfrac{360}{3600} = 0{,}1\ \text{m}^3/\text{s}$.
+2. $v_1 = \dfrac{4Q}{\pi d_1^2} = \dfrac{4 \cdot 0{,}1}{\pi \cdot 0{,}04} \approx 3{,}18\ \text{m/s}$.
+3. $v_2 = \dfrac{4Q}{\pi d_2^2} = \dfrac{4 \cdot 0{,}1}{\pi \cdot 0{,}01} \approx 12{,}73\ \text{m/s}$.
+4. Kontrola: $v_2/v_1 = (0{,}2/0{,}1)^2 = 4$. Zgadza się.
+
+<Callout typ="auto" tytul="W samochodzie: dysza spryskiwacza i wtryskiwacz">
+Ta sama zasada sprawia, że z małej dyszy spryskiwacza woda wylatuje szybko, choć w wężyku płynie powoli. W skrajnej postaci wykorzystuje ją wtryskiwacz paliwa: bardzo mały otwór zamienia ciśnienie w dużą prędkość strugi, która rozpada się na drobne kropelki.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="m³/h i l/min">
+Strumień w zadaniach bywa podany w m³/h albo l/min. Zawsze zamień na m³/s: dziel przez 3600 albo przez 60 000.
+</Callout>
+
+<Callout typ="pulapka" tytul="Średnica w kwadracie">
+Prędkość zależy od **kwadratu** stosunku średnic, nie od samego stosunku.
+</Callout>
+
+<Callout typ="pulapka" tytul="Gaz to nie ciecz">
+Dla gazu przy dużych zmianach ciśnienia zmienia się gęstość, więc stały jest strumień **masy** ρvS, a nie objętości vS.
+</Callout>
