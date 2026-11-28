@@ -1,0 +1,96 @@
+---
+title: Sprawność układu napędowego i siła napędowa
+przedmiot: teoria-ruchu
+kolejnosc: 5
+tagi: [sprawność, straty, siła napędowa, przełożenie, pytanie 4]
+zrodlo: skrypt z wykładów (rozdz. 2.6–2.7, s. 41–44), pytanie egzaminacyjne 4
+weryfikacja: do-sprawdzenia
+opis: Ile z momentu silnika dociera do kół i jaką siłą pchają auto
+powiazane: []
+---
+
+import DrivelinePower from '../../../components/viz/teoria-ruchu/DrivelinePower';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Między silnikiem a kołami są skrzynia biegów, wały i przekładnia główna. Każde z nich trochę traci na tarciu i mieszaniu oleju. W osobowym do kół dociera ok. **86–93%** mocy silnika. Moment silnika jest przy tym mnożony przez przełożenie, więc na kołach powstaje **siła napędowa** F<sub>n</sub> = M i<sub>c</sub> η<sub>c</sub> / r.
+
+## Pojęcia
+
+<Concept nazwa="Rodzaje strat">
+Straty zależne od przenoszonego momentu (tarcie między zębami, w łożyskach), straty hydrauliczne (tarcie elementów o olej, rozbryzgiwanie oleju) oraz straty o stałej wartości (pierścienie uszczelniające, napięcie wstępne łożysk).
+</Concept>
+
+<Concept nazwa="Od czego zależy sprawność">
+Od przenoszonego momentu, prędkości obrotowej, ilości, temperatury i lepkości oleju (rys. 2.27–2.29) oraz od biegu. Na biegu bezpośrednim moment idzie wałem prosto, bez zazębienia, więc strat jest najmniej.
+</Concept>
+
+<Concept nazwa="Przełożenie całkowite" symbol="i_c = i_s \cdot i_0">
+Iloczyn przełożenia skrzyni i<sub>s</sub> i przekładni głównej i<sub>0</sub>. Sprawność całkowita to analogicznie η<sub>c</sub> = η<sub>s</sub>·η<sub>0</sub>.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Sprawność całkowita"
+  tex="\eta_c = \eta_s \cdot \eta_0"
+  symbole={[
+    { s: '\\eta_s', opis: 'skrzynia: bieg bezpośredni 0,98, pośrednie 0,90–0,93', j: '–' },
+    { s: '\\eta_0', opis: 'przekładnia główna: pojedyncza 0,95, podwójna 0,91', j: '–' },
+  ]}
+>
+Dalsze wartości ze skryptu: zwolnice 0,96, przekładnia z jednej pary kół i łożysk 0,95–0,97.
+</Formula>
+
+**Sprawność całkowita η<sub>c</sub>** (tabela ze skryptu, pytanie 4):
+
+| | bieg bezpośredni | biegi pośrednie |
+|---|---|---|
+| samochody osobowe | 0,89–0,93 | 0,86–0,90 |
+| ciężarowe z podwójną przekładnią główną | 0,86–0,89 | 0,82–0,85 |
+
+<Formula
+  nazwa="Stały moment strat"
+  tex="M_{st} = M_M\,(1 - \eta_c)"
+>
+Przy obliczeniach na obciążeniach częściowych lepiej odjąć od momentu silnika stały moment strat, niż mnożyć przez η<sub>c</sub>. Ze sprawności korzysta się tylko przy parametrach ekstremalnych (z charakterystyki zewnętrznej).
+</Formula>
+
+<Formula
+  nazwa="Siła napędowa"
+  tex="F_n = \frac{M\, i_c\, \eta_c}{r}"
+  symbole={[
+    { s: 'M', opis: 'moment napędowy silnika', j: 'Nm' },
+    { s: 'r', opis: 'promień koła', j: 'm' },
+  ]}
+>
+To ta siła w równaniu bilansu równoważy wszystkie opory ruchu. W pełnej postaci (wzór 2.47) odejmuje się jeszcze człon z masami wirującymi, ale zwykle przenosi się go do oporu bezwładności.
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Od silnika do kół" podpis="Wybierz bieg i rodzaj przekładni głównej, żeby zobaczyć, ile mocy ginie po drodze. Dla biegu pośredniego przyjąłem środek zakresu 0,90–0,93, czyli 0,915. Promień koła 0,3056 m to promień toczny opony 175 R 14 z tabeli w skrypcie.">
+  <DrivelinePower client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Siła napędowa na I biegu** (liczby wyliczone w teście): silnik ZI z rys. 1.5a (M<sub>M</sub> = 127 Nm), przykładowe przełożenie całkowite i<sub>c</sub> = 12, osobowy na biegu pośrednim η<sub>c</sub> = 0,88 (środek zakresu 0,86–0,90), opona 175 R 14 (r = 0,3056 m).
+
+1. $F_n = \dfrac{127 \cdot 12 \cdot 0{,}88}{0{,}3056} \approx 4389\ \text{N}$.
+2. Auto o masie 1500 kg na płaskiej drodze (opór toczenia przy f = 0,01 to ok. 147 N, a δ ≈ 1,33 dla przełożenia skrzyni 3,5) przyspieszy z tą siłą o $a \approx \dfrac{4389 - 147}{1{,}33 \cdot 1500} \approx 2{,}1\ \text{m/s}^2$.
+
+<Callout typ="auto" tytul="W samochodzie: zimny olej w skrzyni">
+Rys. 2.28 w skrypcie pokazuje, że moment oporów w skrzyni przy 30 °C jest ponad dwa razy większy niż przy 70 °C. Dlatego pierwsze kilometry na zimnej skrzyni to wyraźnie większe spalanie.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Przełożenie mnoży moment, dzieli obroty">
+Siła napędowa rośnie z i<sub>c</sub>, ale prędkość auta przy tych samych obrotach maleje i<sub>c</sub> razy. Moc (bez strat) się nie zmienia.
+</Callout>
+
+<Callout typ="pulapka" tytul="Sprawności się mnoży">
+η<sub>c</sub> = 0,98 · 0,95 ≈ 0,93, a nie 0,98 + 0,95 czy średnia.
+</Callout>

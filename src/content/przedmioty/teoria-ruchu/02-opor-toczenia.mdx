@@ -1,0 +1,117 @@
+---
+title: Koło ogumione i opór toczenia
+przedmiot: teoria-ruchu
+kolejnosc: 2
+tagi: [promień dynamiczny, opór toczenia, współczynnik f, pytanie 2]
+zrodlo: skrypt z wykładów (rozdz. 2.1–2.2, s. 15–25), pytanie egzaminacyjne 2
+weryfikacja: do-sprawdzenia
+opis: Dlaczego toczące się koło stawia opór i od czego zależy f
+powiazane: []
+---
+
+import RollingResistance from '../../../components/viz/teoria-ruchu/RollingResistance';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Opona ugina się pod kołem i nie oddaje całej energii (histereza gumy). Przez to nacisk drogi na toczące się koło jest przesunięty **do przodu** o odcinek e i tworzy moment, który hamuje koło. Ten opór liczymy prosto: **W<sub>t</sub> = f · nacisk**. Współczynnik f to zwykle ok. 0,01–0,02 na asfalcie i lekko rośnie z prędkością.
+
+## Pojęcia
+
+<Concept nazwa="Bilans sił na samochodzie">
+Siła napędowa równoważy cztery opory: toczenia W<sub>t</sub>, wzniesienia W<sub>w</sub>, powietrza W<sub>p</sub> i bezwładności W<sub>b</sub>: $\vec F_n + \vec W_t + \vec W_w + \vec W_p + \vec W_b = 0$.
+</Concept>
+
+<Concept nazwa="Promienie koła" symbol="r_s,\ r_d,\ r_t">
+r<sub>s</sub> (statyczny): odległość osi od podłoża, gdy koło stoi. r<sub>d</sub> (dynamiczny): to samo podczas toczenia, gdy działają siły obwodowe. r<sub>t</sub> (toczny): promień sztywnego koła, które bez poślizgu jedzie z tą samą prędkością. W obliczeniach używa się najczęściej r<sub>d</sub> i r<sub>t</sub>.
+</Concept>
+
+<Concept nazwa="Przesunięcie reakcji" symbol="e">
+Reakcja pionowa Z<sub>k</sub> toczącego się koła działa przed osią koła o e. Tworzy to moment Z<sub>k</sub>·e przeciwny do obrotu.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Promień dynamiczny"
+  tex="r_d = \frac{v_{1000}\, i_c}{377}"
+  symbole={[
+    { s: 'v_{1000}', opis: 'prędkość na biegu bezpośrednim (najwyższym) przy 1000 obr/min', j: 'km/h' },
+    { s: 'i_c', opis: 'przełożenie całkowite', j: '–' },
+  ]}
+/>
+
+<Formula
+  nazwa="Koło w ruchu jednostajnym"
+  tex="\begin{gathered} X_k = P_a = \frac{e}{r_d} Z_k = f\, Z_k \\ W_{tk} = f\, Z_k \end{gathered}"
+  symbole={[
+    { s: 'f', opis: 'współczynnik oporu toczenia', j: '–' },
+    { s: 'Z_k', opis: 'reakcja pionowa na kole', j: 'N' },
+  ]}
+>
+Z równowagi momentów względem osi koła. Współczynnik oporu toczenia to po prostu e/r<sub>d</sub>.
+</Formula>
+
+<Formula
+  nazwa="Graniczne siły na kole"
+  tex="\begin{gathered} P_n \le Z_k(\mu + f) + \frac{J_k a}{r_t r_d} \\ H \le Z_k(\mu - f) + \frac{J_k a}{r_t r_d} \end{gathered}"
+  symbole={[
+    { s: 'P_n = M_n/r_d', opis: 'siła napędowa na kole', j: 'N' },
+    { s: 'H = M_h/r_d', opis: 'siła hamująca na kole', j: 'N' },
+    { s: '\\mu', opis: 'współczynnik przyczepności', j: '–' },
+    { s: 'J_k', opis: 'moment bezwładności koła', j: 'kg·m²' },
+  ]}
+>
+Siła styczna, jaką koło przeniesie na drogę, nie może przekroczyć Z<sub>k</sub>·μ.
+</Formula>
+
+<Formula
+  nazwa="Opór toczenia samochodu"
+  tex="W_t = \sum f_i Z_{ki} = G' f \cos\alpha"
+  symbole={[
+    { s: "G'", opis: 'ciężar samochodu', j: 'N' },
+    { s: '\\alpha', opis: 'kąt wzniesienia', j: '°' },
+  ]}
+>
+Na płaskiej drodze cos α = 1, więc W<sub>t</sub> = G′f.
+</Formula>
+
+<Formula
+  nazwa="Współczynnik f od prędkości"
+  tex="\begin{gathered} f_t = f_{t0} + f_{t1}\frac{V}{100} + f_{t4}\left(\frac{V}{100}\right)^4 \\[6pt] \text{osobowe:} \\ f_t = 0{,}008 + 4{,}8\cdot10^{-5} v \\ +\, 2{,}1\cdot10^{-9} v^4 \\[6pt] \text{ciężarowe:} \\ f_t = 0{,}007 + 1{,}1\cdot10^{-4} v \end{gathered}"
+>
+W pierwszym wzorze V jest w km/h, a f<sub>t0</sub>, f<sub>t1</sub>, f<sub>t4</sub> odczytuje się z wykresów (zależą od ciśnienia w oponie). Dwa uproszczone wzory są dla średnich wartości.
+</Formula>
+
+<Callout typ="uwaga" tytul="Do sprawdzenia: jednostka v we wzorach uproszczonych">
+Skrypt nie podaje, w czym jest v we wzorach na f<sub>t</sub> dla osobowych i ciężarowych. Przyjmuję **m/s**, bo w km/h przy 100 km/h wychodzi f ≈ 0,22, czyli 20 razy za dużo. W m/s wychodzi 0,0106, co pasuje do tabeli niżej.
+</Callout>
+
+**Typowe wartości f** (skrypt): asfalt w dobrym stanie 0,009–0,018, asfalt w gorszym stanie 0,020, bruk i kostka 0,030, droga żwirowa 0,030, droga gruntowa po deszczu 0,050–0,150, droga ziemna i luźny piasek 0,150.
+
+## Wizualizacja
+
+<VizFrame tytul="Współczynnik oporu toczenia" podpis="Dla osobowego f rośnie powoli, a mocniej dopiero przy dużych prędkościach (człon z v⁴). Pomarańczowa przerywana linia to f zmierzone na laborkach dla Forda Transita (próba wybiegu).">
+  <RollingResistance client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Opór toczenia Forda Transita** (dane z Waszego arkusza z laborek, liczby wyliczone w teście): G′ = 26 487 N, z próby wybiegu f = 0,0153. Płaska droga.
+
+1. $W_t = G' f \cos\alpha = 26\,487 \cdot 0{,}0153 \cdot 1 \approx 405\ \text{N}$.
+2. Dla porównania wzór dla osobowych przy 100 km/h (27,8 m/s) daje $f_t \approx 0{,}0106$. Transit to dostawczak na oponach C (wzmacnianych), więc większe f jest rozsądne.
+
+<Callout typ="auto" tytul="W samochodzie: ciśnienie w oponach">
+Na rys. 2.10 w skrypcie (opony 165/70 R13, FSO 1500) f rośnie z ok. 0,013 przy 2,5 bar do ok. 0,04 przy 0,5 bar, a przy kole bez powietrza do ok. 0,06. Za niskie ciśnienie to wyraźnie większe spalanie i grzanie się opony.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Opór toczenia a prędkość">
+Na egzaminie (pyt. 2) pada pytanie, które opory zależą od prędkości. Opór toczenia zależy **słabo** (przez f<sub>t</sub>(v)), a w prostych obliczeniach przyjmuje się go jako stały.
+</Callout>
+
+<Callout typ="pulapka" tytul="G′ to ciężar, nie masa">
+W W<sub>t</sub> = G′f cos α jest ciężar w niutonach (m·g). Pomnożenie samej masy przez f da wynik prawie 10 razy za mały.
+</Callout>
