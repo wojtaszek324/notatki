@@ -1,0 +1,117 @@
+---
+title: Reakcje na kołach i napęd
+przedmiot: teoria-ruchu
+kolejnosc: 10
+tagi: [reakcje na kołach, rozkład nacisków, napęd przedni, napęd tylny, 4x4, pytanie 10]
+zrodlo: skrypt z wykładów (rozdz. 4, s. 70–82), pytanie egzaminacyjne 10
+weryfikacja: do-sprawdzenia
+opis: Jak przyspieszanie przenosi nacisk na tył i co to znaczy dla napędu przedniego, tylnego i 4×4
+powiazane: [teoria-ruchu/09-przyczepnosc, teoria-ruchu/08-rozpedzanie]
+---
+
+import DriveTraction from '../../../components/viz/teoria-ruchu/DriveTraction';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Gdy auto przyspiesza, siła bezwładności działa w środku masy, wysoko nad drogą. Przez to przód się odciąża, a tył dociąża. Koła napędzane mogą pchać najwyżej z siłą μ·Z, więc **napęd tylny korzysta na przyspieszaniu, a przedni traci**. Napęd 4×4 wykorzystuje cały ciężar auta.
+
+## Pojęcia
+
+<Concept nazwa="Model auta (rys. 4.1)">
+Środek masy S leży w odległości b od osi przedniej i c od tylnej, na wysokości h nad drogą (l = b + c to rozstaw osi). Działają: ciężar G′, reakcje normalne Z<sub>p</sub> i Z<sub>t</sub>, siły styczne X<sub>p</sub> i X<sub>t</sub>, opór powietrza W<sub>p</sub> na wysokości h<sub>p</sub>, siła bezwładności B w środku masy i momenty oporu toczenia.
+</Concept>
+
+<Concept nazwa="Współczynniki obciążenia osi" symbol="\beta_p,\ \beta_t">
+Ile razy reakcja w ruchu jest większa od statycznej: β = Z / Z<sub>0</sub>. Przy przyspieszaniu β<sub>p</sub> &lt; 1 i β<sub>t</sub> &gt; 1.
+</Concept>
+
+<Concept nazwa="Współczynnik sił stycznych" symbol="\sigma = X / Z">
+Ile siły stycznej koło przenosi na jednostkę nacisku. Zmienia się od −f (koło toczone) do +μ (granica przyczepności).
+</Concept>
+
+## Wzory
+
+**Jak wyznaczyć siły na kołach podczas przyspieszania** (pytanie 10): narysuj model z rys. 4.1, a potem zapisz dwa rzuty sił i dwie sumy momentów względem punktów styku kół z drogą.
+
+<Formula
+  nazwa="Równowaga sił"
+  tex="\begin{gathered} Z_p + Z_t = m' g \cos\alpha \\ X_p + X_t = m' g \sin\alpha + m' a + W_p \end{gathered}"
+/>
+
+<Formula
+  nazwa="Sumy momentów (względem styku kół)"
+  tex="\begin{gathered} Z_p l - G' c \cos\alpha + (G' \sin\alpha + B)\, h \\ +\, M_{tp} + M_{tt} + W_p h_p = 0 \\[4pt] Z_t l - G' b \cos\alpha - (G' \sin\alpha + B)\, h \\ -\, M_{tp} - M_{tt} - W_p h_p = 0 \end{gathered}"
+  symbole={[
+    { s: 'B = \\frac{G\'}{g} a', opis: 'siła bezwładności', j: 'N' },
+    { s: 'M_{tp} + M_{tt} = G\' \\cos\\alpha\\, f r_d', opis: 'momenty oporu toczenia', j: 'Nm' },
+  ]}
+/>
+
+<Formula
+  nazwa="Reakcje dynamiczne"
+  tex="\begin{gathered} Z_p = G' \Big[\frac{c - f r_d}{l}\cos\alpha \\ -\, \Big(\sin\alpha + \frac{a}{g}\Big)\frac{h}{l} - \frac{W_p}{G'}\frac{h_p}{l}\Big] \\[4pt] Z_t = G' \Big[\frac{b + f r_d}{l}\cos\alpha \\ +\, \Big(\sin\alpha + \frac{a}{g}\Big)\frac{h}{l} + \frac{W_p}{G'}\frac{h_p}{l}\Big] \end{gathered}"
+>
+Wzór 4.6. Statycznie na płaskiej drodze zostaje Z<sub>p0</sub> = G′c/l i Z<sub>t0</sub> = G′b/l.
+</Formula>
+
+<Formula
+  nazwa="Współczynniki obciążenia przy przyspieszaniu"
+  tex="\beta_p \cong 1 - \frac{a}{g}\cdot\frac{h}{c} \qquad \beta_t \cong 1 + \frac{a}{g}\cdot\frac{h}{b}"
+>
+Wzór 4.7, dla płaskiej drogi, małej prędkości (W<sub>p</sub> ≈ 0) i bez członu f·r<sub>d</sub>.
+</Formula>
+
+<Formula
+  nazwa="Graniczne przyspieszenie z przyczepności"
+  tex="\begin{gathered} a_{(p)} = g\cos\alpha\Big(\frac{c\,\mu}{l + (\mu + f)\,h} - \operatorname{tg}\alpha\Big) \\ a_{(t)} = g\cos\alpha\Big(\frac{b\,\mu}{l - (\mu + f)\,h} - \operatorname{tg}\alpha\Big) \\ a_{(4)} = g\cos\alpha\,(\mu - \operatorname{tg}\alpha) \end{gathered}"
+>
+Wzory 4.48–4.51 z σ = μ. Ułamki w nawiasach to też tangensy największych wzniesień (4.40–4.42).
+</Formula>
+
+<Formula
+  nazwa="Porównanie napędów"
+  tex="\begin{gathered} X_p : X_t : X_4 \cong \\ \frac{c}{l + (\mu + f)h} : \frac{b}{l - (\mu + f)h} : 1 \end{gathered}"
+>
+Wzór 4.33. Dla b = c = 0,5 l, h = 0,25 l i μ + f = 0,6 wychodzi **0,435 : 0,588 : 1**. Ten sam stosunek mają największe wzniesienia i przyspieszenia, niezależnie od kąta wzniesienia.
+</Formula>
+
+<Formula
+  nazwa="Kiedy przód pokona większe wzniesienie niż tył"
+  tex="\begin{gathered} \frac{c}{l + (\mu + f)h} \ge \frac{b}{l - (\mu + f)h} \\ \Rightarrow\ l - (\mu + f)\,h \ge 2b \end{gathered}"
+>
+Wzór 4.44: środek masy musi leżeć blisko przodu (np. pusty dostawczak).
+</Formula>
+
+<Callout typ="uwaga" tytul="Do sprawdzenia: wzór 4.45 w skrypcie">
+Z nierówności 4.44 wychodzi $\dfrac{b}{l} \le \dfrac{1}{2} - \dfrac{(\mu + f)}{2}\cdot\dfrac{h}{l}$. Skrypt w 4.45 pisze $\dfrac{b}{l} \le \dfrac{1}{2} - (\mu + f)\dfrac{h}{l}$, bez dzielenia przez 2, i dla μ + f = 0,6 i h/l = 0,25 podaje b/l ≤ 0,35. Według 4.44 wychodzi 0,425. Sprawdziłem to wprost: przy b/l = 0,4 napęd przedni daje siłę 0,305 G′, a tylny 0,275 G′, więc przód już wygrywa, choć według 4.45 nie powinien. Na wykresie niżej możesz to sprawdzić sam.
+</Callout>
+
+## Wizualizacja
+
+<VizFrame tytul="Napęd a przyczepność" podpis="Rysunek pokazuje reakcje na osiach, gdy auto przyspiesza na granicy przyczepności. Pomarańczowe strzałki to koła napędzane. Kafelki porównują największe przyspieszenie dla trzech napędów. Wszystkie wymiary są ułamkami rozstawu osi, a f = 0,015 (środek zakresu dla asfaltu ze skryptu). Przesuń środek masy do przodu (małe b/l) i zobacz, kiedy przód dogania tył.">
+  <DriveTraction client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Największe przyspieszenie auta z napędem przednim na suchym asfalcie** (liczby wyliczone w teście): μ = 0,8, f = 0,015, b = 1,0 m, c = 1,6 m (l = 2,6 m), h = 0,55 m. Te wymiary przyjąłem jako przykład.
+
+1. $\dfrac{c\,\mu}{l + (\mu + f)h} = \dfrac{1{,}6 \cdot 0{,}8}{2{,}6 + 0{,}815 \cdot 0{,}55} = \dfrac{1{,}28}{3{,}048} \approx 0{,}420$.
+2. $a_{(p)} = 9{,}81 \cdot 0{,}420 \approx 4{,}12\ \text{m/s}^2$.
+3. Przód ma wtedy $Z_p = G'\Big(\dfrac{1{,}6}{2{,}6} - 0{,}420 \cdot \dfrac{0{,}55}{2{,}6}\Big) \approx 0{,}527\,G'$, a statycznie miał 0,615 G′.
+4. To samo auto z napędem 4×4: $a_{(4)} = 9{,}81 \cdot 0{,}8 \approx 7{,}85\ \text{m/s}^2$.
+
+<Callout typ="auto" tytul="W samochodzie: Golf z tematów 6–8">
+Model z tematu 8 dawał Golfowi na I biegu przyspieszenie ponad 8 m/s². Golf ma napęd przedni, a dla wymiarów z przykładu wyżej przyczepność pozwala na ok. 4 m/s² (położenia środka masy Golfa nie znalazłem). To jedna z przyczyn, dla których katalogowe 0–100 km/h to 7,9 s, a model daje 7,3 s.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="b i c: od której osi?">
+W skrypcie b to odległość środka masy od osi **przedniej**, a c od **tylnej**. Dlatego nacisk przodu to G′·c/l, a nie G′·b/l.
+</Callout>
+
+<Callout typ="pulapka" tytul="„Przedni napęd jest zły pod górę” to mit">
+Wzory 4.33 i 4.43 pokazują, że stosunek możliwości napędów nie zależy od kąta wzniesienia. Przód przegrywa z tyłem tak samo na płaskim, jak pod górę.
+</Callout>

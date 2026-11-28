@@ -1,0 +1,125 @@
+---
+title: Przyczepność koła ogumionego
+przedmiot: teoria-ruchu
+kolejnosc: 9
+tagi: [przyczepność, poślizg, ABS, elipsa przyczepności, aquaplaning, pytanie 9]
+zrodlo: skrypt z wykładów (rozdz. 3, s. 56–69), pytanie egzaminacyjne 9
+weryfikacja: do-sprawdzenia
+opis: Ile siły opona przeniesie na drogę i dlaczego ABS trzyma koło tuż przed zablokowaniem
+powiazane: [teoria-ruchu/07-wskaznik-dynamiczny, teoria-ruchu/10-reakcje-na-kolach]
+---
+
+import AdhesionSlip from '../../../components/viz/teoria-ruchu/AdhesionSlip';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Opona przenosi siłę na drogę tylko wtedy, gdy trochę się ślizga. Przy małym poślizgu siła rośnie szybko, a przy kilkunastu procentach poślizgu osiąga szczyt (**przyczepność przylgowa**). Dalej spada, aż przy zablokowanym kole zostaje **przyczepność poślizgowa**. Jednocześnie znika siła boczna, więc koło zablokowane przestaje skręcać. ABS trzyma poślizg w okolicy szczytu.
+
+## Pojęcia
+
+<Concept nazwa="Poślizg względny" symbol="s">
+Różnica prędkości obwodowej koła rω i prędkości jego środka v<sub>0</sub>, podzielona przez większą z nich. Przy hamowaniu jest ujemny, przy zablokowanym kole wynosi −100%.
+</Concept>
+
+<Concept nazwa="Współczynnik przyczepności wzdłużnej i bocznej" symbol="\mu_x = F_x / F_z,\ \mu_y = F_y / F_z">
+Siła wzdłużna (napędowa albo hamowania) i siła boczna podzielone przez nacisk koła na drogę.
+</Concept>
+
+<Concept nazwa="Przyczepność przylgowa i poślizgowa" symbol="\mu_p,\ \mu_s">
+Przylgowa to szczyt krzywej μ(s), poślizgowa to wartość przy pełnym poślizgu. Przylgowa jest zawsze trochę większa.
+</Concept>
+
+<Concept nazwa="Składowe przyczepności">
+**Adhezyjna**: siły międzycząsteczkowe między gumą a nierównościami drogi. **Histerezy**: energia tracona przy ściskaniu i rozprężaniu gumy na nierównościach. Na mokrej czy zabrudzonej nawierzchni adhezja mocno spada, a histereza mniej (rys. 3.3).
+</Concept>
+
+<Concept nazwa="Elipsa przyczepności">
+Opona ma jeden „budżet” przyczepności na oba kierunki (rys. 3.6). Im więcej zużyjesz na hamowanie albo napęd (μ<sub>x</sub>), tym mniej zostaje na skręcanie (μ<sub>y</sub>).
+</Concept>
+
+<Concept nazwa="Aquaplaning">
+Opona nie nadąża wycisnąć wody ze śladu i jedzie po warstwie wody. Przyczepność spada wtedy prawie do zera.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Poślizg (wg Mitschke)"
+  tex="s = \frac{r\,\omega - v_0}{\max\big(|r\,\omega|,\ |v_0|\big)}"
+  symbole={[
+    { s: 'r\\,\\omega', opis: 'prędkość transportu (obwodowa) koła', j: 'm/s' },
+    { s: 'v_0', opis: 'prędkość środka koła', j: 'm/s' },
+  ]}
+/>
+
+<Formula
+  nazwa="Elipsa przyczepności"
+  tex="\Big(\frac{\mu_x}{\mu_{x\,max}}\Big)^2 + \Big(\frac{\mu_y}{\mu_{y\,max}}\Big)^2 \le 1"
+  doSprawdzenia
+>
+Skrypt pokazuje elipsę tylko na rysunku 3.6, bez wzoru. To jest równanie tej elipsy.
+</Formula>
+
+<Formula
+  nazwa="Prędkość aquaplaningu (Horne)"
+  tex="\begin{gathered} V_c = 5{,}55 \sqrt{\frac{p}{w / l}} \\ V_t = 4{,}88 \sqrt{\frac{p}{w / l}} \end{gathered}"
+  symbole={[
+    { s: 'V_c,\\ V_t', opis: 'dla osobowych / ciężarowych', j: 'km/h' },
+    { s: 'p', opis: 'ciśnienie w oponie', j: 'kPa' },
+    { s: 'w,\\ l', opis: 'szerokość opony i długość śladu', j: 'm' },
+  ]}
+>
+Stosować ostrożnie: wzór nie uwzględnia głębokości bieżnika, tekstury jezdni ani grubości warstwy wody.
+</Formula>
+
+**Od czego zależy przyczepność** (pytanie 9): od rodzaju i stanu nawierzchni (sucha, mokra, zabrudzona, oblodzona), grubości warstwy wody, materiału i rzeźby bieżnika, ciśnienia w oponie, nacisku koła, prędkości jazdy (rys. 3.7, 3.11, 3.12: z prędkością μ spada, na mokrym mocno) i poślizgu.
+
+**Wartości współczynnika przyczepności** (tabela ze skryptu, s. 63):
+
+| nawierzchnia | przylgowy | poślizgowy |
+|---|---|---|
+| asfalt suchy | 0,7–0,8 | 0,6–0,7 |
+| asfalt mokry | 0,4–0,5 | 0,3–0,4 |
+| beton suchy | 0,8–1,05 | 0,7–0,8 |
+| beton mokry | 0,6–0,8 | 0,5–0,6 |
+| droga tłuczniowa sucha / mokra | 0,5–0,6 / 0,3–0,4 | 0,4–0,5 / 0,2–0,3 |
+| droga gruntowa sucha / mokra | 0,5–0,6 / 0,3–0,4 | 0,2–0,3 / 0,2–0,3 |
+| żwir (tabela IES, s. 64) | 0,45 | 0,5 |
+| droga zaśnieżona | 0,2–0,4 | 0,2–0,3 |
+| droga oblodzona | 0,15 | 0,15 |
+
+Druga tabela w skrypcie (s. 64, wg IES) podaje dla suchego asfaltu nawet 0,7–1,08, a dla lodu 0,05–0,15. Wartości zależą od źródła i opony.
+
+<Callout typ="uwaga" tytul="Do sprawdzenia: trawa (pobocze)">
+Pytanie 9 pyta o podłoże trawiaste, ale skrypt nie podaje go osobno. Najbliżej są „droga gruntowa” (0,5–0,6 sucha, 0,3–0,4 mokra) i „sucha glina, ściernisko” z rys. 3.10, gdzie szczyt μ wynosi ok. 0,6. Mokra trawa jest pewnie bliżej dolnych wartości. Sprawdź to w notatkach z wykładu.
+</Callout>
+
+## Wizualizacja
+
+<VizFrame tytul="Przyczepność a poślizg" podpis="Niebieska krzywa to μ_x dla wybranej nawierzchni, szare to pozostałe nawierzchnie, a przerywana pomarańczowa to μ_y. Pas to zakres pracy ABS. Krzywe μ_x odczytałem z rys. 3.8, więc są przybliżone. Krzywa μ_y jest tylko poglądowa, bo rys. 3.5 nie ma skali. Przesuń poślizg do 100% i zobacz, ile przyczepności traci zablokowane koło.">
+  <AdhesionSlip client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Prędkość aquaplaningu auta osobowego** (liczby wyliczone w teście): ciśnienie p = 220 kPa, opona o szerokości w = 0,21 m i śladzie l = 0,15 m (te wymiary przyjąłem jako przykład).
+
+1. $w / l = 0{,}21 / 0{,}15 = 1{,}4$.
+2. $V_c = 5{,}55 \sqrt{220 / 1{,}4} = 5{,}55 \cdot 12{,}54 \approx 69{,}6\ \text{km/h}$.
+
+Szeroka opona (większe w/l) zaczyna pływać przy mniejszej prędkości.
+
+<Callout typ="auto" tytul="W samochodzie: dlaczego ABS skraca hamowanie i pozwala skręcać">
+Na suchym asfalcie z rys. 3.8 szczyt μ to ok. 1,03, a koło zablokowane daje ok. 0,9. Trzymanie poślizgu w okolicy szczytu daje więc ok. 14% większą siłę hamowania. Ważniejsze jest jednak to, że przy małym poślizgu zostaje μ<sub>y</sub>, więc kierownica dalej działa.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Większy poślizg to nie większa siła">
+Za szczytem krzywej μ(s) siła spada. Dlatego wciśnięcie hamulca „do dechy” bez ABS daje dłuższą drogę hamowania niż hamowanie tuż przed zablokowaniem.
+</Callout>
+
+<Callout typ="pulapka" tytul="μ to nie stała nawierzchni">
+Ten sam asfalt daje inne μ przy 30 i przy 100 km/h, na nowej i na zużytej oponie. Wartości z tabel to zakresy.
+</Callout>
