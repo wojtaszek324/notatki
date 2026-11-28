@@ -1,0 +1,109 @@
+---
+title: Wskaźnik dynamiczny
+przedmiot: teoria-ruchu
+kolejnosc: 7
+tagi: [wskaźnik dynamiczny, charakterystyka dynamiczna, wzniesienie, prędkość maksymalna, pytanie 7]
+zrodlo: skrypt z wykładów (rozdz. 2.8, s. 47–50), pytanie egzaminacyjne 7
+weryfikacja: do-sprawdzenia
+opis: Nadwyżka siły napędowej nad oporem powietrza na każdy niuton ciężaru auta
+powiazane: [teoria-ruchu/06-bilans-mocy, teoria-ruchu/08-rozpedzanie]
+---
+
+import DynamicChart from '../../../components/viz/teoria-ruchu/DynamicChart';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Wskaźnik dynamiczny D mówi, ile siły napędowej zostaje po odjęciu oporu powietrza, w przeliczeniu na ciężar auta. Dzięki temu da się porównać małe i duże auta. Na tę nadwyżkę „wydaje się” opór drogi (toczenie i wzniesienie) i przyspieszanie. Wykres D(v) dla wszystkich biegów to **charakterystyka dynamiczna**.
+
+## Pojęcia
+
+<Concept nazwa="Bilans sił jednostkowych">
+Bilans sił podzielony przez ciężar auta m′g. Każda siła staje się liczbą bez jednostki: q<sub>n</sub> = q<sub>t</sub> + q<sub>w</sub> + q<sub>p</sub> + q<sub>b</sub>.
+</Concept>
+
+<Concept nazwa="Jednostkowy opór drogowy" symbol="q_d = f_t \cos\alpha + \sin\alpha">
+Opór toczenia i wzniesienia razem, na jednostkę ciężaru. Na płaskiej drodze to po prostu f<sub>t</sub>, czyli ok. 0,01.
+</Concept>
+
+<Concept nazwa="Charakterystyka dynamiczna">
+Krzywe D(v) na każdym biegu (rys. 2.32). Na nie nakłada się krzywą q<sub>d</sub>(v): co jest nad nią, idzie na przyspieszanie.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Wskaźnik dynamiczny"
+  tex="D = q_n - q_p = q_t + q_w + q_b = q_d + q_b"
+/>
+
+<Formula
+  nazwa="To samo przez siły"
+  tex="D = \frac{F_n - W_p}{m' g} = \frac{\dfrac{M_s i_c \eta_c}{r_d} - \dfrac{c_x A v^2}{1{,}631}}{m' g}"
+>
+Ten wzór liczy wykres poniżej (dla ϑ = 1, czyli m′ = m).
+</Formula>
+
+<Formula
+  nazwa="Największe wzniesienie (q_b = 0)"
+  tex="\begin{gathered} D = f \cos\alpha + \sin\alpha \\ \operatorname{tg}\alpha = \frac{D\sqrt{1 - D^2 + f^2} - f}{1 - D^2} \end{gathered}"
+>
+Wzory 2.77 i 2.80. Na utwardzonej drodze f jest małe i wystarczy $\operatorname{tg}\alpha \approx \dfrac{D}{\sqrt{1 - D^2}}$ (2.81).
+</Formula>
+
+<Formula
+  nazwa="Przyspieszenie z D"
+  tex="a = g\, \frac{D - q_d}{\vartheta + e}"
+>
+Wzór 2.85. Tego używa temat 8.
+</Formula>
+
+**Co odczytasz z charakterystyki dynamicznej** (pytanie 7):
+
+- **prędkość maksymalną**: przecięcie D na najwyższym biegu z q<sub>d</sub>,
+- **zdolność pokonywania wzniesień** na każdym biegu i przy każdej prędkości: D − f to „zapas” na wzniesienie,
+- **największy kąt wzniesienia**: z D<sub>max</sub> na I biegu, wzorem 2.80,
+- **D<sub>max</sub> na każdym biegu**, do porównania z tabelą poniżej,
+- **możliwe przyspieszenie**: odstęp między D a q<sub>d</sub>.
+
+**Typowe D<sub>max</sub>** (tabela ze skryptu):
+
+| | na I biegu | na najwyższym |
+|---|---|---|
+| osobowe małe | 0,23–0,34 | 0,08–0,10 |
+| osobowe duże i średnie | 0,35–0,50 | 0,12–0,18 |
+| autobusy miejskie | 0,30–0,35 | 0,05–0,07 |
+| autobusy dalekobieżne | 0,28–0,40 | 0,05–0,06 |
+| ciężarowe małej ładowności | 0,35–0,45 | 0,07–0,10 |
+| ciężarowe dużej i średniej ładowności | 0,30–0,40 | 0,05–0,06 |
+| ciężarowe z przyczepą | 0,18–0,25 | – |
+
+<Callout typ="uwaga" tytul="Do sprawdzenia: literówka w tabeli">
+W skrypcie dla ciężarowych małej ładowności na najwyższym biegu stoi „0,07 ÷ 0,010”. Przyjąłem, że chodzi o 0,07–0,10. Dla ciężarowych z przyczepą tabela ma tylko jedną kolumnę wartości i nie wiadomo, którego biegu ona dotyczy. Wpisałem ją pod I bieg.
+</Callout>
+
+## Wizualizacja
+
+<VizFrame tytul="Charakterystyka dynamiczna" podpis="Niebieskie łuki to D na kolejnych biegach, pomarańczowa linia to opór drogowy q_d. Na płaskiej drodze q_d to tylko opór toczenia, a ze wzniesieniem linia podnosi się o sin α. Kropka to prędkość maksymalna. Golf ma D na I biegu ponad 1, bo model nie uwzględnia przyczepności opon.">
+  <DynamicChart client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Jakie wzniesienie pokona Toyota Yaris na V biegu?** (liczby wyliczone w teście): przy ω<sub>M</sub> = 3600 obr/min, i<sub>c</sub> = 0,850 · 4,411, r = 0,3015 m, η<sub>c</sub> = 0,88, m = 1035 kg, c<sub>x</sub>·A = 0,54 m².
+
+1. Prędkość: $v = \dfrac{\omega r}{i_c} \approx 109{,}1\ \text{km/h}$.
+2. Siła napędowa: $F_n = \dfrac{93 \cdot 3{,}749 \cdot 0{,}88}{0{,}3015} \approx 1017{,}7\ \text{N}$.
+3. Opór powietrza: $W_p = \dfrac{0{,}54 \cdot 30{,}3^2}{1{,}631} \approx 304{,}3\ \text{N}$.
+4. $D = \dfrac{1017{,}7 - 304{,}3}{1035 \cdot 9{,}81} \approx 0{,}070$, czyli trochę mniej niż 0,08–0,10 z tabeli dla małych aut.
+5. Z f<sub>t</sub> = 0,0112 i wzoru 2.80: $\operatorname{tg}\alpha \approx 0{,}059$, czyli **wzniesienie ok. 5,9%** bez zwalniania.
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="D nie zawiera oporu powietrza po stronie oporów">
+Opór powietrza jest już odjęty w D. Dlatego q<sub>d</sub> to tylko toczenie i wzniesienie. Nie odejmuj W<sub>p</sub> drugi raz.
+</Callout>
+
+<Callout typ="pulapka" tytul="Duże D nie oznacza dużego wzniesienia">
+D liczy siłę z silnika. Jeśli jest większa niż przyczepność kół, koła się ślizgają i auto nie wjedzie, choć z D wychodzi inaczej. Ograniczenie przyczepnością jest w temacie 9.
+</Callout>

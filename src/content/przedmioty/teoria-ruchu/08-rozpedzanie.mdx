@@ -1,0 +1,99 @@
+---
+title: Przyspieszenie i czas rozpędzania
+przedmiot: teoria-ruchu
+kolejnosc: 8
+tagi: [przyspieszenie, charakterystyka przyspieszeń, czas rozpędzania, droga rozpędzania, pytanie 8]
+zrodlo: skrypt z wykładów (rozdz. 2.8, s. 50–54), pytanie egzaminacyjne 8
+weryfikacja: do-sprawdzenia
+opis: Jak z charakterystyki przyspieszeń policzyć czas 0–100 km/h
+powiazane: [teoria-ruchu/07-wskaznik-dynamiczny, teoria-ruchu/04-bezwladnosc]
+---
+
+import Acceleration from '../../../components/viz/teoria-ruchu/Acceleration';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Z wskaźnika dynamicznego liczy się przyspieszenie przy każdej prędkości i na każdym biegu. To jest **charakterystyka przyspieszeń** a(v). Czas rozpędzania to suma małych kroków Δt = Δv / a. Najwygodniej narysować 1/a(v): **pole pod tą krzywą to czas**. Do tego dochodzi czas każdej zmiany biegu.
+
+Odpowiedź na pytanie 8: potrzebna jest charakterystyka przyspieszeń a(v) (albo jej odwrotność 1/a(v)), a czas liczy się całkując dv/a.
+
+## Pojęcia
+
+<Concept nazwa="Charakterystyka przyspieszeń">
+Wykres a(v) dla wszystkich biegów (rys. 2.33). Na niskich biegach największe przyspieszenie jest przy maksymalnym momencie silnika.
+</Concept>
+
+<Concept nazwa="Czas zmiany biegu" symbol="t_z">
+Przez ten czas napęd jest rozłączony. Skrypt przyjmuje, że prędkość się wtedy nie zmienia, więc każda zmiana dodaje po prostu t<sub>z</sub> do czasu i v·t<sub>z</sub> do drogi.
+</Concept>
+
+<Concept nazwa="Ruszanie" symbol="v_{01}">
+Poniżej prędkości v<sub>01</sub> (najniższe obroty na I biegu) sprzęgło się ślizga. Skrypt przyjmuje tam stałe przyspieszenie a<sub>01</sub>, czyli czas v<sub>01</sub>/a<sub>01</sub>.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Przyspieszenie"
+  tex="a = g\, \frac{D - q_d}{\vartheta + e}"
+  symbole={[
+    { s: 'e', opis: 'współczynnik mas wirujących, inny na każdym biegu', j: '–' },
+    { s: 'q_d', opis: 'jednostkowy opór drogowy f cos α + sin α', j: '–' },
+  ]}
+/>
+
+<Formula
+  nazwa="Czas rozpędzania"
+  tex="t = \int_{v_0}^{v_1} \frac{dv}{a(v)}"
+>
+Z definicji a = dv/dt (2.101–2.102).
+</Formula>
+
+<Formula
+  nazwa="Czas ze zmianą biegów"
+  tex="\begin{gathered} t = \frac{v_{01}}{a_{01}} + \sum_{i=1}^{n} \int_{v_{i-1}}^{v_i} \frac{dv}{a(v)} \\ +\, (n - 1)\, t_z \end{gathered}"
+  symbole={[
+    { s: 'n', opis: 'liczba biegów użytych przy rozpędzaniu', j: '–' },
+    { s: 't_z', opis: 'czas zmiany biegu', j: 's' },
+  ]}
+/>
+
+<Formula
+  nazwa="Droga rozpędzania"
+  tex="\begin{gathered} s = \frac{v_{01}^2}{2 a_{01}} + \sum_{i=1}^{n} \int_{v_{i-1}}^{v_i} \frac{v\, dv}{a(v)} \\ +\, \sum_{i=1}^{n-1} v_i\, t_z \end{gathered}"
+>
+Wzory 2.104–2.106: ds = v dt = v dv / a.
+</Formula>
+
+**Jak to policzyć ręcznie:** podziel zakres prędkości na przedziały (np. co 10 km/h). W każdym policz a na początku i na końcu, weź średnią z 1/a i pomnóż przez Δv (metoda trapezów). Zsumuj przedziały i dodaj czasy zmian biegów.
+
+## Wizualizacja
+
+<VizFrame tytul="Rozpędzanie do 100 km/h" podpis="Widok v(t) pokazuje przebieg z kropkami przy zmianach biegów. Widok 1/a(v) pokazuje, skąd bierze się czas: zacienione pole to całka dv/a, a szare krzywe to poszczególne biegi. Model zawsze jedzie na biegu z największym przyspieszeniem i zmienia bieg dopiero przy najwyższych obrotach albo wtedy, gdy wyższy bieg daje więcej.">
+  <Acceleration client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Ile trwa przyspieszanie Yarisem na II biegu od 40 do 60 km/h?** (liczby wyliczone w teście, ten sam model co na wykresie)
+
+1. Przyspieszenia: a(40) = 1,862, a(50) = 1,858, a(60) = 1,799 m/s².
+2. Krok Δv = 10 km/h = 2,78 m/s.
+3. Metodą trapezów: $t \approx 2{,}78 \cdot \Big(\dfrac{1/1{,}862 + 1/1{,}858}{2} + \dfrac{1/1{,}858 + 1/1{,}799}{2}\Big) \approx 3{,}01\ \text{s}$.
+
+Dokładne całkowanie daje też ok. 3,01 s, bo a zmienia się tu powoli.
+
+<Callout typ="auto" tytul="W samochodzie: model a katalog">
+Model z wykresu daje Yarisowi 15,4 s do 100 km/h (katalog 15,7 s, do 62 mph), a Golfowi GTD 7,3 s (katalog 7,9 s). Golf w modelu jest za szybki, bo na I biegu silnik dałby więcej siły, niż opony przeniosą na asfalt, a model tego nie ogranicza.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="e zależy od biegu">
+Na I biegu masy wirujące dodają ok. 30% masy auta, na najwyższym tylko kilka procent (temat 4). Jedno e dla wszystkich biegów zaniża czas na niskich biegach.
+</Callout>
+
+<Callout typ="pulapka" tytul="Przy v_max czas rośnie do nieskończoności">
+Blisko prędkości maksymalnej a → 0, więc 1/a → ∞. Dlatego zwykle liczy się czas do konkretnej prędkości (np. 100 km/h), a nie do v_max.
+</Callout>

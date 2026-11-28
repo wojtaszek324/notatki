@@ -1,0 +1,110 @@
+---
+title: Bilans sił i mocy, moc na kołach
+przedmiot: teoria-ruchu
+kolejnosc: 6
+tagi: [bilans sił, bilans mocy, moc na kołach, prędkość maksymalna, pytanie 5, pytanie 6]
+zrodlo: skrypt z wykładów (rozdz. 2.8, s. 45–47, 49), pytania egzaminacyjne 5 i 6
+weryfikacja: do-sprawdzenia
+opis: Siła napędowa równoważy wszystkie opory, a z wykresu mocy na kołach odczytasz v_max
+powiazane: [teoria-ruchu/03-wzniesienie-powietrze, teoria-ruchu/05-sprawnosc-sila-napedowa]
+---
+
+import WheelPower from '../../../components/viz/teoria-ruchu/WheelPower';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+W każdej chwili jazdy siła napędowa na kołach równa się sumie czterech oporów: toczenia, wzniesienia, powietrza i bezwładności. To jest **bilans sił**. Pomnożony przez prędkość daje **bilans mocy**: moc silnika razy sprawność idzie na pokonanie oporów. Jeśli coś zostaje, auto przyspiesza. Jeśli brakuje, zwalnia.
+
+## Pojęcia
+
+<Concept nazwa="Bilans sił">
+Siła napędowa F<sub>n</sub> równoważy opory W<sub>t</sub>, W<sub>w</sub>, W<sub>p</sub> i W<sub>b</sub>. Opór bezwładności W<sub>b</sub> działa tylko przy przyspieszaniu (przy hamowaniu zmienia znak).
+</Concept>
+
+<Concept nazwa="Moc na kołach" symbol="N_n = N_e \eta_c">
+Moc silnika pomniejszona o straty w układzie napędowym. Na każdym biegu krzywa mocy na kołach ma ten sam szczyt (przy tej samej sprawności), tylko przesunięty do innej prędkości.
+</Concept>
+
+<Concept nazwa="Charakterystyka mocy na kołach">
+Wykres N<sub>n</sub>(v) dla wszystkich biegów razem z krzywą mocy oporów ruchu (rys. 2.31 w skrypcie). To odpowiedź na pytanie 6.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Bilans sił"
+  tex="F_n - W_t - W_w - W_p - W_b = 0"
+/>
+
+<Formula
+  nazwa="Siły w bilansie"
+  tex="\begin{gathered} F_n = \frac{M_s\, i_c\, \eta_c}{r_d} \\ W_t = f_t\, m' g \cos\alpha \\ W_w = m' g \sin\alpha \\ W_p = \frac{c_x A v_w^2}{1{,}631} \\ W_b = (\vartheta + e)\, m\, a \end{gathered}"
+  symbole={[
+    { s: 'm\'', opis: 'masa pojazdu w aktualnym stanie obciążenia', j: 'kg' },
+    { s: 'v_w', opis: 'względna prędkość naporu powietrza', j: 'm/s' },
+    { s: '\\vartheta', opis: 'współczynnik obciążenia samochodu m′/m', j: '–' },
+    { s: 'e', opis: 'współczynnik mas wirujących', j: '–' },
+  ]}
+/>
+
+<Formula
+  nazwa="Bilans mocy"
+  tex="N_n = N_e\, \eta_c = N_t + N_w + N_p + N_b"
+  symbole={[
+    { s: 'N_e', opis: 'moc efektywna silnika', j: 'W' },
+    { s: '\\eta_c', opis: 'sprawność całkowita układu napędowego', j: '–' },
+  ]}
+>
+Powstaje z bilansu sił po pomnożeniu obu stron przez prędkość v.
+</Formula>
+
+<Formula
+  nazwa="Moce oporów ruchu"
+  tex="\begin{gathered} N_t = f_t\, v\, m' g \cos\alpha \\ N_w = v\, m' g \sin\alpha \\ N_p = \frac{c_x A v_w^2\, v}{1{,}631} \\ N_b = (\vartheta + e)\, m\, v\, \frac{dv}{dt} \end{gathered}"
+/>
+
+<Formula
+  nazwa="Prędkość auta na biegu"
+  tex="v = \frac{\omega\, r}{i_c}"
+  symbole={[{ s: '\\omega', opis: 'prędkość kątowa silnika', j: 'rad/s' }]}
+>
+Dzięki temu krzywą mocy silnika N<sub>e</sub>(ω) przerabia się na krzywe N<sub>n</sub>(v) dla każdego biegu.
+</Formula>
+
+**Co odczytasz z charakterystyki mocy na kołach** (pytanie 6):
+
+- **prędkość maksymalną**: tam, gdzie krzywa mocy na najwyższym biegu przecina krzywą mocy oporów,
+- **zapas mocy** przy danej prędkości: pionowa odległość między N<sub>n</sub> a mocą oporów. Ten zapas idzie na przyspieszanie albo podjazd,
+- **największe wzniesienie** na danym biegu i przy danej prędkości: krzywa oporów z wyższym wzniesieniem podnosi się, aż przestanie przecinać krzywą mocy,
+- **punkty zmiany biegów**: przecięcia krzywych sąsiednich biegów,
+- jak rośnie moc oporów: przez opór powietrza z v³ szybko, więc ostatnie km/h prędkości maksymalnej są najdroższe.
+
+## Wizualizacja
+
+<VizFrame tytul="Charakterystyka mocy na kołach" podpis="Niebieskie łuki to moc na kołach na kolejnych biegach, a pomarańczowa krzywa to moc potrzebna na opory toczenia, wzniesienia i powietrza. Kropka pokazuje prędkość maksymalną. Zwiększ wzniesienie i zobacz, jak krzywa oporów idzie w górę, a v_max spada na niższy bieg.">
+  <WheelPower client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Ile mocy potrzebuje Golf przy 130 km/h na płaskiej drodze?** (liczby wyliczone w teście): m = 1475 kg, c<sub>x</sub>·A = 0,661 m², η<sub>c</sub> = 0,90, f<sub>t</sub> ze wzoru 2.22.
+
+1. $v = 130 / 3{,}6 = 36{,}1\ \text{m/s}$, a $f_t = 0{,}0133$.
+2. Moc oporu toczenia: $N_t = 0{,}0133 \cdot 36{,}1 \cdot 1475 \cdot 9{,}81 \approx 6{,}95\ \text{kW}$.
+3. Moc oporu powietrza: $N_p = \dfrac{0{,}661 \cdot 36{,}1^2 \cdot 36{,}1}{1{,}631} \approx 19{,}1\ \text{kW}$.
+4. Na kołach trzeba $26{,}0\ \text{kW}$, więc silnik musi dać $26{,}0 / 0{,}90 \approx 28{,}9\ \text{kW}$, czyli ok. 21% swojej mocy maksymalnej (135 kW).
+
+<Callout typ="auto" tytul="W samochodzie: dlaczego przy 130 km/h pali się więcej">
+W przykładzie wyżej opór powietrza zjada już trzy czwarte mocy. Przy 100 km/h byłoby to ok. 8,7 kW zamiast 19,1 kW, bo moc oporu powietrza rośnie z sześcianem prędkości.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Bilans mocy to nie suma mocy silnika">
+Po lewej stronie jest moc **na kołach** N<sub>e</sub>·η<sub>c</sub>, a nie moc silnika. Zapomnienie o sprawności zawyża v_max.
+</Callout>
+
+<Callout typ="pulapka" tytul="v_max nie zawsze na najwyższym biegu">
+Gdy najwyższy bieg jest „długi” (oszczędnościowy), krzywa oporów przecina jego moc przed szczytem i auto jedzie szybciej na biegu niższym. Sprawdź to na wykresie ze wzniesieniem.
+</Callout>
