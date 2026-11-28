@@ -1,0 +1,123 @@
+---
+title: Równowaga względna cieczy
+przedmiot: plyny
+kolejnosc: 3
+tagi: [równowaga względna, wirowanie, przyspieszenie]
+zrodlo: wykład (slajdy 48–49), ćwiczenia (przykłady 4–6)
+weryfikacja: do-sprawdzenia
+opis: Ciecz w przyspieszającym i wirującym naczyniu
+powiazane: []
+---
+
+import RotatingTank from '../../../components/viz/plyny/RotatingTank';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Ciecz jest w **równowadze względnej**, gdy nie rusza się względem naczynia, ale samo naczynie jedzie z przyspieszeniem albo się kręci. Wtedy do ciężaru dochodzi siła bezwładności i zwierciadło przestaje być poziome: w przyspieszającym zbiorniku **przechyla się**, a w wirującym robi się z niego **miska (paraboloida)**.
+
+Przepis jest zawsze ten sam: wypisz składowe X, Y, Z jednostkowej siły masowej, wstaw do równania Eulera i scałkuj.
+
+## Pojęcia
+
+<Concept nazwa="Równowaga względna">
+Ciecz nieruchoma względem naczynia, które porusza się ruchem obrotowym albo postępowym jednostajnie zmiennym.
+</Concept>
+
+<Concept nazwa="Siła bezwładności (d'Alemberta)">
+Pozorna siła w układzie naczynia, przeciwna do przyspieszenia. W wirującym naczyniu to siła odśrodkowa ω²r skierowana od osi.
+</Concept>
+
+<Concept nazwa="Zwierciadło = powierzchnia stałego potencjału">
+Zwierciadło spełnia dU = 0, czyli X dx + Y dy + Z dz = 0. Z tego równania wychodzi jego kształt.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Przepis ogólny"
+  tex="\begin{gathered}dp = \rho\,(X\,dx + Y\,dy + Z\,dz) \\ \text{zwierciadło: } X\,dx + Y\,dy + Z\,dz = 0\end{gathered}"
+>
+Pierwsze równanie daje rozkład ciśnienia, drugie kształt zwierciadła. Stałe całkowania wyznaczasz z warunków brzegowych (np. znany poziom w jednym punkcie albo stała objętość cieczy).
+</Formula>
+
+<Formula
+  nazwa="Zbiornik jadący z przyspieszeniem a"
+  tex="\begin{gathered}X = -a,\ Z = -g  \\ \Rightarrow\ z(x) = -\frac{a}{g}\,x + C \\ \operatorname{tg}\alpha = \frac{a}{g}\end{gathered}"
+  symbole={[
+    { s: 'a', opis: 'przyspieszenie zbiornika (poziome)', j: 'm/s²' },
+    { s: '\\alpha', opis: 'kąt nachylenia zwierciadła do poziomu', j: 'rad' },
+    { s: 'C', opis: 'stała z warunku brzegowego, np. poziom przy ścianie', j: 'm' },
+  ]}
+>
+Zwierciadło to pochyła płaszczyzna, tym bardziej stroma, im większe przyspieszenie. Ciecz „ucieka” do tylnej ściany.
+</Formula>
+
+<Formula
+  nazwa="Naczynie wirujące z ω: kształt zwierciadła"
+  tex="\begin{gathered}X = \omega^2 x,\ Y = \omega^2 y,\ Z = -g  \\ \Rightarrow\ z(r) = \frac{\omega^2 r^2}{2g} + z_0\end{gathered}"
+  symbole={[
+    { s: '\\omega', opis: 'prędkość kątowa naczynia', j: 'rad/s' },
+    { s: 'r', opis: 'odległość od osi obrotu', j: 'm' },
+    { s: 'z_0', opis: 'wysokość zwierciadła w osi (najniższy punkt)', j: 'm' },
+  ]}
+>
+Zwierciadło to paraboloida obrotowa. Przy ścianie ciecz podnosi się o $\omega^2R^2/(2g)$ względem osi. W otwartym walcu objętość się nie zmienia, więc zwierciadło w osi opada dokładnie o tyle, o ile przy ścianie się podnosi: o połowę tej różnicy.
+</Formula>
+
+<Formula
+  nazwa="Naczynie wirujące: rozkład ciśnienia"
+  tex="p(r, z) = \frac{\rho\,\omega^2 r^2}{2} + \gamma\,(z_0 - z) + p_0"
+  symbole={[
+    { s: 'p_0', opis: 'ciśnienie w osi na poziomie z₀', j: 'Pa' },
+    { s: 'z', opis: 'wysokość punktu (oś z w górę)', j: 'm' },
+  ]}
+>
+Dwa składniki: zwykłe ciśnienie hydrostatyczne plus „odśrodkowy” dodatek rosnący z kwadratem odległości od osi.
+</Formula>
+
+<Formula
+  nazwa="Pełny, zamknięty walec: siła na pokrywę"
+  tex="F = \int_0^R \frac{\rho\,\omega^2 r^2}{2}\, 2\pi r\, dr = \frac{\pi\,\rho\,\omega^2 R^4}{4}"
+  symbole={[
+    { s: 'F', opis: 'siła na pokrywę od wirowania', j: 'N' },
+    { s: 'R', opis: 'promień walca', j: 'm' },
+  ]}
+>
+Ćwiczenia, przykład 6: pod pokrywą (z = z₀ = H) ciśnienie ponad p₀ to tylko człon odśrodkowy. Całkujemy po pierścieniach o polu 2πr dr.
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Ciecz w wirującym zbiorniku" podpis="Zbiornik ma promień 20 cm i wysokość 60 cm. Zwiększaj ω: przy ścianie ciecz się podnosi, w środku opada. Przy pewnej prędkości odsłania się dno, a przy jeszcze większej ciecz się przelewa.">
+  <RotatingTank client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Przy jakiej prędkości obrotowej odsłoni się dno?** Otwarty walec o promieniu R = 0,2 m jest wypełniony wodą do h₀ = 0,3 m (i jest dość wysoki, żeby nic się nie wylało).
+
+1. Kształt zwierciadła: $z(r) = z_0 + \dfrac{\omega^2 r^2}{2g}$.
+2. Stała objętość: paraboloida zajmuje połowę objętości opisanego na niej walca, więc $z_0 = h_0 - \dfrac{\omega^2 R^2}{4g}$.
+3. Dno w osi odsłania się, gdy z₀ = 0: $\omega = \dfrac{2\sqrt{g\,h_0}}{R} = \dfrac{2\sqrt{9{,}81 \cdot 0{,}3}}{0{,}2} \approx 17{,}2\ \text{rad/s}$.
+4. W obrotach: $n = \dfrac{60\,\omega}{2\pi} \approx 164\ \text{obr/min}$.
+
+Sprawdź to w wizualizacji wyżej: ustaw h₀ = 0,30 m i przesuwaj ω.
+
+<Callout typ="auto" tytul="W samochodzie: paliwo w zbiorniku">
+Przy mocnym przyspieszaniu, hamowaniu albo w zakręcie paliwo przechyla się tak jak w zbiorniku z tego tematu ($\operatorname{tg}\alpha = a/g$). Przy 1 g przyspieszenia bocznego zwierciadło stoi pod kątem 45°. Gdy w baku jest mało paliwa, smok może zassać powietrze, dlatego w zbiornikach są przegrody i małe komory przy pompie. Ten sam problem ma olej w misce olejowej (stąd suchy karter w autach wyczynowych).
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Znak przyspieszenia">
+Siła bezwładności ma znak **przeciwny** do przyspieszenia naczynia. Jeśli zbiornik przyspiesza w +x, to X = −a.
+</Callout>
+
+<Callout typ="pulapka" tytul="Warunek stałej objętości">
+W otwartym naczyniu nie znasz z₀, dopóki nie użyjesz tego, że cieczy nie ubyło. W zamkniętym i pełnym naczyniu z₀ to po prostu pokrywa.
+</Callout>
+
+<Callout typ="pulapka" tytul="Obroty a ω">
+ω w rad/s, a obroty w obr/min: $\omega = \dfrac{2\pi n}{60}$.
+</Callout>

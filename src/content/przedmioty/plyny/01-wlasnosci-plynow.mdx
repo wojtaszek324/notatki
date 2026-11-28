@@ -1,0 +1,144 @@
+---
+title: Własności płynów
+przedmiot: plyny
+kolejnosc: 1
+tagi: [gęstość, ściśliwość, lepkość]
+zrodlo: wykład (slajdy 7–32), ćwiczenia (przykłady 1–3)
+weryfikacja: do-sprawdzenia
+opis: Czym jest płyn i jakimi liczbami go opisujemy
+powiazane: []
+---
+
+## W skrócie
+
+Płyn to coś, co **daje się ścinać bez oporu w spoczynku** i przyjmuje kształt naczynia. Ciecze mają własną objętość i prawie się nie ściskają, gazy wypełniają wszystko i ściskają się łatwo. Żeby cokolwiek liczyć, opisujemy płyn kilkoma liczbami: ile waży (gęstość), jak się ściska (ściśliwość), jak „puchnie” od ciepła (rozszerzalność) i jak bardzo jest „gęsty w ruchu” (lepkość).
+
+<Callout typ="info" tytul="Płyn jako ośrodek ciągły">
+Nie patrzymy na pojedyncze cząsteczki. Traktujemy płyn jak gładką masę (continuum), w której w każdym punkcie jest jakaś gęstość, ciśnienie i prędkość. Dzięki temu można używać pochodnych i całek.
+</Callout>
+
+## Pojęcia
+
+<Concept nazwa="Gęstość" symbol="\rho">
+Masa jednego metra sześciennego płynu. Ciecze w praktyce traktujemy jako ρ = const.
+</Concept>
+
+<Concept nazwa="Ciężar właściwy" symbol="\gamma">
+Ciężar jednego metra sześciennego płynu, czyli gęstość razy g. W notatkach bardzo często pojawia się zamiast ρg.
+</Concept>
+
+<Concept nazwa="Ściśliwość" symbol="\beta_p">
+Jak bardzo zmniejszy się objętość, gdy dociśniesz płyn. Dla cieczy przyjmujemy zwykle β<sub>p</sub> = 0 (płyn nieściśliwy). Odwrotność to moduł sprężystości E.
+</Concept>
+
+<Concept nazwa="Rozszerzalność cieplna" symbol="\beta_T">
+O ile (względnie) urośnie objętość, gdy podgrzejesz płyn o 1 K. Większa temperatura = mniejsza gęstość.
+</Concept>
+
+<Concept nazwa="Lepkość" symbol="\eta,\ \nu">
+„Tarcie wewnętrzne”: opór, jaki płyn stawia, gdy jego warstwy przesuwają się względem siebie. η to lepkość dynamiczna, ν = η/ρ to lepkość kinematyczna.
+</Concept>
+
+<Concept nazwa="Płyn newtonowski">
+Taki, w którym η zależy tylko od temperatury i ciśnienia, a nie od tego, jak szybko go ścinasz (woda, olej, powietrze). Jeśli zależy od szybkości ścinania, płyn jest nienewtonowski.
+</Concept>
+
+<Concept nazwa="Płyn doskonały">
+Wymyślony płyn **bez lepkości**. Upraszcza rachunki w statyce i przy równaniu Bernoulliego. Ciecz doskonała jest dodatkowo nieściśliwa, gaz doskonały spełnia równanie Clapeyrona.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Gęstość i ciężar właściwy"
+  tex="\begin{gathered}\rho = \frac{m}{V} \\ \gamma = \rho\, g\end{gathered}"
+  symbole={[
+    { s: '\\rho', opis: 'gęstość', j: 'kg/m³' },
+    { s: '\\gamma', opis: 'ciężar właściwy', j: 'N/m³' },
+    { s: 'm', opis: 'masa', j: 'kg' },
+    { s: 'V', opis: 'objętość', j: 'm³' },
+  ]}
+>
+Wzory dla płynu jednorodnego. W ogólnym przypadku to granica ilorazu dla bardzo małej objętości wokół punktu.
+</Formula>
+
+<Formula
+  nazwa="Ściśliwość i moduł sprężystości"
+  tex="\begin{gathered}\beta_p = -\frac{1}{V}\frac{dV}{dp} \\ E = \frac{1}{\beta_p} = \rho\,\frac{dp}{d\rho}\end{gathered}"
+  symbole={[
+    { s: '\\beta_p', opis: 'współczynnik ściśliwości', j: '1/Pa = m²/N' },
+    { s: 'E', opis: 'moduł sprężystości objętościowej', j: 'Pa' },
+    { s: 'dV/V', opis: 'względna zmiana objętości', j: '–' },
+  ]}
+>
+Minus jest dlatego, że wzrost ciśnienia **zmniejsza** objętość, a chcemy dodatnie β. Przy obliczeniach praktycznych zamieniamy dV i dp na skończone ΔV i Δp.
+</Formula>
+
+<Formula
+  nazwa="Rozszerzalność cieplna"
+  tex="\beta_T = \frac{1}{V}\frac{dV}{dT} = -\frac{1}{\rho}\frac{d\rho}{dT}"
+  symbole={[
+    { s: '\\beta_T', opis: 'współczynnik rozszerzalności cieplnej', j: '1/K' },
+    { s: 'T', opis: 'temperatura', j: 'K' },
+  ]}
+/>
+
+<Formula
+  nazwa="Prawo Newtona (tarcie wewnętrzne)"
+  tex="\tau = \eta\,\frac{dv_x}{dy}"
+  symbole={[
+    { s: '\\tau', opis: 'naprężenie styczne', j: 'Pa' },
+    { s: '\\eta', opis: 'lepkość dynamiczna', j: 'Pa·s = N·s/m²' },
+    { s: 'dv_x/dy', opis: 'szybkość ścinania (gradient prędkości)', j: '1/s' },
+  ]}
+>
+Im szybciej sąsiednie warstwy przesuwają się względem siebie, tym większe naprężenie. Współczynnik η mówi, jak „gęsty” jest płyn.
+</Formula>
+
+<Formula
+  nazwa="Lepkość kinematyczna"
+  tex="\nu = \frac{\eta}{\rho}"
+  symbole={[
+    { s: '\\nu', opis: 'lepkość kinematyczna', j: 'm²/s' },
+    { s: '\\eta', opis: 'lepkość dynamiczna', j: 'Pa·s' },
+    { s: '\\rho', opis: 'gęstość', j: 'kg/m³' },
+  ]}
+/>
+
+<Callout typ="literatura">
+W wielu książkach lepkość dynamiczną oznacza się μ, a w notatkach z wykładu jest η. Na tej stronie trzymamy się η.
+</Callout>
+
+## Typowe zadanie
+
+**Siłownik hydrauliczny** (ćwiczenia, przykład 1): cylinder o średnicy D = 80 mm i skoku s = 500 mm jest pełen oleju o współczynniku ściśliwości β = 56·10⁻⁵ m²/MN. O ile przesunie się tłoczysko, gdy dociśniemy je siłą P = 30 kN?
+
+1. Zamień jednostki na SI: β = 56·10⁻⁵ m²/MN = 5,6·10⁻¹⁰ m²/N, D = 0,08 m, s = 0,5 m, P = 3·10⁴ N.
+2. Przyrost ciśnienia to siła przez pole tłoka: $\Delta p = \dfrac{4P}{\pi D^2}$.
+3. Zmiana objętości to przesunięcie razy pole tłoka, a cała objętość to skok razy pole: $\dfrac{\Delta V}{V} = \dfrac{\Delta s}{s}$.
+4. Z definicji ściśliwości: $\dfrac{\Delta s}{s} = \beta\,\Delta p$, więc $\Delta s = \dfrac{4 P \beta s}{\pi D^2}$.
+5. $\Delta s = \dfrac{4 \cdot 3\cdot10^4 \cdot 5{,}6\cdot10^{-10} \cdot 0{,}5}{\pi \cdot 0{,}08^2} \approx 1{,}67\cdot10^{-3}\ \text{m} = 1{,}67\ \text{mm}$.
+
+Wniosek: olej „ugina się” tylko o niecałe 2 mm przy 30 kN, dlatego w hydraulice ciecz traktuje się zwykle jak nieściśliwą.
+
+**Krótsze zadania z ćwiczeń:**
+- 0,3 m³ cieczy o β<sub>T</sub> = 0,88·10⁻⁴ 1/K podgrzane z 10 °C do 50 °C: $\Delta V = \beta_T V \Delta T = 0{,}88\cdot10^{-4}\cdot0{,}3\cdot40 \approx 1{,}056\ \text{dm}^3$.
+- Nafta: ν = 7,6 cSt = 7,6·10⁻⁶ m²/s, γ = 7710,66 N/m³, więc ρ = γ/g ≈ 786 kg/m³ i $\eta = \nu\rho \approx 5{,}97\cdot10^{-3}\ \text{Pa·s}$.
+
+<Callout typ="auto">
+Ten sam efekt co w siłowniku czujesz w **hamulcach**. Płyn hamulcowy prawie się nie ściska, więc pedał jest „twardy”. Gdy do układu dostanie się powietrze (gaz, bardzo ściśliwy), pedał robi się miękki i trzeba go wcisnąć głębiej, dlatego układ się odpowietrza.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Jednostki lepkości">
+Stare jednostki wciąż wracają w zadaniach: 1 St (stokes) = 10⁻⁴ m²/s, więc 1 cSt = 10⁻⁶ m²/s. 1 P (puaz) = 0,1 Pa·s, więc 1 cP = 10⁻³ Pa·s.
+</Callout>
+
+<Callout typ="pulapka" tytul="m²/MN">
+Ściśliwość bywa podana w m²/MN. Pamiętaj o dzieleniu przez 10⁶, żeby dostać m²/N.
+</Callout>
+
+<Callout typ="uwaga" tytul="Literówka w notatkach">
+W przykładzie 3 w zeszycie przy wyniku stoi raz 5,37·10⁻³, a raz 5,97 cP. Przeliczenie daje 5,97·10⁻³ Pa·s, czyli 5,97 cP.
+</Callout>

@@ -1,0 +1,105 @@
+---
+title: Napór na ściany
+przedmiot: plyny
+kolejnosc: 4
+tagi: [napór, środek naporu, ściany płaskie, ściany zakrzywione]
+zrodlo: wykład (slajdy 50–56), ćwiczenia (przykłady 7–12)
+weryfikacja: do-sprawdzenia
+opis: Siła, z jaką ciecz naciska na ściany, i gdzie ją przyłożyć
+powiazane: []
+---
+
+import WallPressure from '../../../components/viz/plyny/WallPressure';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+**Napór** to wypadkowa siła, z jaką ciecz naciska na ścianę. Ciśnienie rośnie z głębokością, więc ściana jest dociskana mocniej na dole: rozkład ciśnienia na pionowej ścianie to trójkąt. Liczymy dwie rzeczy: **ile** wynosi napór i **gdzie** go przyłożyć (środek naporu). Środek naporu leży zawsze **głębiej** niż środek ciężkości ściany.
+
+## Pojęcia
+
+<Concept nazwa="Napór hydrostatyczny" symbol="N">
+Siła wypadkowa od ciśnienia cieczy na ścianę. Na ścianę płaską działa zawsze prostopadle do niej.
+</Concept>
+
+<Concept nazwa="Środek naporu" symbol="A">
+Punkt, w którym wypadkowa naporu przebija ścianę. Wyznaczamy go z twierdzenia Varignona: moment wypadkowej = suma momentów naporów elementarnych.
+</Concept>
+
+<Concept nazwa="Ściana zakrzywiona">
+Tu nie da się po prostu „pomnożyć ciśnienia przez pole”. Rozkładamy napór na składowe poziome i pionową i liczymy je osobno.
+</Concept>
+
+<Concept nazwa="Bryła naporu">
+Bryła cieczy (prawdziwej albo wyobrażonej) między ścianą zakrzywioną, pionowymi liniami poprowadzonymi przez jej brzeg i poziomem zwierciadła. Jej ciężar to pionowa składowa naporu.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Napór na ścianę płaską"
+  tex="N = \gamma\, z_C\, S"
+  symbole={[
+    { s: 'N', opis: 'napór', j: 'N' },
+    { s: '\\gamma', opis: 'ciężar właściwy cieczy', j: 'N/m³' },
+    { s: 'z_C', opis: 'głębokość środka ciężkości ściany pod zwierciadłem', j: 'm' },
+    { s: 'S', opis: 'pole ściany', j: 'm²' },
+  ]}
+>
+Napór = ciśnienie w środku ciężkości ściany razy pole ściany. To ciężar słupa cieczy o podstawie S i wysokości z<sub>C</sub>.
+</Formula>
+
+<Formula
+  nazwa="Głębokość środka naporu"
+  tex="z_A = z_C + \frac{J_C\,\sin^2\alpha}{z_C\, S}"
+  symbole={[
+    { s: 'z_A', opis: 'głębokość środka naporu', j: 'm' },
+    { s: 'J_C', opis: 'moment bezwładności pola ściany względem osi poziomej przez jej środek ciężkości', j: 'm⁴' },
+    { s: '\\alpha', opis: 'kąt nachylenia ściany do poziomu (pionowa: 90°)', j: 'rad' },
+  ]}
+>
+Drugi składnik jest zawsze dodatni, więc środek naporu jest głębiej niż środek ciężkości. Dla pionowego prostokąta zanurzonego od zwierciadła do głębokości h wychodzi z<sub>A</sub> = 2h/3, czyli h/3 nad dnem.
+</Formula>
+
+<Formula
+  nazwa="Napór na ścianę zakrzywioną"
+  tex="\begin{gathered}N_x = \gamma\, z_{Cx}\, S_x \\ N_z = \gamma\, V \\ N = \sqrt{N_x^2 + N_z^2}\end{gathered}"
+  symbole={[
+    { s: 'S_x', opis: 'rzut ściany na płaszczyznę pionową prostopadłą do x', j: 'm²' },
+    { s: 'z_{Cx}', opis: 'głębokość środka ciężkości tego rzutu', j: 'm' },
+    { s: 'V', opis: 'objętość bryły naporu', j: 'm³' },
+  ]}
+>
+**Poziomo:** liczysz napór na rzut ściany, jakby była płaska. **Pionowo:** ciężar bryły naporu. Składowa pionowa przechodzi przez środek ciężkości tej bryły.
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Ciśnienie na ścianie zbiornika" podpis="Podnoś poziom wody. Trójkąt ciśnienia rośnie w obu kierunkach, więc napór rośnie z kwadratem wysokości (2× więcej wody = 4× większa siła). Środek naporu zostaje na 2/3 głębokości.">
+  <WallPressure client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Klapa z wodą po obu stronach** (ćwiczenia, przykład 9): pionowa prostokątna klapa oddziela wodę o poziomie h₁ = 2 m od wody o poziomie h₂ = 0,9 m. Na jakiej wysokości x nad dnem trzeba dać oś obrotu, żeby klapa sama się otwierała?
+
+1. Napór z lewej (szerokość b): $N_1 = \gamma\,\dfrac{h_1}{2}\, b h_1 = \dfrac{\gamma b h_1^2}{2}$, przyłożony h₁/3 nad dnem.
+2. Napór z prawej: $N_2 = \dfrac{\gamma b h_2^2}{2}$, przyłożony h₂/3 nad dnem.
+3. Klapa jest na granicy otwarcia, gdy momenty względem osi się równoważą: $N_1\left(x - \dfrac{h_1}{3}\right) = N_2\left(x - \dfrac{h_2}{3}\right)$.
+4. Po uproszczeniu: $x = \dfrac{h_1^3 - h_2^3}{3\,(h_1^2 - h_2^2)} = \dfrac{8 - 0{,}729}{3\,(4 - 0{,}81)} \approx 0{,}76\ \text{m}$.
+
+Szerokość b i γ się skracają, więc wynik zależy tylko od poziomów wody.
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="z_C to nie połowa ściany">
+z<sub>C</sub> to głębokość środka ciężkości **pod zwierciadłem**, a nie połowa wysokości ściany. Równe są tylko wtedy, gdy ściana zaczyna się dokładnie na poziomie zwierciadła.
+</Callout>
+
+<Callout typ="pulapka" tytul="Nachylona ściana">
+Dla ściany pochylonej pod kątem α współrzędna wzdłuż ściany y i głębokość z to co innego: z = y sin α. Moment bezwładności J<sub>C</sub> bierzesz względem osi w płaszczyźnie ściany.
+</Callout>
+
+<Callout typ="pulapka" tytul="Zwrot składowej pionowej">
+Jeśli ciecz jest **nad** ścianą zakrzywioną, składowa pionowa ciągnie w dół. Jeśli ciecz jest **pod** nią (bryła naporu jest wyobrażona), składowa pionowa pcha w górę.
+</Callout>

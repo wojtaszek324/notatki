@@ -1,24 +1,28 @@
 ---
 // Ramka z uwagą. Typy: info, uwaga, pulapka, literatura.
-type Typ = 'info' | 'uwaga' | 'pulapka' | 'literatura';
+type Typ = 'info' | 'uwaga' | 'pulapka' | 'literatura' | 'auto';
 interface Props {
   typ?: Typ;
   tytul?: string;
+  /** treść spoza notatek: pokazuje znacznik */
+  spozaNotatek?: boolean;
 }
 const labels: Record<Typ, string> = {
   info: 'Warto wiedzieć',
   uwaga: 'Uwaga',
   pulapka: 'Pułapka',
   literatura: 'W literaturze bywa inaczej',
+  auto: 'W samochodzie',
 };
-const icons: Record<Typ, string> = { info: 'i', uwaga: '!', pulapka: '⚠', literatura: '≠' };
-const { typ = 'info', tytul } = Astro.props;
+const icons: Record<Typ, string> = { info: 'i', uwaga: '!', pulapka: '⚠', literatura: '≠', auto: '⚙' };
+const { typ = 'info', tytul, spozaNotatek = typ === 'auto' } = Astro.props;
 ---
 
 <aside class={`callout callout--${typ}`}>
   <div class="callout__head">
     <span class="callout__icon" aria-hidden="true">{icons[typ]}</span>
     <strong>{tytul ?? labels[typ]}</strong>
+    {spozaNotatek && <span class="badge badge--warn">spoza notatek · do sprawdzenia</span>}
   </div>
   <div class="callout__body"><slot /></div>
 </aside>
@@ -45,8 +49,13 @@ const { typ = 'info', tytul } = Astro.props;
     --c: var(--text-muted);
     --c-soft: var(--bg-elev-2);
   }
+  .callout--auto {
+    --c: var(--accent);
+    --c-soft: var(--accent-soft);
+  }
   .callout__head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.55rem;
     color: var(--c);

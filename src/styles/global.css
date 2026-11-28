@@ -177,3 +177,163 @@ code {
   background: var(--accent-soft);
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
 }
+
+/* ===== Wizualizacje ===== */
+.viz {
+  margin: 1.5rem 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.viz__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.viz__tag {
+  flex: none;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+.viz__body {
+  padding: 1rem;
+}
+.viz__caption {
+  margin: 0;
+  padding: 0 1rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+.viz svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+}
+.viz-controls {
+  display: grid;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+}
+@media (min-width: 640px) {
+  .viz-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.slider__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.slider__value {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.slider__unit {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.slider input[type='range'] {
+  width: 100%;
+  height: var(--touch);
+  margin: 0;
+  accent-color: var(--accent);
+  background: transparent;
+  cursor: pointer;
+}
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.readout {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-elev-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+}
+.readout--ok {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.readout--warn {
+  border-color: color-mix(in srgb, var(--warn) 50%, transparent);
+}
+.readout--bad {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+}
+.readout__label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.readout__value {
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.readout__unit {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 0.88em;
+}
+/* kolory w rysunkach SVG */
+.svg-fluid {
+  fill: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.svg-fluid-line {
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 2;
+}
+.svg-wall {
+  stroke: var(--text-muted);
+  fill: none;
+  stroke-width: 2.5;
+}
+.svg-axis {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.svg-text {
+  fill: var(--text-muted);
+  font-size: 12px;
+  font-family: var(--font);
+}
+.svg-text-strong {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font);
+}
+.svg-force {
+  stroke: var(--warn);
+  fill: var(--warn);
+  stroke-width: 2.5;
+}
+.svg-pressure {
+  fill: color-mix(in srgb, var(--warn) 25%, transparent);
+  stroke: var(--warn);
+  stroke-width: 1.5;
+}
+.svg-body {
+  fill: color-mix(in srgb, var(--info) 35%, var(--bg-elev-2));
+  stroke: var(--info);
+  stroke-width: 1.5;
+}
+.svg-dot {
+  fill: var(--text);
+}

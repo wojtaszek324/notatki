@@ -1,0 +1,122 @@
+---
+title: Wypór i pływanie
+przedmiot: plyny
+kolejnosc: 5
+tagi: [Archimedes, wypór, stateczność, metacentrum]
+zrodlo: wykład (slajdy 57–62), ćwiczenia (zadania 13–14, przykład 15)
+weryfikacja: do-sprawdzenia
+opis: Prawo Archimedesa, kiedy ciało pływa i czy się nie przewróci
+powiazane: []
+---
+
+import FloatingCylinder from '../../../components/viz/plyny/FloatingCylinder';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+## W skrócie
+
+Na każde zanurzone ciało działa **wypór**: siła w górę równa ciężarowi wypartej cieczy. Ciało pływa, gdy wypór zrównoważy jego ciężar. To jednak nie wszystko: pływające ciało może być **stateczne** (po przechyleniu wraca) albo **niestateczne** (przewraca się). O tym decyduje położenie środka ciężkości względem metacentrum.
+
+## Pojęcia
+
+<Concept nazwa="Wypór hydrostatyczny" symbol="W">
+Różnica naporów na dolną i górną powierzchnię ciała. Poziome naciski się znoszą, zostaje siła pionowa w górę.
+</Concept>
+
+<Concept nazwa="Środek wyporu" symbol="S">
+Środek ciężkości **wypartej cieczy** (części zanurzonej). Tędy przechodzi linia działania wyporu.
+</Concept>
+
+<Concept nazwa="Środek ciężkości ciała" symbol="C">
+Tędy działa ciężar ciała.
+</Concept>
+
+<Concept nazwa="Ciężar pozorny" symbol="G_p">
+Ciężar minus wypór. Dodatni: ciało tonie. Ujemny: wypływa i zostaje częściowo wynurzone. Zero: unosi się całkowicie zanurzone.
+</Concept>
+
+<Concept nazwa="Metacentrum i wysokość metacentryczna" symbol="m">
+Gdy pływające ciało się przechyli, środek wyporu przesuwa się w bok. Metacentrum to punkt, w którym nowa linia wyporu przecina oś pływania. Jeśli metacentrum jest **nad** środkiem ciężkości (m > 0), powstaje moment prostujący.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Prawo Archimedesa"
+  tex="W = \gamma\, V"
+  symbole={[
+    { s: 'W', opis: 'wypór', j: 'N' },
+    { s: '\\gamma', opis: 'ciężar właściwy cieczy', j: 'N/m³' },
+    { s: 'V', opis: 'objętość zanurzonej części ciała', j: 'm³' },
+  ]}
+>
+Ciało „traci” pozornie na ciężarze tyle, ile waży wyparta ciecz.
+</Formula>
+
+<Formula
+  nazwa="Warunek pływania (częściowe zanurzenie)"
+  tex="\gamma\, V_z = \gamma_c\, V"
+  symbole={[
+    { s: 'V_z', opis: 'objętość części zanurzonej', j: 'm³' },
+    { s: '\\gamma_c', opis: 'ciężar właściwy ciała', j: 'N/m³' },
+    { s: 'V', opis: 'objętość całego ciała', j: 'm³' },
+  ]}
+>
+Wypór = ciężar. Z tego od razu wychodzi, jaka część ciała jest pod wodą: $V_z/V = \gamma_c/\gamma$.
+</Formula>
+
+<Formula
+  nazwa="Ciężar pozorny"
+  tex="G_p = G - W = V\,(\gamma_c - \gamma)"
+/>
+
+<Formula
+  nazwa="Wysokość metacentryczna"
+  tex="\begin{gathered}m = \frac{I_x}{V_z} - a > 0  \\ \Rightarrow\ \text{pływanie stateczne}\end{gathered}"
+  symbole={[
+    { s: 'I_x', opis: 'moment bezwładności przekroju na poziomie zwierciadła (pola pływania) względem osi przechyłu', j: 'm⁴' },
+    { s: 'V_z', opis: 'objętość części zanurzonej', j: 'm³' },
+    { s: 'a', opis: 'odległość środka ciężkości C nad środkiem wyporu S', j: 'm' },
+  ]}
+>
+I<sub>x</sub>/V<sub>z</sub> mówi, jak daleko nad S leży metacentrum. Jeśli jest wyżej niż środek ciężkości (o więcej niż a), ciało po przechyle wraca. Szerokie i płaskie ciała pływają statecznie, wysokie i wąskie się przewracają.
+</Formula>
+
+<Callout typ="info" tytul="Ciało całkowicie zanurzone">
+Tu nie ma pola pływania, więc liczy się tylko kolejność punktów. C pod S: równowaga stateczna. C w S: obojętna. C nad S: niestateczna (ciało się obróci).
+</Callout>
+
+## Wizualizacja
+
+<VizFrame tytul="Pływający walec" podpis="Zmieniaj gęstość walca i jego proporcje. Lżejszy walec wystaje bardziej, a wysoki i wąski staje się niestateczny (rysunek pokazuje go przechylonego). C to środek ciężkości, S to środek wyporu.">
+  <FloatingCylinder client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**Tratwa z bali** (ćwiczenia, zadanie 13): ile drewnianych bali o średnicy d = 0,3 m i długości L = 10 m (ρ<sub>d</sub> = 800 kg/m³) trzeba, żeby tratwa uniosła ładunek m = 2100 kg w wodzie (ρ<sub>w</sub> = 1000 kg/m³), gdy bale są całkiem zanurzone?
+
+1. Wypór całkiem zanurzonych bali musi utrzymać ich ciężar i ładunek: $n \dfrac{\pi d^2}{4} L\, \rho_w g = n \dfrac{\pi d^2}{4} L\, \rho_d g + m g$.
+2. Stąd $n = \dfrac{4m}{\pi d^2 L\,(\rho_w - \rho_d)} = \dfrac{4 \cdot 2100}{\pi \cdot 0{,}09 \cdot 10 \cdot 200} \approx 14{,}85$.
+3. Liczba bali musi być całkowita i wystarczająca, więc zaokrąglamy **w górę**: **15 bali**.
+
+**Stateczność walca** (przykład 15): walec o gęstości 750 kg/m³ pływa pionowo w wodzie. Kiedy jest stateczny?
+
+1. Zanurzenie: h₁ = 0,75 h. Środek wyporu jest na h₁/2, środek ciężkości na h/2, więc $a = \dfrac{h - h_1}{2} = 0{,}125\,h$.
+2. $\dfrac{I_x}{V_z} = \dfrac{\pi d^4/64}{\pi d^2 h_1/4} = \dfrac{d^2}{16\,h_1} = \dfrac{d^2}{12\,h}$.
+3. Warunek m > 0: $\dfrac{d^2}{12h} > 0{,}125\,h \Rightarrow \dfrac{d}{h} > \sqrt{1{,}5} \approx 1{,}22$.
+
+Walec musi być szerszy niż ok. 1,22 swojej wysokości. Sprawdź to w wizualizacji: ustaw gęstość 0,75 i przesuwaj d/h wokół 1,22.
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Zaokrąglanie w zadaniach „ile sztuk”">
+Wynik 14,85 bala oznacza, że 14 to za mało. Zawsze zaokrąglaj w stronę bezpieczną.
+</Callout>
+
+<Callout typ="pulapka" tytul="Środek wyporu to nie środek ciała">
+S to środek ciężkości **zanurzonej części**, a nie całego ciała. Przy przechyle S się przesuwa, C nie.
+</Callout>
+
+<Callout typ="pulapka" tytul="I_x liczymy na poziomie wody">
+Moment bezwładności bierzemy dla przekroju ciała w płaszczyźnie zwierciadła, względem osi, wokół której ciało się przechyla. Dla prostokąta przechylanego wokół dłuższej osi bierzesz krótszy wymiar do trzeciej potęgi.
+</Callout>
