@@ -1,0 +1,11 @@
+# zależności i build
+node_modules/
+dist/
+.astro/
+dev-dist/
+
+# notatki źródłowe (PDF, skany) – nie trafiają do repo
+notatki/
+
+.DS_Store
+*.log
