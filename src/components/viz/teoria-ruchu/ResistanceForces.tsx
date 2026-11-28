@@ -58,7 +58,7 @@ export default function ResistanceForces() {
       <div class="viz-controls">
         <Slider label="Prędkość v" value={vkmh} min={0} max={VMAX} step={5} unit="km/h" onInput={setV} />
         <Slider label="Wzniesienie q" value={q} min={-10} max={15} step={1} unit="%" onInput={setQ} />
-        <Slider label="Współczynnik oporu c_x" value={cx} min={0.2} max={0.7} step={0.005} digits={3} onInput={setCx} />
+        <Slider label="Współczynnik oporu c_x" value={cx} min={0.2} max={0.8} step={0.005} digits={3} onInput={setCx} />
       </div>
       <div class="readouts">
         <Readout label="Toczenia W_t" value={Wt(vkmh)} unit="N" digits={0} />
