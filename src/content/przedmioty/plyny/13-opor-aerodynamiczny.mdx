@@ -1,0 +1,94 @@
+---
+title: Opór aerodynamiczny samochodu
+przedmiot: plyny
+kolejnosc: 13
+tagi: [opór aerodynamiczny, cx, moc, samochód, spoza notatek]
+zrodlo: spoza notatek (dodane pod kątem samochodów, łączy się z teorią ruchu)
+weryfikacja: do-sprawdzenia
+opis: Ile mocy zjada powietrze i czemu przy autostradzie spalanie skacze
+powiazane: [plyny/12-podobienstwo, teoria-ruchu]
+---
+
+import DragPower from '../../../components/viz/plyny/DragPower';
+import VizFrame from '../../../components/ui/VizFrame.astro';
+
+<Callout typ="uwaga" tytul="Temat spoza notatek">
+Tego tematu nie ma w notatkach z mechaniki płynów. Najpewniej wróci w teorii ruchu. Wzory i przyjęte liczby są do sprawdzenia.
+</Callout>
+
+## W skrócie
+
+Jadące auto musi „rozpychać” powietrze. Siła oporu rośnie z **kwadratem** prędkości, a moc potrzebna na jej pokonanie z **sześcianem**. Dlatego przy 140 km/h na sam opór powietrza idzie prawie trzy razy więcej mocy niż przy 100 km/h. O tym, jak „opływowe” jest auto, mówi jeden iloczyn: c<sub>x</sub>·A.
+
+## Pojęcia
+
+<Concept nazwa="Współczynnik oporu" symbol="c_x">
+Bezwymiarowa liczba mówiąca, jak dobry jest kształt. Mierzy się ją w tunelu aerodynamicznym. Nie zależy od prędkości, dopóki Re jest duże.
+</Concept>
+
+<Concept nazwa="Pole czołowe" symbol="A">
+Pole „cienia” auta oglądanego z przodu. Duży SUV ma większe A niż sedan, nawet przy podobnym c<sub>x</sub>.
+</Concept>
+
+<Concept nazwa="Opór kształtu i tarcia">
+Większość oporu auta to opór kształtu: za autem powstaje strefa wirów o niskim ciśnieniu, która „ciągnie” je do tyłu. Tarcie powietrza o karoserię to mniejsza część.
+</Concept>
+
+## Wzory
+
+<Formula
+  nazwa="Siła oporu aerodynamicznego"
+  tex="F_x = c_x\, A\, \frac{\rho v^2}{2}"
+  symbole={[
+    { s: 'F_x', opis: 'siła oporu powietrza', j: 'N' },
+    { s: 'c_x', opis: 'współczynnik oporu', j: '–' },
+    { s: 'A', opis: 'pole powierzchni czołowej', j: 'm²' },
+    { s: '\\rho', opis: 'gęstość powietrza', j: 'kg/m³' },
+    { s: 'v', opis: 'prędkość auta względem powietrza', j: 'm/s' },
+  ]}
+  doSprawdzenia
+>
+Ten sam schemat co strata miejscowa: **współczynnik × ciśnienie dynamiczne**, tylko pomnożone przez pole, żeby wyszła siła.
+</Formula>
+
+<Formula
+  nazwa="Moc na pokonanie oporu"
+  tex="P = F_x\, v = c_x\, A\, \frac{\rho v^3}{2}"
+  doSprawdzenia
+>
+Dwa razy więcej mocy daje tylko $\sqrt[3]{2} \approx 1{,}26$ razy większą prędkość. Stąd tak małe różnice prędkości maksymalnej między autami o bardzo różnej mocy.
+</Formula>
+
+## Wizualizacja
+
+<VizFrame tytul="Moc na opór powietrza" podpis="Niebieska krzywa to moc potrzebna przy wybranym cₓ·A, a pomarańczowa kropka to wybrana prędkość. Szare krzywe to cₓ·A = 0,4, 0,8 i 1,2 m² dla porównania. Krzywa rośnie z sześcianem prędkości. Gęstość powietrza przyjęta jako 1,2 kg/m³. Wykres pokazuje tylko opór powietrza, bez oporu toczenia.">
+  <DragPower client:visible />
+</VizFrame>
+
+## Typowe zadanie
+
+**100 czy 140 km/h?** (przykład własny, liczby wyliczone w teście): przyjmijmy c<sub>x</sub>·A = 0,65 m² (np. c<sub>x</sub> ≈ 0,3 i A ≈ 2,2 m², wartości orientacyjne) i ρ = 1,2 kg/m³. Ile mocy idzie na opór powietrza?
+
+1. $v = 100/3{,}6 = 27{,}8\ \text{m/s}$. Siła: $F_x = 0{,}65 \cdot \dfrac{1{,}2 \cdot 27{,}8^2}{2} \approx 301\ \text{N}$.
+2. Moc: $P = F_x v \approx 301 \cdot 27{,}8 \approx 8{,}4\ \text{kW}$.
+3. Przy 140 km/h: $P = 8{,}4 \cdot 1{,}4^3 \approx 22{,}9\ \text{kW}$.
+
+O 40% szybciej, a mocy na powietrze prawie **2,7 razy więcej**. Stąd skok spalania na autostradzie.
+
+<Callout typ="auto" tytul="W samochodzie: bagażnik dachowy i otwarte okna">
+Bagażnik dachowy albo box zwiększa A i psuje opływ, więc c<sub>x</sub>·A rośnie i przy autostradowych prędkościach spalanie wyraźnie skacze. Przy niskich prędkościach w mieście opór powietrza jest mały i dominują opór toczenia oraz przyspieszanie. Ten bilans mocy wraca w teorii ruchu.
+</Callout>
+
+## Pułapki
+
+<Callout typ="pulapka" tytul="Jednostki prędkości">
+Do wzoru wstawiaj m/s, nie km/h. Przez sześcian błąd 3,6 razy w prędkości daje błąd ponad 46 razy w mocy.
+</Callout>
+
+<Callout typ="pulapka" tytul="Prędkość względem powietrza">
+Pod wiatr liczy się suma prędkości auta i wiatru. Ale moc to siła razy prędkość auta względem drogi, a nie względem powietrza.
+</Callout>
+
+<Callout typ="pulapka" tytul="cₓ czy cₓ·A">
+Samo c<sub>x</sub> nie mówi, ile oporu ma auto. Mały, kanciasty samochód może mieć mniejszy opór niż duży i opływowy. Porównuj iloczyn c<sub>x</sub>·A.
+</Callout>
